@@ -2669,6 +2669,9 @@ document.addEventListener('pointerdown',()=>{if(gtUnlocked)return;gtUnlocked=tru
 // iOS ses motorunu önceden ısıt: ilk dokunuşta sessiz kısa okuma (ilk kelimede gecikme olmasın)
 let ttsWarm=false;function ttsWarmUp(){if(ttsWarm)return;ttsWarm=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='zh-CN';if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
 document.addEventListener('pointerdown',()=>ttsWarmUp(),{capture:true,once:true});
+// 아이폰은 손을 뗀 뒤(click)의 말하기만 허락으로 침: 첫 click 에서 한 번 더 열어 두어야 자동으로 나오는 기기 목소리가 막히지 않음
+if(IOSA)document.addEventListener('click',()=>{try{if(GTA.paused&&(!GTA.src||GTA.src===location.href||GTA.src===SILENT)){GTA.src=SILENT;GTA.play().catch(()=>{})}}catch(e){}
+ try{if(speechSynthesis.speaking||speechSynthesis.pending)return;ttsWarm=false;ttsWarmUp()}catch(e){}},{capture:true,once:true});
 // basılan hoparlör düğmesi: ses bitene kadar dalgalar oynar
 let sayBtn=null,sayPoll=null;
 function sayOn(btn){if(sayBtn)sayBtn.classList.remove('on');sayBtn=btn;btn.classList.add('on');clearInterval(sayPoll);const t0=performance.now();
@@ -2726,7 +2729,8 @@ const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replac
  async function load(v,t){let p=base+'/'+v.slice(3)+'/'+hash(t),key=p+'.bin?t='+encodeURIComponent(t);let c=null;
   try{c=await caches.open('deongi-cn-voice-1');const m=await c.match(key);if(m)return await m.blob()}catch(e){}
   for(const bs of [base].concat(adds))idx(bs+'/'+v.slice(3)+'/'+hash(t)).catch(()=>{});// 한꺼번에 찾아 기다리는 시간을 줄임
-  let ix=null;for(const bs of [base,'*'].concat(adds)){if(bs==='*'){const pb=/^.！$/.test(t)?null:await ortak(v.slice(3),t).catch(()=>null);if(pb){try{if(c)await c.put(key,new Response(pb))}catch(e){}return pb}continue}const pp=bs+'/'+v.slice(3)+'/'+hash(t);let j=null;try{j=await idx(pp)}catch(e){}if(j&&Object.prototype.hasOwnProperty.call(j,t)){p=pp;ix=j;break}}if(!ix){const pb=await premAudio(v.slice(3),hash(t),t);if(pb){try{if(c)await c.put(key,new Response(pb))}catch(e){}return pb}throw 0}const[o,n]=ix[t],r=await fetch(p+'.bin',{headers:{Range:`bytes=${o}-${o+n-1}`}});if(!r.ok)throw 0;
+  let ix=null;for(const bs of [base,'*'].concat(adds)){if(bs==='*'){const pb=/^.！$/.test(t)?null:await ortak(v.slice(3),t).catch(()=>null);if(pb){try{if(c)await c.put(key,new Response(pb))}catch(e){}return pb}continue}const pp=bs+'/'+v.slice(3)+'/'+hash(t);let j=null;try{j=await idx(pp)}catch(e){}if(j&&Object.prototype.hasOwnProperty.call(j,t)){p=pp;ix=j;break}}if(!ix){const tb=((window.SITE_CONFIG&&SITE_CONFIG.aiVoiceTemp)||'');if(tb)try{const pp=tb+'/'+hash(t),j=await idx(pp);if(Object.prototype.hasOwnProperty.call(j,t)){const[o,n]=j[t],r=await fetch(pp+'.bin',{headers:{Range:`bytes=${o}-${o+n-1}`}});if(r.ok){let b=await r.arrayBuffer();if(r.status!==206)b=b.slice(o,o+n);if(b.byteLength===n)return new Blob([b],{type:'audio/mpeg'})}}}catch(e){}
+   const pb=await premAudio(v.slice(3),hash(t),t);if(pb){try{if(c)await c.put(key,new Response(pb))}catch(e){}return pb}throw 0}const[o,n]=ix[t],r=await fetch(p+'.bin',{headers:{Range:`bytes=${o}-${o+n-1}`}});if(!r.ok)throw 0;
   let b=await r.arrayBuffer();if(r.status!==206)b=b.slice(o,o+n);if(b.byteLength!==n)throw 0;b=new Blob([b],{type:'audio/mpeg'});
   try{if(c)await c.put(key,new Response(b))}catch(e){}return b}
  const get=t=>{const v=cur()||AZV[0][0],k=v+'|'+t;if(!BL.has(k)){const q=load(v,t);BL.set(k,q);q.catch(()=>BL.delete(k));while(BL.size>120)BL.delete(BL.keys().next().value)}return BL.get(k)};
