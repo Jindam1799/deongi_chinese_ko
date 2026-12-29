@@ -1168,7 +1168,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 #home>.top>.lang,#home>.top>.icon{display:none}#home.sub>.top>.brand{display:none}#home>.top{min-height:42px}
 .hback{display:flex;align-items:center;gap:6px;flex:1;min-width:0;min-height:44px;border:0;background:none;padding:0 8px 0 0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.hback[hidden]{display:none}.hback svg{width:38px;height:38px;padding:8px;border-radius:12px;border:1.5px solid var(--line);background:#fff;fill:none;stroke:var(--green);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}.hback b{font:900 21px/1.15 Nunito,"Noto Sans KR",sans-serif;margin-left:4px;overflow:hidden;text-overflow:ellipsis}
 #home.sub .hph{font-size:0;line-height:0;margin-top:0}#home.sub .hph::after{margin-top:0}
-.tabbar{grid-template-columns:repeat(4,minmax(0,1fr))}.tabbar button{position:relative;font-size:12px}.tabbar button.dot::after{content:"";position:absolute;top:0;left:calc(50% + 11px);width:9px;height:9px;border-radius:50%;background:#d8202f;border:2px solid #fff}
+.tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}.tabbar button{position:relative;font-size:12px}.tabbar button.dot::after{content:"";position:absolute;top:0;left:calc(50% + 11px);width:9px;height:9px;border-radius:50%;background:#d8202f;border:2px solid #fff}
 .hsub{margin:4px 2px 2px;font-size:14px;font-weight:700;color:var(--muted)}
 #tabLearn,#tabPlay,#tabMore{display:flex;flex-direction:column;gap:8px;padding:0 0 8px}#tabLearn .hph{--band:var(--m-lale)}#tabPlay .hph{--band:var(--m-kil)}#tabMore .hph{--band:var(--m-sel)}
 #tabLearn .mitem,#tabPlay .mitem,#tabMore .mitem{border:1px solid var(--line);box-shadow:none}#tabLearn .mitem,#tabPlay .mitem{min-height:76px}#tabMore .mlist{gap:6px}#tabMore .mitem{padding:8px 12px;min-height:58px}
@@ -1204,9 +1204,12 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .bekle{position:relative;color:transparent!important;pointer-events:none}.bekle::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:bekDon .7s linear infinite}.secondary.bekle::after{border-color:rgba(11,77,162,.25);border-top-color:#b3282d}@keyframes bekDon{to{transform:rotate(1turn)}}
 /* 아래 메뉴: 고른 곳으로 미끄러지는 바탕, 누르면 살짝 작아지고 아이콘이 한 번 움직임 */
 .tabbar{position:relative}.tabbar button{z-index:1;color:#5d6b82;transition:color .2s,transform .12s}.tabbar button:active{transform:scale(.92)}
-.tin{position:absolute;left:2px;top:4px;bottom:4px;width:calc((100% - 4px)/4);transform:translateX(calc(var(--ti,0)*100%));transition:transform .34s cubic-bezier(.3,1.25,.5,1);pointer-events:none}.tin::after{content:"";position:absolute;inset:0 6px;border-radius:16px;background:#fdeaea}
+.tin{position:absolute;left:2px;top:4px;bottom:4px;width:calc((100% - 4px)/5);transform:translateX(calc(var(--ti,0)*100%));transition:transform .34s cubic-bezier(.3,1.25,.5,1);pointer-events:none}.tin::after{content:"";position:absolute;inset:0 6px;border-radius:16px;background:#fdeaea}
 .tabbar button.on,.tabbar button.on span{color:#c81a28}
 .tabbar .go svg{animation:tHop .42s cubic-bezier(.3,1.4,.5,1)}.tabbar .go .td{animation:tDr .42s}.tabbar .go .t1{animation:tLn .42s}.tabbar .go .t3{animation:tLn .42s .08s}.tabbar .go[data-tab=learn] path{animation:tPg .46s;transform-origin:12px 12px}.tabbar .go[data-tab=play] path{animation:tJo .46s;transform-origin:12px 13px}
+.hmenu{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:#4a566b;cursor:pointer;pointer-events:auto;margin-left:8px;padding:0}.hmenu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.hmenu path{transition:transform .2s,opacity .2s;transform-origin:12px 12px}.hmenu.on{color:#c81a28}.hmenu.on .m1{transform:translateY(5px) rotate(45deg)}.hmenu.on .m2{opacity:0}.hmenu.on .m3{transform:translateY(-5px) rotate(-45deg)}.hmenu.dot::after{content:"";position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:#d8202f;border:2px solid #fff}#home .tabbar.yok .tin{opacity:0}
+#tabHsk,#tabTsc{display:flex;flex-direction:column;gap:12px;padding:0 0 8px}#tabHsk>*,#tabTsc>*{flex:none}.hkh{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:14px;display:grid;gap:10px}.hkh h2{margin:0;font-size:19px}.hkh p{margin:0;font-size:14px;line-height:1.5;color:var(--muted);word-break:keep-all}.hklv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.hklv button{border:2px solid var(--line);background:#fffaf5;border-radius:14px;min-height:50px;padding:0;font:900 17px Nunito,"Noto Sans KR",sans-serif;color:var(--ink);cursor:pointer}.hklv button[aria-pressed=true]{background:#b3282d;border-color:#b3282d;color:#fff}
+.hkg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hkg>div{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px;min-height:112px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px}.hkg svg{width:34px;height:34px;fill:none;stroke:#b3282d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.hkg b{font-size:17px}.hkg b i{font-style:normal;font-size:13px;color:#b8402f;margin-left:4px}.hkg small{font-size:12.5px;color:var(--muted);line-height:1.4;word-break:keep-all}.hkg em{position:absolute;right:12px;top:16px;font-style:normal;font-size:12px;font-weight:800;border-radius:30px;padding:4px 9px;background:#fff3d6;color:#8a5a10}.hkw{text-align:left;justify-content:space-between}.hkw small{display:block;font-size:12.5px;font-weight:600;opacity:.9}
 @keyframes tHop{40%{transform:translateY(-3px) scale(1.1)}}@keyframes tDr{0%{transform:translateY(6px);opacity:0}}@keyframes tPg{45%{transform:scaleX(.45)}}@keyframes tJo{30%{transform:rotate(-14deg)}65%{transform:rotate(12deg)}}@keyframes tLn{45%{transform:translateX(4px)}}
 /* 덩이점프 */
 #djump{position:fixed;inset:0;z-index:60;background:linear-gradient(#e0f0f3,#deded7 55%,#a2d5eb 80%,#4a9ccf);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:Nunito,"Noto Sans KR",system-ui,sans-serif;color:#14264a}#djump[hidden]{display:none}#djC{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -1251,7 +1254,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .hvp{animation:hvp 8.1s ease-out infinite;opacity:0}@keyframes hvp{0%,12%{opacity:0;transform:scale(.04)}14%{opacity:1;transform:scale(.12)}30%{opacity:1;transform:scale(.96)}42%{opacity:0;transform:scale(1.06) translateY(9px)}100%{opacity:0;transform:scale(1.06)}}.hvk{animation:hvk 8.1s ease-in infinite;opacity:0}@keyframes hvk{0%{opacity:0;transform:translateY(230px)}2%{opacity:.9}12%{opacity:.9;transform:translateY(0)}13%,100%{opacity:0;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.gecen,.hopla,.teker,.pedal,.hvk{animation:none}.hvp{animation:none;opacity:.85}.gecen{transform:translateX(300px)}}
 
 </style>
-<script src="gece.js?v=19"></script>
+<script src="gece.js?v=20"></script>
 </head>
 <body>
 <div class="topcap" id="topcap" aria-hidden="true"></div>
@@ -1305,6 +1308,7 @@ setTimeout(function(){f=1},2500)})();</script>
    <button class="hback" id="tabBack" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5L8 12l6.500 7"/></svg><b id="tabBackT"></b></button>
    <div class="brand bl"><span id="brandL" role="img" aria-label="Deongi"></span><small data-t="sub"></small></div>
    
+   <button class="hmenu" id="hMenu" type="button" aria-label="메뉴" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 7h16"/><path class="m2" d="M4 12h16"/><path class="m3" d="M4 17h16"/></svg></button>
    <button class="icon" id="bBook" data-al="codex"><svg><use href="#i-book"/></svg></button>
    <button class="icon" id="bMsg" data-al="msg"><svg><use href="#i-mail"/></svg></button>
    <button class="icon" id="bSet" data-al="settings"><svg><use href="#i-set"/></svg></button>
@@ -1329,13 +1333,16 @@ setTimeout(function(){f=1},2500)})();</script>
   <div class="hpanel hpw" data-hp="write" hidden><div id="tabWrite"></div></div>
   <div class="hpanel hpw" data-hp="gram" hidden><div id="tabGram"></div></div>
   <div class="hpanel hpw" data-hp="learn" hidden><div id="tabLearn"></div></div>
+  <div class="hpanel hpw" data-hp="hsk" hidden><div id="tabHsk"></div></div>
+  <div class="hpanel hpw" data-hp="tsc" hidden><div id="tabTsc"></div></div>
   <div class="hpanel hpw" data-hp="play" hidden><div id="tabPlay"></div></div>
   <div class="hpanel hpw" data-hp="more" hidden><div id="tabMore"></div></div>
   <nav class="tabbar" id="tabBar"><i class="tin" aria-hidden="true"></i>
    <button type="button" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path class="td" d="M10 21v-6h4v6"/></svg><span></span></button>
    <button type="button" data-tab="learn"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 4.800 7 4.300 3.500 4.800V18.500C7 18 10 18.500 12 20.200C14 18.500 17 18 20.500 18.500V4.800C17 4.300 14 4.800 12 6.500zM12 6.500V20"/></svg><span></span></button>
+   <button type="button" data-tab="hsk"><svg viewBox="0 0 24 24"><path d="M6 3.500h8.500L19 8v11.500a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1zM14 3.500V8.500h5"/><path class="td" d="M8.500 14l2.500 2.500 4.500-5"/></svg><span></span></button>
+   <button type="button" data-tab="tsc"><svg viewBox="0 0 24 24"><rect x="8.500" y="3" width="7" height="11.500" rx="3.500"/><path class="td" d="M5 11.500a7 7 0 0 0 14 0M12 18.500V21"/></svg><span></span></button>
    <button type="button" data-tab="play"><svg viewBox="0 0 24 24"><path d="M7.500 8h9a5 5 0 0 1 4.900 6l-.5 2.600a2.400 2.400 0 0 1-4.200 1L15 15.500H9l-1.700 2.100a2.400 2.400 0 0 1-4.200-1L2.600 14a5 5 0 0 1 4.900-6zM8 10.500v3M6.500 12h3M15 11v.01M17 13v.01"/></svg><span></span></button>
-   <button type="button" data-tab="more"><svg viewBox="0 0 24 24"><path class="t1" d="M4 7h16"/><path d="M4 12h16"/><path class="t3" d="M4 17h16"/></svg><span></span></button>
   </nav>
   <button class="hfoot" id="hFoot" type="button"></button>
  </section>
@@ -1662,30 +1669,30 @@ setTimeout(function(){f=1},2500)})();</script>
  <div class="djpad" id="djPad" hidden><div><button type="button" class="dir" data-k="l" aria-label="Sol"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="dir" data-k="r" aria-label="Sağ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="jmp" data-k="j" aria-label="Zıpla"><svg viewBox="0 0 24 24"><path d="M12 19V6M5.500 12.500L12 6l6.500 6.500"/></svg></button></div>
  <div class="djq" id="djQ" hidden></div><div class="djov" id="djO" hidden></div><button type="button" id="djQn" hidden></button>
 </section>
-<script src="icons.js?v=19"></script>
-<script src="config.js?v=19"></script>
-<script src="char.js?v=19"></script>
-<script src="data/hsk1.js?v=19"></script>
-<script src="data/hsk2.js?v=19"></script>
-<script src="data/hsk3.js?v=19"></script>
-<script src="data/hsk4.js?v=19"></script>
-<script src="data/hsk5.js?v=19"></script>
-<script src="data/daily.js?v=19"></script>
-<script src="kedi.js?v=19"></script>
-<script src="scenes.js?v=19"></script>
-<script src="manzara.js?v=19"></script>
-<script src="cizgi.js?v=19"></script>
-<script src="beijing.js?v=19"></script>
-<script src="pencil.js?v=19"></script>
-<script src="evrim.js?v=19"></script>
-<script src="ucus.js?v=19"></script>
-<script src="ads.js?v=19"></script>
-<script src="sula.js?v=19"></script>
-<script src="hava.js?v=19"></script>
-<script src="logo.js?v=19"></script>
-<script src="sori.js?v=19"></script>
-<script src="data/tsc1.js?v=19"></script>
-<script src="tsc.js?v=19"></script>
-<script src="app.js?v=19"></script>
+<script src="icons.js?v=20"></script>
+<script src="config.js?v=20"></script>
+<script src="char.js?v=20"></script>
+<script src="data/hsk1.js?v=20"></script>
+<script src="data/hsk2.js?v=20"></script>
+<script src="data/hsk3.js?v=20"></script>
+<script src="data/hsk4.js?v=20"></script>
+<script src="data/hsk5.js?v=20"></script>
+<script src="data/daily.js?v=20"></script>
+<script src="kedi.js?v=20"></script>
+<script src="scenes.js?v=20"></script>
+<script src="manzara.js?v=20"></script>
+<script src="cizgi.js?v=20"></script>
+<script src="beijing.js?v=20"></script>
+<script src="pencil.js?v=20"></script>
+<script src="evrim.js?v=20"></script>
+<script src="ucus.js?v=20"></script>
+<script src="ads.js?v=20"></script>
+<script src="sula.js?v=20"></script>
+<script src="hava.js?v=20"></script>
+<script src="logo.js?v=20"></script>
+<script src="sori.js?v=20"></script>
+<script src="data/tsc1.js?v=20"></script>
+<script src="tsc.js?v=20"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

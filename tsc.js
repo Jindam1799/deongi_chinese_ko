@@ -98,15 +98,17 @@ const zaman=(t,s,ciz)=>new Promise(ok=>{const t0=performance.now();let ek=0;cons
 /* --- 목록 --- */
 const kb=n=>Q.filter(q=>q.b===n),oz=n=>kb(n).filter(q=>st().k[q.id]===3).length,tekrar=()=>Q.filter(q=>st().k[q.id]===1||st().k[q.id]===2);
 const deo=(x,y,w)=>`<g transform="translate(${x} ${y})">${K().deo(1,w)}</g>`;
-function open(){css();if(tok)tok.dur();tok=null;F=null;geri=null;sus();mikKapat();uyan(0);A.show('tsc');bas('TSC 말하기');const T=tekrar(),n=Q.filter(q=>st().k[q.id]===3).length;
+// 목록은 첫 화면의 TSC 탭 안에 그림. open(): 하던 것을 멈추고 그 탭으로
+function open(){if(tok)tok.dur();tok=null;F=null;geri=null;sus();mikKapat();uyan(0);A.ev()}
+function panel(E){css();if(!E.dataset.tik){E.dataset.tik=1;E.addEventListener('click',tik)}const T=tekrar(),n=Q.filter(q=>st().k[q.id]===3).length;
  const sat=k=>{const b=B[k],o=k<5?oz(k):0;return`<button class="tsr${k>4?' kl':''}" type="button" data-b="${k}"><span class="no">${k>4?KIL:k}</span><span class="tx"><b>${b.ad} <i lang="zh-CN">${b.zh}</i></b><small>${b.n}문제 · ${b.h?`준비 ${b.h}초 · `:''}답변 ${b.c}초</small></span>${k>4?'<span class="tstg">유료 준비 중</span>':`<span class="tspt${o===b.n?' ok':''}">${o}/${b.n}</span>`}</button>`};
- body().innerHTML=`<div class="tstop"><svg viewBox="0 0 360 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${K().arka('gg',.05).replace('width="320" height="200" preserve','width="360" height="225" y="-62" preserve').replace('<rect width="320" height="200"','<rect width="360" height="130"')}${deo(300,126,74)}<g transform="translate(250 128)"><path d="M0-6V-50" stroke="#5a5f70" stroke-width="4"/><ellipse cy="-3" rx="15" ry="4" fill="#5a5f70"/><rect x="-9" y="-76" width="18" height="29" rx="9" fill="#d8353f" ${O}/><path d="M-9-62H9M-9-56H9" stroke="#8f1c1c" stroke-width="1.600"/></g></svg><div><b>${n===18?'열여덟 문제 모두 입에 붙었어요! 太棒了!':n?`${n}문제가 입에 붙었어요`:'틀려도 괜찮아요. 먼저 한마디!'}</b><span class="srbar"><i style="width:${n/18*100}%"></i></span><small>${n} / 18 문제</small></div></div>
+ E.innerHTML=`<div class="tstop"><svg viewBox="0 0 360 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${K().arka('gg',.05).replace('width="320" height="200" preserve','width="360" height="225" y="-62" preserve').replace('<rect width="320" height="200"','<rect width="360" height="130"')}${deo(300,126,74)}<g transform="translate(250 128)"><path d="M0-6V-50" stroke="#5a5f70" stroke-width="4"/><ellipse cy="-3" rx="15" ry="4" fill="#5a5f70"/><rect x="-9" y="-76" width="18" height="29" rx="9" fill="#d8353f" ${O}/><path d="M-9-62H9M-9-56H9" stroke="#8f1c1c" stroke-width="1.600"/></g></svg><div><b>${n===18?'열여덟 문제 모두 입에 붙었어요! 太棒了!':n?`${n}문제가 입에 붙었어요`:'틀려도 괜찮아요. 먼저 한마디!'}</b><span class="srbar"><i style="width:${n/18*100}%"></i></span><small>${n} / 18 문제</small></div></div>
 <button class="primary tsbig" type="button" data-sinav="0">${MIC}<span>실전처럼 이어서 말하기<small>1~4부 열여덟 문제 · 약 8분</small></span></button>
 ${T.length?`<button class="secondary tsbig2" type="button" data-tekrar="1">다시 만날 문제 ${T.length}개 이어서 익히기</button>`:''}
 <p class="tssec">한 부씩 연습 · 무료</p>${[1,2,3,4].map(sat).join('')}<p class="tssec">곧 만나요</p>${[5,6,7].map(sat).join('')}
-<p class="tsnot">중국어 말하기 시험 TSC를 준비하는 분을 위한 연습이에요. 안내말과 1부 질문은 시험에 나오는 문장 그대로이고, 2~4부 문제와 그림, 모든 답안은 덩이가 새로 만들었어요. 시험을 주관하는 YBM과는 관계가 없는 연습이에요.</p>`;K().boya(body());body().scrollTop=0}
+<p class="tsnot">중국어 말하기 시험 TSC를 준비하는 분을 위한 연습이에요. 안내말과 1부 질문은 시험에 나오는 문장 그대로이고, 2~4부 문제와 그림, 모든 답안은 덩이가 새로 만들었어요. 시험을 주관하는 YBM과는 관계가 없는 연습이에요.</p>`;K().boya(E)}
 const DR={1:['다시 말하기','r1'],2:['조금 더','r2'],3:['입에 붙음','r3']};
-function bolum(k){css();if(tok)tok.dur();tok=null;F=null;sus();mikKapat();uyan(0);geri=open;const b=B[k];bas(`제${k}부 ${b.ad}`);
+function bolum(k){css();A.show('tsc');if(tok)tok.dur();tok=null;F=null;sus();mikKapat();uyan(0);geri=open;const b=B[k];bas(`제${k}부 ${b.ad}`);
  if(k>4){body().innerHTML=`<div class="tskart c"><svg viewBox="-60 -112 120 118" class="tsdeo">${K().deo(1,108)}</svg><h3><span lang="zh-CN">${b.zh}</span></h3><p>${b.t}</p><div class="tschp"><span>${b.n}문제</span><span>준비 ${b.h}초</span><span>답변 ${b.c}초</span></div><p class="tsmu">5~7부는 유료로 준비하고 있어요. 열리면 공지로 알려 드릴게요.<br>그동안 1~4부로 말문을 가볍게 열어 봐요!</p></div><button class="primary" type="button" data-home="1">1~4부 연습하기</button>`;return}
  const sure=Math.round((b.n*(b.h+b.c+5)+10)/60*2)/2;
  body().innerHTML=`<div class="tskart c"><h3><span lang="zh-CN">${b.zh}</span></h3><p>${b.t}</p><div class="tschp"><span>${b.n}문제</span>${b.h?`<span>준비 ${b.h}초</span>`:'<span>준비 시간 없음</span>'}<span>답변 ${b.c}초</span></div><p class="tsip">${b.ip}</p></div>
@@ -115,7 +117,7 @@ function bolum(k){css();if(tok)tok.dur();tok=null;F=null;sus();mikKapat();uyan(0
 <button class="tssw" type="button" data-ses="1" role="switch" aria-checked="${!st().ses}"><span>내 목소리 녹음하기<small>이 기기에서만 듣고, 앱을 닫으면 사라져요</small></span><i></i></button>`;K().boya(body());body().scrollTop=0}
 
 /* --- 말하기 --- */
-function basla(l,sinav,don,gir){ctx();F={l:l.slice(),i:0,sinav,don,ek:new Set()};A.attend();geri=()=>{if(F&&F.sinav&&!F.bitti&&!$('tsPs')){durakla('잠깐 멈췄어요')}else don()};if(sinav){F.kay=[];uyan(1)}sinav||gir?giris():soru()}
+function basla(l,sinav,don,gir){ctx();A.show('tsc');F={l:l.slice(),i:0,sinav,don,ek:new Set()};A.attend();geri=()=>{if(F&&F.sinav&&!F.bitti&&!$('tsPs')){durakla('잠깐 멈췄어요')}else don()};if(sinav){F.kay=[];uyan(1)}sinav||gir?giris():soru()}
 async function giris(){const t=yeni(),q=F.l[F.i],b=B[q.b],G=GR[q.b];sus();F.ph='g';bas(F.sinav?'실전 연습':`제${q.b}부 ${b.ad}`,`${F.i+1} / ${F.l.length}`);body().innerHTML=`<div class="tskart c orta"><small class="tsk">제${q.b}부</small><h3><span lang="zh-CN">${b.zh}</span></h3><div class="tsgr">${G.map(x=>`<p><b lang="zh-CN">${x[0]}</b><small>${x[1]}</small></p>`).join('')}</div><div class="tschp"><span>${b.n}문제</span>${b.h?`<span>준비 ${b.h}초</span>`:''}<span>답변 ${b.c}초</span></div></div><button class="primary" type="button" data-atla="1">바로 시작</button>`;body().scrollTop=0;A.pre([...G.map(x=>x[0]),q.q[0]]);
  const at=new Promise(k=>{t.atla=()=>k('x')}),P=[...body().querySelectorAll('.tsgr p')],oku2=(async()=>{await bekle(t,350);for(let i=0;i<G.length&&t.on;i++){P.forEach((p,j)=>p.classList.toggle('on',j===i));if(!await dinle(G[i][0],t)){await bekle(t,5000);break}await bekle(t,250)}P.forEach(p=>p.classList.remove('on'));await bekle(t,700)})();
  const r=await Promise.race([oku2,at]);if(!t.on)return;if(r==='x')t.dur();A.sus();soru()}
@@ -164,8 +166,8 @@ function bitti(){if(tok)tok.dur();sus();mikKapat();const T=[...new Set(F.l)],n=T
 function sonraki(){if(F.bitti){sonuc();return}if(F.i<F.l.length-1){F.i++;ctx();soru()}else bitti()}
 
 /* --- 누르기 --- */
-$('tsBack').onclick=()=>{if(geri)geri();else{if(tok)tok.dur();tok=null;F=null;sus();mikKapat();uyan(0);A.ev()}};
-$('tsBody').addEventListener('click',e=>{const g=s=>e.target.closest(s);let b;
+$('tsBack').onclick=()=>geri?geri():open();
+$('tsBody').addEventListener('click',tik);function tik(e){const g=s=>e.target.closest(s);let b;
  if(b=g('[data-atla]')){if(tok&&tok.atla){if(F&&F.ph==='c')tok.gec=1;tok.atla()}return}
  if(b=g('[data-ek]')){if(tok&&tok.ek)tok.ek(+b.dataset.ek);return}
  if(b=g('[data-gz]')){const h=!$('tsYz').hidden;$('tsYz').hidden=h;st().gz=h?1:0;A.save();b.textContent=h?'글자 보기':'글자 가리고 듣기';return}
@@ -186,11 +188,11 @@ $('tsBody').addEventListener('click',e=>{const g=s=>e.target.closest(s);let b;
  if(b=g('[data-dr]')){const v=+b.dataset.dr,q=F.q,ilk=!st().k[q.id];st().k[q.id]=v;if(ilk||v===3&&!F.ek.has(q.id+'g'))A.gain(1);F.ek.add(q.id+'g');A.save();body().querySelectorAll('[data-dr]').forEach(x=>x.setAttribute('aria-pressed',x===b));
   let m=v===3?'좋아요! 다음에는 내 이야기로 바꿔 말해 봐요.':'‘다시 만날 문제’에 담아 두었어요.';if(v===1&&!F.bitti&&F.l.length>1&&!F.ek.has(q.id)){F.ek.add(q.id);F.l.push(q);m='괜찮아요. 조금 뒤에 다시 만나요.';$('tsCount').textContent=`${F.i+1} / ${F.l.length}`;const s=body().querySelector('[data-son]');if(s)s.textContent='다음 문제'}$('tsDm').textContent=m;return}
  if(g('[data-bir]')){if(F.bitti){const E=F,q=F.q;basla([q],0,()=>{F=E;geri=E.don;sonuc()});return}ctx();soru();return}
- if(g('[data-son]')){sonraki()}});
+ if(g('[data-son]')){sonraki()}}
 async function oku1(b){const no=oku.no;b.classList.add('on');await dinle(b.dataset.z,{get on(){return oku.no===no&&b.isConnected},f:[]});b.classList.remove('on')}
 
 function css(){if($('tsCss'))return;const s=document.createElement('style');s.id='tsCss';s.textContent=`
-#tsBody{gap:12px}#tsBody>*{flex:none}#tsBody svg{display:block}#tsTitle{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tsCount{font-variant-numeric:tabular-nums}
+#tsBody{gap:12px}#tsBody>*{flex:none}#tsBody svg,#tabTsc svg{display:block}#tsTitle{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tsCount{font-variant-numeric:tabular-nums}
 .tstop{position:relative;height:130px;border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 2px #c99a5a}.tstop svg{width:100%;height:100%}.tstop>div{position:absolute;left:12px;bottom:12px;width:min(56%,300px);background:#fffbf0;border:2px solid #c9353a;border-radius:16px;padding:9px 12px;color:#33272a;box-sizing:border-box}.tstop b{display:block;font-size:14.5px;word-break:keep-all}.tstop small{font-size:12px;font-weight:700;color:#7a5c4c}.tstop .srbar{display:block;height:9px;border-radius:9px;background:#f0dcc4;margin:6px 0 4px;overflow:hidden}.tstop .srbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#f0b63a,#d8402f)}
 .tsmic{width:24px;height:24px;flex:none}.tsbig{min-height:64px;text-align:left;gap:12px}.tsbig .tsmic{width:30px;height:30px}.tsbig span{line-height:1.25}.tsbig small{display:block;font-size:12.5px;font-weight:600;opacity:.88}
 .tssec{margin:6px 2px -4px;font-size:13.5px;font-weight:800;color:var(--muted)}.tsnot{margin:4px 2px 8px;font-size:12px;line-height:1.55;color:var(--muted);word-break:keep-all}
@@ -217,4 +219,4 @@ function css(){if($('tsCss'))return;const s=document.createElement('style');s.id
 @media(max-height:700px){.tshl{width:96px;height:96px}.tshl>span{font-size:34px}.tsal{min-height:150px}.tsso b{font-size:18px}.tsrs{max-width:min(100%,40vh)}#tsBody .tsoy{gap:6px}.tslk{min-height:36px}}
 @media (orientation:landscape) and (max-height:560px){#tsBody .tsoy{display:grid;grid-template-columns:1fr 1fr;align-items:center}.tsrs{grid-row:1/3}}
 @media(prefers-reduced-motion:reduce){.tskon,.tsal.q .tshl{animation:none}}`;document.head.appendChild(s)}
-return{open,bolum,SC,cizim,KAY,get F(){return F},get mik(){return !!akis}}};
+return{open,panel,bolum,SC,cizim,KAY,get F(){return F},get mik(){return !!akis}}};
