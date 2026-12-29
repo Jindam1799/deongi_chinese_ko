@@ -672,6 +672,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
  if(t==='learn'){el=$('tabLearn');el.innerHTML=hd(lb.learn,L2('Ne çalışmak istersin?','무엇을 공부할까요?'))+ls(
    it('py','<span lang="zh-Latn">ā</span>','병음과 성조','소리부터 가볍게. 처음이라면 여기부터')
   +it('words','<span lang="zh-CN">字</span>','단어','HSK 3.0 · 1급부터 5급까지, 짝꿍어휘와 함께')
+  +it('tsc','<span lang="zh-CN">说</span>','TSC 말하기','듣고 말하고 내 목소리 듣기. 1~4부 무료')
   +it('gram','🧩','문법','자료를 준비하고 있어요','준비 중')
   +it('write','✏','쓰기','한자 쓰기를 준비하고 있어요','준비 중'))}
  if(t==='play'){el=$('tabPlay');let d1=false,d2=false;try{d1=dqDone();d2=hmDone()}catch(e){}el.innerHTML=hd(lb.play,L2('Oynayarak öğren','놀면서 배워요'))+ls(
@@ -687,7 +688,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
    +it('replay','▶',L2('Tekrar izle','다시 보기'),L2('Hikâye, tanıtım, Hangıl dersi','덩이 이야기와 앱 소개'))
    +it('set','⚙️',L2('Ayarlar','설정'),L2('Ses, bildirim, hesap ve yedek','소리, 알림, 계정, 백업')))}
  if(el)el.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const m=b.dataset.mo,click=id=>{const x=$(id);if(x)x.click()},lv=x=>{S.lv=x;S.unit='all';save();HTAB='words';renderHome()};
-  if(m==='hman')hmEnter();else if(m==='djump')djEnter();else if(m==='cat')crEnter();else if(m==='daily')openScroll();else if(m==='py')PYL.open();else if(m==='gram'||m==='write')openSoon2(m);
+  if(m==='hman')hmEnter();else if(m==='djump')djEnter();else if(m==='cat')crEnter();else if(m==='daily')openScroll();else if(m==='py')PYL.open();else if(m==='tsc')TSCL.open();else if(m==='gram'||m==='write')openSoon2(m);
   else if(m==='words'||m==='spec'||m==='hanja'){if(grp===m){setTab('words');return}if(grp==='words')S.lvW=S.lv;const ok=x=>LEVELS.some(L=>L.id===x);
    lv(m==='hanja'?'HANJA':m==='spec'?SPEC.find(ok):S.lvW&&ok(S.lvW)&&LGRP(S.lvW)==='words'?S.lvW:LEVELS[0].id)}
   else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');else if(m==='replay')openReplay();else if(m==='jr')JR.open();else if(m==='cp')CP.open()})}
@@ -1185,7 +1186,7 @@ function optionsFor(e){
 // ---------- test ----------
 let state=null,deck=null,timer=null;
 const SECONDS=12,BONUS_EXTRA=2,BASE=5,BONUS=3,STREAK_EVERY=5,STREAK_XP=3;
-function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz','daily','hman','gram','catrun','djump'].forEach(s=>$(s).hidden=s!==id);try{BGM.hush(id!=='home',IOSA&&['hlesson','hangul','yaz'].includes(id))}catch(e){}document.body.classList.toggle('ywide',id==='yaz'||id==='catrun')}
+function show(id){['home','game','cards','prog','review','result','hangul','hlesson','yaz','daily','hman','gram','catrun','djump','tsc'].forEach(s=>$(s).hidden=s!==id);try{BGM.hush(id!=='home',IOSA&&['hlesson','hangul','yaz','tsc'].includes(id))}catch(e){}document.body.classList.toggle('ywide',id==='yaz'||id==='catrun')}
 function buildQueue(){
  const score=w=>{const m=S.mem[w.id];return (m?m.c*2-m.w:-1)+Math.random()*1.5};
  // önce zayıf ve yeni kelimeler seçilir, sonra seçilen 10 kelimenin sırası tamamen karıştırılır
@@ -2395,6 +2396,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['1.2','2026-12-29',{ko:['TSC 말하기 연습이 열렸어요: 1~4부 열여덟 문제, 준비 시간과 답변 시간까지 실전처럼','내 목소리를 녹음해서 바로 들어 볼 수 있어요. 녹음은 이 기기에서만 들어요','쉬운 답과 한 단계 더 답, 짝꿍 표현, 나만의 문장 틀']}],
  ['1.1','2026-12-29',{ko:['HSK 4급 1,000개와 5급 1,600개, 짝꿍어휘까지 들어왔어요','중국어 AI 목소리 다섯 가지: 샤오샤오, 윈시, 샤오이, 샤오솽, 윈젠 (설정 → 소리)','자금성, 각루, 이화원, 만리장성 풍경을 새로 그렸어요','배경음악을 중국 민요 6곡으로 바꿨어요','덩이가 빨간 리본을 선물받아요']}],
  ['1.0','2026-12-29',{ko:['덩이 중국어가 태어났어요! 새 HSK 3.0 1~3급 단어 1,000개와 짝꿍어휘 3,000개','병음과 성조, 단어 퀴즈와 카드, 진도표와 복습','풍선 탄 덩이, 덩이점프, 지붕 사자, 오늘의 문제','자금성, 천단, 만리장성, 후통, 이화원, 전문대가… 날마다 바뀌는 북경 풍경']}]
 ];
@@ -2736,6 +2738,7 @@ function speak(text,force){window.SESY=1;
 // tag: 'fix' (hata çözümü) | 'news' (haber); only: bu kullanıcıya özel göster (ör. Samsung)
 const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent||'');
 const NOTICES=[
+ {id:'cn-3',date:'2026-12-29',tag:'news',ko:{t:'TSC 말하기 연습이 열렸어요!',b:'<p>배우기 → <b>TSC 말하기</b>에서 1~4부를 무료로 연습해요. 질문을 듣고 말한 다음, 내 목소리와 답안을 바로 들어 봐요.</p><p>틀려도 괜찮아요. 헷갈린 문제는 <b>다시 만날 문제</b>에서 또 만나요. 5~7부는 준비하고 있어요.</p>'}},
  {id:'cn-2',date:'2026-12-29',tag:'news',ko:{t:'병음과 성조 코스가 열렸어요!',b:'<p>소리 기차, 입속 지도, 성조 피라미드까지 <b>열네 걸음</b>. 움직이는 그림으로 만나고 짧은 게임으로 입에 붙여요. 처음 화면의 <b>병음과 성조</b>에서 시작해 보세요.</p>'}},
  {id:'cn-1',date:'2026-12-29',tag:'news',ko:{t:'덩이가 북경에 도착했어요!',b:'<p>한국에서 날아온 덩이와 함께 중국어를 배워요. 지금은 <b>HSK 1~5급 단어 3,600개</b>와 짝꿍어휘, 게임 네 가지가 있어요.</p><p><b>문법과 쓰기</b>는 준비하고 있어요. 단어가 틀렸거나 필요한 기능이 있으면 언제든 알려 주세요!</p>'}}
 ];
@@ -3093,10 +3096,14 @@ renderFoot();$('hFoot').onclick=()=>$('bNotes').click();
  document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});}
 
+// ---------- TSC 말하기 (tsc.js) ----------
+const TSCL=TSC({$,esc,speak,SPK,S,save,gain,attend,BGM,show,KR:PYL.KR,IOS:IOSA,busy:voiceBusy,pre:l=>AZ.pre(l,20),done(){played=true},ev(){show('home');renderHome();setTab('learn')},
+ sus(){try{AZ.stop();GTA.pause();if(GTcur!==GTA)GTcur.pause();window.__utt=null;if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();ttsWait(false);BGM.duck(false)}catch(e){}}});
+
 // ---------- 공부 기록: 공부한 날 · 공부 시간 (çalışma günleri ve süresi, 2026-12-03'ten itibaren) ----------
 let lastInput=Date.now();['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastInput=Date.now()},{passive:true,capture:true}));
 setInterval(()=>{if(document.hidden||Date.now()-lastInput>60000)return;if(state&&state.kind==='ch'&&!$('game').hidden)return;
- if(['game','cards','hlesson','yaz','daily','hangul','prog','hman','djump'].some(id=>{const e=$(id);return e&&!e.hidden})){S.tsec+=5;if(S.tsec%60===0)save()}},5000);
+ if(['game','cards','hlesson','yaz','daily','hangul','prog','hman','djump','tsc'].some(id=>{const e=$(id);return e&&!e.hidden})){S.tsec+=5;if(S.tsec%60===0)save()}},5000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 function bestStreak(){const a=[...new Set(S.days)].sort((x,y)=>x-y);let b=0,c=0,p=null;for(const d of a){c=p!=null&&d===p+1?c+1:1;b=Math.max(b,c);p=d}return b}
 function wordsLearned(){return Object.values(S.mem||{}).filter(m=>m&&m.c>0).length}
@@ -3466,6 +3473,7 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
   if(vis('hman')&&!$('hmHow').hidden){hmHow(false);return true}
   if(vis('home')&&typeof HTAB!=='undefined'&&HTAB!=='home'){setTab(HSUB[HTAB]||'home');return true}
   if(vis('gram')){$('grQuit').click();return true}
+  if(vis('tsc')){$('tsBack').click();return true}
   for(const [sc,b] of SCR)if(vis(sc)){const go=()=>{const bt=$(b);if(bt)bt.click();else{show('home');renderHome()}};
    if(sc==='result')go();else askHome(go);return true}
   return false}

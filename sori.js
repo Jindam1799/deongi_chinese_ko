@@ -249,4 +249,4 @@ $('hlesson').addEventListener('click',e=>{if(!cur)return;const g=s=>e.target.clo
  if(b=g('[data-tk]')){const i=+b.dataset.tk;if(b.closest('#srD'))q.sec=q.sec.filter(x=>x!==i);else q.sec.push(i);$('srK').querySelectorAll('[data-tk]').forEach(x=>x.classList.toggle('kul',q.sec.includes(+x.dataset.tk)));$('srD').innerHTML=q.sec.map(i=>`<button class="srt" type="button" data-tk="${i}" lang="zh-CN">${o.sira[i]}<small>${o.py[i]}</small></button>`).join('');if(q.sec.length===o.sira.length)sonuc(q.sec.map(i=>o.sira[i]).join('')===o.sira.join(''),o)}},true);
 const dur2=()=>{if(!q){tm.forEach(clearTimeout);tm=[]}};
 function stop(){dur();cur=null;q=null}
-return{list,start,stop,boya,ST,SC,FI,bes,get cur(){return cur},get q(){return q}}};
+return{list,start,stop,boya,arka,deo,hay,ST,SC,FI,bes,get cur(){return cur},get q(){return q}}};
