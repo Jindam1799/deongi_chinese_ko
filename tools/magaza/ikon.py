@@ -3,7 +3,7 @@ import re,math,io,sys,base64
 from playwright.sync_api import sync_playwright
 from PIL import Image,ImageDraw
 d=open('deo1.txt').read();ic=re.sub(r'^<svg[^>]*>|</svg>$','',d.strip())
-YUZ='<g transform="translate(90 148) scale(%s) translate(-90 -148)"><ellipse cx="70" cy="152.500" rx="6.200" ry="3.900" fill="#f28a72" opacity=".85"/><ellipse cx="110" cy="152.500" rx="6.200" ry="3.900" fill="#f28a72" opacity=".85"/>'+''.join(f'<ellipse cx="{x}" cy="144" rx="4.700" ry="5.700" fill="#33222b"/><path d="M{x-3.600} 146.500Q{x} 151 {x+3.600} 146.500Q{x} 148.600 {x-3.600} 146.500Z" fill="#8a5a44"/><circle cx="{x-1.500}" cy="141.600" r="1.900" fill="#fff"/><circle cx="{x+1.800}" cy="146" r=".9" fill="#fff"/>' for x in(79,101))+'<path d="M83.500 152.500Q90 154.600 96.500 152.500Q96 161.500 90 161.500Q84 161.500 83.500 152.500Z" fill="#7a2434" stroke="#33222b" stroke-width="1.300" stroke-linejoin="round"/><path d="M86.400 159.600Q90 156.200 93.600 159.600Q92 161 90 161Q88 161 86.400 159.600Z" fill="#f2848a"/></g>'
+YUZ='<g transform="translate(90 148) scale(%s) translate(-90 -148)"><ellipse cx="72" cy="151" rx="4" ry="2.5" fill="#aac875"/><ellipse cx="108" cy="151" rx="4" ry="2.5" fill="#aac875"/><circle cx="80" cy="144" r="3" fill="#38442d"/><circle cx="100" cy="144" r="3" fill="#38442d"/><path d="M86 151Q90 155 94 151" stroke="#38442d" stroke-width="2" fill="none" stroke-linecap="round"/></g>'
 _a=ic.index('<g class="yuz"');_b=ic.index('<g class="stache">');IC=lambda k:ic[:_a]+YUZ%k+ic[_b:]
 def isin(cx,cy,n,c,o,r=760):return ''.join(f'<path d="M{cx} {cy}L{cx+r*math.cos(a):.1f} {cy+r*math.sin(a):.1f}L{cx+r*math.cos(a+math.pi/n):.1f} {cy+r*math.sin(a+math.pi/n):.1f}Z" fill="{c}" opacity="{o}"/>' for a in [i*2*math.pi/n+.1 for i in range(n)])
 def bulut(x,y,s,f=1):return f'<g transform="translate({x} {y}) scale({s*f} {s})"><path d="M-78 26C-104 24 -104 -10 -76 -10C-74 -40 -34 -46 -22 -24C-8 -44 30 -36 30 -10C52 -16 66 2 56 16C70 18 70 30 58 30H-78Z" fill="#fff3d2" stroke="#e2a93c" stroke-width="7" stroke-linejoin="round"/><path d="M-70 10C-60 -8 -40 0 -46 12M-12 -8C4 -20 20 -4 8 8M30 12C40 4 50 10 46 18" fill="none" stroke="#e2a93c" stroke-width="6" stroke-linecap="round"/></g>'
@@ -13,9 +13,9 @@ def zemin(kucuk=0):
     if kucuk:return s+'<circle cx="256" cy="256" r="226" fill="url(#m)"/>'
     return s+'<circle cx="256" cy="248" r="196" fill="#ffd36a" opacity=".28"/><circle cx="256" cy="248" r="178" fill="url(#m)" stroke="#fff3c8" stroke-width="6"/>'+fener(66,132,.62)+fener(446,132,.62)
 def on():return '<path d="M-200 446Q256 398 712 446V720H-200Z" fill="#8c1119"/><path d="M-200 446Q256 398 712 446" fill="none" stroke="#ffc94d" stroke-width="8"/>'
-def deo(k,cx,cy,y=1.05):return f'<g transform="translate({cx} {cy}) scale({k}) translate(-93 -156)">{IC(y)}</g>'
+def deo(k,cx,cy,y=1):return f'<g transform="translate({cx} {cy}) scale({k}) translate(-93 -156)">{IC(y)}</g>'
 def tam():return zemin()+on()+'<ellipse cx="256" cy="450" rx="112" ry="15" fill="#4a0810" opacity=".45"/>'+deo(5.050,252,268)+bulut(92,452,.9)+bulut(424,456,.86,-1)
-def kck():return zemin(1)+deo(6.500,250,262,1.2)
+def kck():return zemin(1)+deo(6.500,250,262,1.15)
 def svg(x,w,vb='0 0 512 512'):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{w}" viewBox="{vb}">{x}</svg>'
 def kose(a,r=.225):
     w=a.width;m=Image.new('L',(w*4,w*4),0);ImageDraw.Draw(m).rounded_rectangle((0,0,w*4-1,w*4-1),int(w*4*r),fill=255);a=a.convert('RGBA');a.putalpha(m.resize((w,w),Image.LANCZOS));return a
