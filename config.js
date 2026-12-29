@@ -14,20 +14,20 @@ window.SITE_CONFIG = {
   web: '',                          // 덩이 홈페이지
   asliYoutube: '',
   // Google Play'de herkese açık yayın başlayınca true yapın: Android'de web'den açanlara "Google Play'de indir" çubuğu görünür
-  // 공유 카드 QR/링크: playLive:true 이고 storeUrl 이 있으면 Google Play 페이지로, 아니면 웹에서 고양이 게임 바로 시작(#cat)
+  // 공유 카드 QR/링크: playLive:true 이고 storeUrl 이 있으면 Google Play 페이지로, 아니면 웹에서 사자 게임 바로 시작(#cat)
   storeUrl: '',
   playLive: false,
-  // 지붕 고양이: true = 하루 1판 무료(그다음은 광고 보고 한 판 더). 테스트 중에는 false (무제한)
+  // 지붕 사자: true = 하루 1판 무료(그다음은 광고 보고 한 판 더). 테스트 중에는 false (무제한)
   catDaily: false,
-  // AI 음성(선희·지민·인준) mp3 주소. 비워 두면 선택지가 보이지 않아요. 주소에 /audio/ 가 들어가야 해요
-  aiVoice: '',
+  // 중국어 AI 음성 다섯 목소리 mp3 주소. 비워 두면 선택지가 보이지 않아요. 주소에 /audio/ 가 들어가야 해요
+  aiVoice: 'audio/v1',
   aiVoiceAdd: [],   // yeni eklenen cümlelerin sesi (tools/make_audio_add.py)
   // Google 로그인 기록 저장: true로 바꾸면 모두에게 보여요. 그 전에는 주소 뒤에 ?cloud=1을 붙여 연 브라우저에서만 보여요
   cloudLive: false,
   // 홈페이지 회원과 잇기: true면 로그인한 사람의 계정 창에 deongi.com 회원 등급이 보여요. 그 전에는 주소 뒤에 ?hesap=1을 붙여 연 브라우저에서만
   hesapLive: false,
   hesapUrl: '',
-  // 첫 화면 날씨(이스탄불): 홈페이지가 30분마다 받아 둔 것을 읽음
+  // 첫 화면 날씨(북경): 홈페이지가 30분마다 받아 둔 것을 읽음
   havaUrl: '',
   // 광고: live:true로 바꾸기 전에는 아무것도 안 보여요. 켤 때는 Play Console '광고 포함'도 '예'로 바꾸세요
   //  provider: 'h5'(웹·지금 Play 앱, AdSense client 필요) 또는 'admob'(Capacitor 앱, 광고 단위 ID 필요)
