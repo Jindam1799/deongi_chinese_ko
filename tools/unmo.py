@@ -62,7 +62,7 @@ def liste(v):
         yield to[0]+'~',uret(v,t,1,2.3,'tek',HF)
         for i,c in enumerate(to,1):yield c,uret(v,t,i,SU[i],'tek',HF)
     for k,t in CF.items():yield k+'~',uret(v,t,1,2.3,'cift',HF)
-    for i,(c,sn) in enumerate(zip(['mā','má','mǎ','mà'],[2.0,1.7,2.4,.85]),1):yield c+'~',uret(v,'妈',i,sn,'on',HF)
+    for i,(c,sn) in enumerate(zip(['mā','má','mǎ','mà'],[1.35,1.2,1.7,.6]),1):yield c+'~~',uret(v,'妈',i,sn,'on',HF)
 if __name__=='__main__':
     for v in('xiaoxiao','yunxi','xiaoyi','xiaoshuang','yunjian'):
         B=collections.defaultdict(dict);buf=collections.defaultdict(bytes);nn=0
