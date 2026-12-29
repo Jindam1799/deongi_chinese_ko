@@ -15,8 +15,8 @@ const B={1:{ad:'자기소개',zh:'自我介绍',n:4,h:0,c:10,t:'이름, 생일, 
 const GR={"1":[["在这部分考试中，你将听到四个简单的问句。","이 부분에서는 간단한 질문 네 개를 들어요."],["请听到提示音之后开始回答。","신호음을 들은 다음 대답을 시작하세요."],["每道题的回答时间是10秒。","문제마다 답변 시간은 10초예요."]],"2":[["在这部分考试中，你将看到提示图，请看图回答。","이 부분에서는 그림이 나와요. 그림을 보고 대답하세요."],["一共有四个问题，每道题的回答时间是6秒。","모두 네 문제이고, 문제마다 답변 시간은 6초예요."]],"3":[["在这部分考试中，你需要完成情景对话。","이 부분에서는 상황에 맞게 대화를 완성해요."],["在每段对话前，你将看到提示图。","대화마다 먼저 그림이 나와요."],["请根据对方说话内容进行回答。","상대방이 한 말에 맞게 대답하세요."],["一共有五个问题，每道题的回答时间是15秒。","모두 다섯 문제이고, 문제마다 답변 시간은 15초예요."]],"4":[["在这部分考试中，你将听到有关你身边的问题，请简单回答。","이 부분에서는 내 생활에 관한 질문을 들어요. 간단히 대답하세요."],["一共有五个问题，每道题的回答时间是25秒。","모두 다섯 문제이고, 문제마다 답변 시간은 25초예요."]],"5":[["在这部分考试中，你将听到四个问题。请发表你的观点和看法。","이 부분에서는 질문 네 개를 들어요. 내 생각과 의견을 말하세요."],["请听到提示音之后，开始回答问题。","신호음을 들은 다음 대답을 시작하세요."],["每道题请你用30秒思考，回答时间是50秒。","문제마다 30초 동안 생각하고, 답변 시간은 50초예요."]],"6":[["在这部分考试中，你将看到提示图，同时还将听到中文的情景叙述。","이 부분에서는 그림을 보면서 상황 설명을 중국어로 들어요."],["假设你处于这种情况之下，你将如何应对？","그런 상황이라면 어떻게 할지 말해 보세요."],["请听到提示音之后，开始回答问题。","신호음을 들은 다음 대답을 시작하세요."],["每道题请你用30秒思考，回答时间是40秒。","문제마다 30초 동안 생각하고, 답변 시간은 40초예요."]],"7":[["在这部分考试中，你将看到四幅连续的图片。","이 부분에서는 이어지는 그림 네 장이 나와요."],["请你根据图片的内容讲述一个完整的故事。","그림 내용에 맞게 이야기 하나를 완성해 말하세요."]]};
 // 7부: 그림을 볼 때와 말하기 직전의 안내말
 const YD=['请认真看下列四幅图片。',['现在请根据图片的内容讲述故事。','请尽量完整详细。讲述时间是90秒。','请听到提示音之后，开始回答。']];
-/* 모의시험 다섯 회: 1부는 늘 같고 2~4부는 정해진 문제, 5~7부는 열렸을 때만 붙음. 회차 구성은 바꾸지 말 것(기록 S.tsc.m, 이어 하기 S.tsc.mi 와 맞물림) */
-const MOK=[1,2,3,4,5],mokL=n=>{const L=(h,b,a,k)=>Array.from({length:k},(_,i)=>h+(b+n-1+i*a));return['11','12','13','14',...L('b',21,5,4),...L('c',26,5,5),...L('d',26,5,5),...L('e',1,5,4),...L('f',1,5,3),'g'+n].map(i=>i==='d38'?'d16':i).map(i=>QM.get(i)).filter(Boolean)};
+/* 모의시험 다섯 회: 1부는 늘 같고 2~4부는 정해진 문제, 5~7부(모두 유료)는 1·2회에만 있고 열렸을 때만 붙음(원주님 결정). 회차 구성은 바꾸지 말 것(기록 S.tsc.m, 이어 하기 S.tsc.mi 와 맞물림) */
+const MOK=[1,2,3,4,5],mokL=n=>{const L=(h,b,a,k)=>Array.from({length:k},(_,i)=>h+(b+n-1+i*a));return['11','12','13','14',...L('b',21,5,4),...L('c',26,5,5),...L('d',26,5,5),...(n<3?[...L('e',1,5,4),...L('f',1,5,3),'g'+n]:[])].map(i=>i==='d38'?'d16':i).map(i=>QM.get(i)).filter(Boolean)};
 const MIC='<svg class="tsmic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.500" y="2.500" width="7" height="12" rx="3.500" fill="currentColor"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V21.500M8.500 21.500h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',KIL='<svg class="tsmic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500" fill="currentColor"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.200"/></svg>';
 
 /* ===== 그림 (320×200) ===== */
@@ -189,11 +189,11 @@ function bolum(k,don){css();if(k!==SK)FL='';A.show('tsc');if(tok)tok.dur();tok=n
 <button class="tssw" type="button" data-ses="1" role="switch" aria-checked="${!st().ses}"><span>내 목소리 녹음하기<small>이 기기에서만 듣고, 앱을 닫으면 사라져요</small></span><i></i></button>`;K().boya(body());SK=k;resimler();body().scrollTop=don||0}
 let SK=0;
 // 모의시험 안내
-function mok(n){css();A.show('tsc');if(tok)tok.dur();tok=null;F=null;sus();mikKapat();uyan(0);geri=open;const L=mokL(n),b0=BL(),s=st(),i=(s.mi||{})[n]||0,dk=Math.round((L.reduce((a,q)=>a+B[q.b].h+B[q.b].c+9,0)+b0.length*18)/60);bas(`모의시험 ${n}회`);
+function mok(n){css();A.show('tsc');if(tok)tok.dur();tok=null;F=null;sus();mikKapat();uyan(0);geri=open;const L=mokL(n),b0=[1,2,3,4,5,6,7].filter(k=>L.some(q=>q.b===k)),HP=n<3?[1,2,3,4,5,6,7]:[1,2,3,4],s=st(),i=(s.mi||{})[n]||0,dk=Math.round((L.reduce((a,q)=>a+B[q.b].h+B[q.b].c+9,0)+b0.length*18)/60);bas(`모의시험 ${n}회`);
  body().innerHTML=`<div class="tskart c"><h3>제${n}회 모의시험</h3><p>시험과 같은 차례와 시간으로 끝까지 이어서 말해요.</p><div class="tschp"><span>${L.length}문제</span><span>약 ${dk}분</span><span>${b0.length<7?'1~4부':'1~7부'}</span></div></div>
 <button class="primary" type="button" data-mb="${n}" data-i="${i}">${i?`${i+1}번 문제부터 이어 하기`:'시험 시작'}</button>${i?`<button class="secondary" type="button" data-mb="${n}" data-i="0">처음부터 다시 하기</button>`:''}
-<div class="tskart tsmt">${[1,2,3,4,5,6,7].map(k=>`<div class="${acik(k)?'':'kp'}"><b>${k}부</b><span>${B[k].ad}<small>${B[k].h?`준비 ${B[k].h}초 · `:''}답변 ${B[k].c}초</small></span><em>${acik(k)?B[k].n+'문제':'준비 중'}</em></div>`).join('')}</div>
-<p class="tsnot">조용한 곳에서 시작해요. 생각이 안 나도 괜찮아요. 떠오르는 한마디부터 말하고, 끝난 뒤 답안과 견주어 다시 말해 봐요.${b0.length<7?' 5~7부는 유료로 준비하고 있어요. 열리면 이 시험에 이어서 나와요.':''}</p>`;body().scrollTop=0}
+<div class="tskart tsmt">${HP.map(k=>`<div class="${acik(k)?'':'kp'}"><b>${k}부</b><span>${B[k].ad}<small>${B[k].h?`준비 ${B[k].h}초 · `:''}답변 ${B[k].c}초</small></span><em>${acik(k)?B[k].n+'문제':'유료 준비 중'}</em></div>`).join('')}</div>
+<p class="tsnot">조용한 곳에서 시작해요. 생각이 안 나도 괜찮아요. 떠오르는 한마디부터 말하고, 끝난 뒤 답안과 견주어 다시 말해 봐요.${n<3&&b0.length<7?' 5~7부는 유료로 준비하고 있어요. 열리면 이 시험에 이어서 나와요.':''}</p>`;body().scrollTop=0}
 
 /* --- 말하기 --- */
 function basla(l,sinav,don,gir,mk,ilk){ctx();A.show('tsc');F={l:l.slice(),i:ilk||0,sinav,don,ek:new Set(),mk};A.attend();geri=()=>{if(F&&F.sinav&&!F.bitti&&!$('tsPs')){durakla('잠깐 멈췄어요')}else don()};if(sinav){F.kay=[];uyan(1)}sinav||gir?giris():soru()}
