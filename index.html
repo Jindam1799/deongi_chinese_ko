@@ -14,7 +14,7 @@ setTimeout(function(){location.href=/iPhone|iPad|iPod/i.test(u)?'kakaoweb://clos
 setTimeout(function(){d.style.visibility=''},2500)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>덩이 중국어 · HSK 단어 게임</title>
-<meta name="description" content="한국에서 북경으로 날아간 씨앗 덩이와 함께 배우는 중국어. HSK 3.0 1~3급 단어와 짝꿍어휘, 병음과 성조, 미니 게임. © 2026 JINDAM LANGUAGE LAB (WONJU)">
+<meta name="description" content="한국에서 북경으로 날아간 씨앗 덩이와 함께 배우는 중국어. HSK 3.0 1~5급 단어 3,600개와 짝꿍어휘, 병음과 성조, 미니 게임. © 2026 JINDAM LANGUAGE LAB (WONJU)">
 <meta property="og:title" content="덩이 중국어 · HSK 단어 게임">
 <meta property="og:description" content="북경에 떨어진 씨앗 덩이와 함께 HSK 단어를 짝꿍어휘로 익혀요. 풍선 탄 덩이, 덩이점프, 지붕 사자까지!">
 <meta property="og:type" content="website">
@@ -1246,7 +1246,7 @@ body.ywide .app{max-width:none}body.ywide .app{max-height:none}body.ywide #yaz .
 .gpr{min-width:104px}.gpr b{display:block;font-size:24px}.gpr i{display:block;font-style:normal;color:#b3282d;font-size:14px}.gpr small{font-size:12.5px;color:#7a6a6a}
 .dstory .lang,.glang{display:none!important}.hbtns .lang{display:none}
 </style>
-<script src="gece.js?v=2"></script>
+<script src="gece.js?v=3"></script>
 </head>
 <body>
 <div class="topcap" id="topcap" aria-hidden="true"></div>
@@ -1256,7 +1256,7 @@ window.INTRO_SKY=function(m){var x=c[m]||c.day,d=document.documentElement;d.styl
 window.INTRO_END=function(){var d=document.documentElement;d.style.background='';document.body.style.background='';document.getElementById('topcap').style.background='';GECE.bar('#ffffff')};
 INTRO_SKY('yuk');
 /* 0'dan 100'e sayaç: gerçek yüklemeyi izler (dosyalar + yazı tipleri + sahne); 100 olunca giriş ekranı açılır */
-var W={'app.js':34,'char.js':6,'hsk3.js':8,'manzara.js':8,'beijing.js':6},hedef=2,v=0,f=0,s=0,hz=0,done=0,b0=0,t0=performance.now(),son=t0,az=matchMedia('(prefers-reduced-motion:reduce)').matches,E=function(){return document.getElementById('iSay')};
+var W={'app.js':34,'char.js':6,'hsk3.js':4,'hsk4.js':5,'hsk5.js':6,'manzara.js':8,'beijing.js':6},hedef=2,v=0,f=0,s=0,hz=0,done=0,b0=0,t0=performance.now(),son=t0,az=matchMedia('(prefers-reduced-motion:reduce)').matches,E=function(){return document.getElementById('iSay')};
 function ekle(n){hedef=Math.min(94,hedef+n)}
 document.addEventListener('load',function(e){var x=e.target;if(x&&x.tagName==='SCRIPT'&&x.src&&!done){var n=x.src.split('/').pop().split('?')[0];ekle(W[n]||1.4)}},true);
 function yaz(){var e=E();if(!e)return;var o=v%10,t=v/10%10,T=Math.floor(t)+Math.max(0,o-9),h=v>99?v-99:0,c=e.querySelectorAll('.isk i');if(az){o=Math.floor(v)%10;T=Math.floor(v/10)%10;h=v>=100?1:0}
@@ -1290,7 +1290,7 @@ setTimeout(function(){f=1},2500)})();</script>
   <div class="ihead">
    <h1 lang="ko">덩이</h1>
    <p class="isub"><span class="irib"><b>중국어 공부</b><em>HSK 3.0</em></span></p>
-   <p class="itag">병음 · 1급 · 2급 · 3급 · 짝꿍어휘</p>
+   <p class="itag">병음 · 1급~5급 · 짝꿍어휘</p>
   </div>
   <div class="imascot" id="iMascot" aria-hidden="true"></div>
   <p class="ipress" id="iPress">화면을 눌러 시작하기</p>
@@ -1653,25 +1653,27 @@ setTimeout(function(){f=1},2500)})();</script>
  <div class="djpad" id="djPad" hidden><div><button type="button" class="dir" data-k="l" aria-label="Sol"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="dir" data-k="r" aria-label="Sağ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button type="button" class="jmp" data-k="j" aria-label="Zıpla"><svg viewBox="0 0 24 24"><path d="M12 19V6M5.500 12.500L12 6l6.500 6.500"/></svg></button></div>
  <div class="djq" id="djQ" hidden></div><div class="djov" id="djO" hidden></div><button type="button" id="djQn" hidden></button>
 </section>
-<script src="icons.js?v=2"></script>
-<script src="config.js?v=2"></script>
-<script src="char.js?v=2"></script>
-<script src="data/hsk1.js?v=2"></script>
-<script src="data/hsk2.js?v=2"></script>
-<script src="data/hsk3.js?v=2"></script>
-<script src="data/daily.js?v=2"></script>
-<script src="kedi.js?v=2"></script>
-<script src="scenes.js?v=2"></script>
-<script src="manzara.js?v=2"></script>
-<script src="cizgi.js?v=2"></script>
-<script src="beijing.js?v=2"></script>
-<script src="pencil.js?v=2"></script>
-<script src="evrim.js?v=2"></script>
-<script src="ucus.js?v=2"></script>
-<script src="ads.js?v=2"></script>
-<script src="sula.js?v=2"></script>
-<script src="hava.js?v=2"></script>
-<script src="logo.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="icons.js?v=3"></script>
+<script src="config.js?v=3"></script>
+<script src="char.js?v=3"></script>
+<script src="data/hsk1.js?v=3"></script>
+<script src="data/hsk2.js?v=3"></script>
+<script src="data/hsk3.js?v=3"></script>
+<script src="data/hsk4.js?v=3"></script>
+<script src="data/hsk5.js?v=3"></script>
+<script src="data/daily.js?v=3"></script>
+<script src="kedi.js?v=3"></script>
+<script src="scenes.js?v=3"></script>
+<script src="manzara.js?v=3"></script>
+<script src="cizgi.js?v=3"></script>
+<script src="beijing.js?v=3"></script>
+<script src="pencil.js?v=3"></script>
+<script src="evrim.js?v=3"></script>
+<script src="ucus.js?v=3"></script>
+<script src="ads.js?v=3"></script>
+<script src="sula.js?v=3"></script>
+<script src="hava.js?v=3"></script>
+<script src="logo.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

@@ -21,7 +21,8 @@ window.SITE_CONFIG = {
   catDaily: false,
   // 중국어 AI 음성 다섯 목소리 mp3 주소. 비워 두면 선택지가 보이지 않아요. 주소에 /audio/ 가 들어가야 해요
   aiVoice: 'audio/v1',
-  aiVoiceAdd: [],   // yeni eklenen cümlelerin sesi (tools/make_audio_add.py)
+  aiVoiceAdd: ['audio/x1'],   // 새로 만든 소리 (tools/ses_mac.py)
+  aiVoiceShared: 'https://jindam1799.github.io/JINDAM_CHINESE_JINAH/voice/v2',   // 4급·5급: 공용 중국어 음성
   // Google 로그인 기록 저장: true로 바꾸면 모두에게 보여요. 그 전에는 주소 뒤에 ?cloud=1을 붙여 연 브라우저에서만 보여요
   cloudLive: false,
   // 홈페이지 회원과 잇기: true면 로그인한 사람의 계정 창에 deongi.com 회원 등급이 보여요. 그 전에는 주소 뒤에 ?hesap=1을 붙여 연 브라우저에서만

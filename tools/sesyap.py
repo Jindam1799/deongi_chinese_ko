@@ -5,7 +5,7 @@ V='/home/claude/jindam1799/JINDAM_CHINESE_JINAH/voice/v2/';R='/home/claude/deong
 KAY={'支':'支','得':'得','岔':'差','知':'支','德':'得'}
 T=collections.OrderedDict()
 for w in json.load(open('/tmp/W.json')):T[w[0]]=KAY.get(w[0],w[0]);T[w[1]]=w[1]
-for n in(1,2,3):
+for n in(1,2,3,4,5):
     for l in open(R+f'data/hsk{n}.js'):
         p=l.strip().split('|')
         if len(p)>=4:

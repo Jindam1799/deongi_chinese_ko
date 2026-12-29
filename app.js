@@ -49,7 +49,7 @@ const clash=(a,b)=>{const p=s=>norm(s).split(/[,;\/·]/).map(x=>x.replace(/\s/g,
 // 병음: 성조 없는 글자 (풍선 게임)
 const pyFlat=p=>String(p||'').toLowerCase().normalize('NFD').replace(/u\u0308/g,'ü').replace(/[\u0300-\u036f]/g,'');
 // 여러 소리로 읽는 글자는 같은 소리의 다른 글자로 읽힘 (화면은 그대로)
-const PRON={'还|huán':'环','长|zhǎng':'掌','地|de':'的','得|de':'的','得|dé':'德','只|zhī':'知','只|zhǐ':'纸','教|jiāo':'交','角|jiǎo':'脚','为|wèi':'位','行|xíng':'形','差|chà':'岔','还|hái':'孩','长|cháng':'常','背|bēi':'杯'};
+const PRON={'还|huán':'环','长|zhǎng':'掌','地|de':'的','得|de':'的','得|dé':'德','只|zhī':'知','只|zhǐ':'纸','教|jiāo':'交','角|jiǎo':'脚','为|wèi':'位','行|xíng':'形','差|chà':'岔','还|hái':'孩','长|cháng':'常','背|bēi':'杯','看|kān':'刊','着|zháo':'着！','种|zhǒng':'肿','干|gān':'甘','干|gàn':'赣','重|chóng':'虫','空|kòng':'控','数|shǔ':'鼠','处|chù':'触','处|chǔ':'楚','薄|báo':'雹','冲|chōng':'充','得|děi':'得！','好|hào':'号','地|dì':'第','种|zhòng':'众','行|háng':'航','为|wéi':'围','重|zhòng':'众','数|shù':'树','背|bèi':'被','倒|dào':'到','倒|dǎo':'岛','当|dàng':'荡','量|liàng':'亮','量|liáng':'凉','系|jì':'记','系|xì':'细','调|diào':'掉','调|tiáo':'条','血|xiě':'写','假|jiǎ':'甲','待|dāi':'呆','扇|shān':'山','挣|zhèng':'正','曾|céng':'层'};
 
 // ---------- dil ----------
 const TX={
@@ -99,7 +99,7 @@ tr:{sub:'Korece öğren\nA1–C2 · TOPIK Ⅰ·Ⅱ',a2hsT:'📲 Ana ekrana ekle 
  fam:{petal:'Gönül Çiçeği',mushroom:'Gönül Mantarı',succulent:'Gönül Sukulenti',clover:'Gönül Yaprağı',berry:'Gönül Meyvesi',tree:'Gönül Ağacı'},
  route:{sunflower:'Altın Ayçiçeği',rose:'Kraliçe Gül',hibiscus:'Cesur Hibiskus',matsutake:'Kral Matsutake',horn:'Şık Boynuzlu Mantar',reishi:'Parlak Reishi',undulata:'Dev Undulata',euphorbia:'Nazlı Sütleğen',cactus:'Azimli Kaktüs',lucky:'Şanslı Dört Yapraklı Yonca',silver:'Ay Işığı Yoncası',crimson:'Sevecen Kırmızı Yonca',strawberry:'Tatlı Dev Çilek',blueberry:'Yıldızlı Yaban Mersini',raspberry:'Canlı Ahududu',oak:'Sağlam Meşe',willow:'Rüzgârlı Söğüt',ginkgo:'Altın Ginkgo'},
  way:'Yol'},
-ko:{sub:'중국어 공부\nHSK 3.0 · 1~3급',a2hsT:'📲 홈 화면에 추가하기 (앱처럼 쓰기)',igSub:'문의 및 협업',installBtn:'홈 화면에 추가',
+ko:{sub:'중국어 공부\nHSK 3.0 · 1~5급',a2hsT:'📲 홈 화면에 추가하기 (앱처럼 쓰기)',igSub:'문의 및 협업',installBtn:'홈 화면에 추가',
  and1:'이 페이지를 Chrome에서 열어요.',and2:'오른쪽 위 ⋮ 메뉴를 눌러요.',and3:'“홈 화면에 추가” 또는 “앱 설치”를 골라요.',
  ios1:'이 페이지를 Safari에서 열어요.',ios2:'아래쪽 공유 버튼(□↑)을 눌러요.',ios3:'“홈 화면에 추가”를 고르고 “추가”를 눌러요.',feedback:'💬 덩이는 앞으로도 꾸준히 업데이트돼요. 공부하면서 어려운 점이나 필요한 게 있으면 언제든 건의해 주세요!',rvH:'단어 검수 (편집자)',rvOpen:'검수 모드 열기',rvTitle:'단어 검수',rvSend:'보내기',rvMean:'한국어 뜻',rvPairs:'짝꿍어휘 (중국어 = 한국어)',rvAdd:'+ 짝꿍어휘 추가',rvNote:'메모 (선택)',rvNotePh:'예: 이 단어는 오래된 말, … 가 더 자연스러움',rvEmpty:'이 필터에 해당하는 단어가 없어요.',
  rvAll:'전체',rvTodo:'안 본 것',rvOkF:'맞음',rvEditF:'고침',rvDelF:'뺄 것',rvNewF:'검토할 단어',rvOkBtn:'✓ 맞아요',rvSaveBtn:'✓ 저장',rvDelBtn:'🗑 빼기',rvUndel:'↺ 되돌리기',
@@ -667,7 +667,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
  let el=null;
  if(t==='learn'){el=$('tabLearn');el.innerHTML=hd(lb.learn,L2('Ne çalışmak istersin?','무엇을 공부할까요?'))+ls(
    it('py','<span lang="zh-Latn">ā</span>','병음과 성조','소리부터 가볍게. 처음이라면 여기부터')
-  +it('words','<span lang="zh-CN">字</span>','단어','HSK 3.0 · 1급부터 3급까지, 짝꿍어휘와 함께')
+  +it('words','<span lang="zh-CN">字</span>','단어','HSK 3.0 · 1급부터 5급까지, 짝꿍어휘와 함께')
   +it('gram','🧩','문법','자료를 준비하고 있어요','준비 중')
   +it('write','✏','쓰기','한자 쓰기를 준비하고 있어요','준비 중'))}
  if(t==='play'){el=$('tabPlay');let d1=false,d2=false;try{d1=dqDone();d2=hmDone()}catch(e){}el.innerHTML=hd(lb.play,L2('Oynayarak öğren','놀면서 배워요'))+ls(
@@ -1517,7 +1517,7 @@ function grTab(){const ko=S.lang==='ko',st=S.gram||{};
 // ---------- 🐱 지붕 사자 (Çatı Kedisi): 이스탄불 지붕 횡스크롤 러너 + 단어 고르기 ----------
 const CR={on:false};
 function crTier(id){const L=lvById(id);return(L?L.words:[]).filter(w=>!w.parent&&w.ko.length<=6&&w.tr&&w.tr.length<=40)}
-function crWords(){CR.tiers=[crTier('HSK1'),crTier('HSK2'),crTier('HSK3')].filter(t=>t.length>=8);if(!CR.tiers.length)CR.tiers=[ALL.filter(w=>w.ko.length<=6)];return CR.tiers[0]}
+function crWords(){const k=Math.max(0,Math.min(4,ORDER.indexOf(S.lv)));CR.tiers=[Math.max(0,k-1),k,Math.min(4,k+1)].map(i=>crTier('HSK'+(i+1))).filter(t=>t.length>=8);if(!CR.tiers.length)CR.tiers=[ALL.filter(w=>w.ko.length<=6)];return CR.tiers[0]}
 function crPool(){const T=CR.tiers||[CR.ws],k=CR.t<25?0:CR.t<50?1:2;return T[Math.min(k,T.length-1)]}
 // kısa anlam: parantezli notları at ("(olumsuzla) hiç" → "hiç"), ilk anlamı al; boş kalırsa tamamını göster
 const crShort=t=>{const all=String(t||'').trim(),noP=all.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();let f=(noP.split(/[,;]/)[0]||'').trim();if(!f)f=all.split(/[,;]/)[0].trim()||all;return f.length>22?f.slice(0,21)+'…':f};
@@ -2388,7 +2388,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['1.1','2026-12-29',{ko:['중국어 AI 목소리 다섯 가지: 샤오샤오, 윈시, 샤오이, 샤오솽, 윈젠 (설정 → 소리)','자금성, 각루, 이화원, 만리장성 풍경을 새로 그렸어요','배경음악을 중국 민요 6곡으로 바꿨어요','덩이가 동그란 안경을 선물받아요']}],
+ ['1.1','2026-12-29',{ko:['HSK 4급 1,000개와 5급 1,600개, 짝꿍어휘까지 들어왔어요','중국어 AI 목소리 다섯 가지: 샤오샤오, 윈시, 샤오이, 샤오솽, 윈젠 (설정 → 소리)','자금성, 각루, 이화원, 만리장성 풍경을 새로 그렸어요','배경음악을 중국 민요 6곡으로 바꿨어요','덩이가 동그란 안경을 선물받아요']}],
  ['1.0','2026-12-29',{ko:['덩이 중국어가 태어났어요! 새 HSK 3.0 1~3급 단어 1,000개와 짝꿍어휘 3,000개','병음과 성조, 단어 퀴즈와 카드, 진도표와 복습','풍선 탄 덩이, 덩이점프, 지붕 사자, 오늘의 문제','자금성, 천단, 만리장성, 후통, 이화원, 전문대가… 날마다 바뀌는 북경 풍경']}]
 ];
 const BUILD=((document.querySelector('script[src*="app.js?v="]')||{}).src||'').replace(/.*v=(\d+).*/,'$1');
@@ -2697,9 +2697,14 @@ const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replac
  const idx=p=>{if(!IX.has(p)){const q=fetch(p+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});IX.set(p,q);q.catch(()=>IX.delete(p))}return IX.get(p)};
  // ek ses paketleri (yeni eklenen cümleler): SITE_CONFIG.aiVoiceAdd = ['audio/x1', …]
  const adds=((window.SITE_CONFIG&&SITE_CONFIG.aiVoiceAdd)||[]).map(x=>x.replace(/\/$/,''));
+ // 공용 음성: 목소리마다 index.json(번호·길이) + 12개씩 묶은 .bin
+ const SH=((window.SITE_CONFIG&&SITE_CONFIG.aiVoiceShared)||'').replace(/\/$/,''),BK=new Map();
+ const kitap=v=>{if(!BK.has(v)){const q=fetch(SH+'/'+v+'/index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const m=new Map();let i=0;j.packs.forEach((n,no)=>{for(let k=0,at=0;k<n;k++,i++){const l=parseInt(j.lens.substr(i*4,4),36);m.set(j.ids.substr(i*10,10),[no,at,l]);at+=l}});return m});BK.set(v,q);q.catch(()=>BK.delete(v))}return BK.get(v)};
+ const no=t=>{t=String(t).normalize('NFC');const k=t.replace(/[^0-9A-Za-z\u3400-\u9fff]/g,'')+(/[?？]\s*[”’」』"']*\s*$/.test(t)?'?':'');let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<k.length;i++){const c=k.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(a>>>0).toString(16).padStart(8,'0')+(b&255).toString(16).padStart(2,'0')};
+ async function ortak(v,t){if(!SH)return null;const w=(await kitap(v)).get(no(t));if(!w)return null;const r=await fetch(SH+'/'+v+'/'+w[0]+'.bin',{headers:{Range:`bytes=${w[1]}-${w[1]+w[2]-1}`}});if(!r.ok)return null;let b=await r.arrayBuffer();if(r.status!==206)b=b.slice(w[1],w[1]+w[2]);return b.byteLength===w[2]?new Blob([b],{type:'audio/mpeg'}):null}
  async function load(v,t){let p=base+'/'+v.slice(3)+'/'+hash(t),key=p+'.bin?t='+encodeURIComponent(t);let c=null;
   try{c=await caches.open('deongi-cn-voice-1');const m=await c.match(key);if(m)return await m.blob()}catch(e){}
-  let ix=null;for(const bs of [base].concat(adds)){const pp=bs+'/'+v.slice(3)+'/'+hash(t);let j=null;try{j=await idx(pp)}catch(e){}if(j&&Object.prototype.hasOwnProperty.call(j,t)){p=pp;ix=j;break}}if(!ix){const pb=await premAudio(v.slice(3),hash(t),t);if(pb){try{if(c)await c.put(key,new Response(pb))}catch(e){}return pb}throw 0}const[o,n]=ix[t],r=await fetch(p+'.bin',{headers:{Range:`bytes=${o}-${o+n-1}`}});if(!r.ok)throw 0;
+  let ix=null;for(const bs of [base,'*'].concat(adds)){if(bs==='*'){const pb=/^.！$/.test(t)?null:await ortak(v.slice(3),t).catch(()=>null);if(pb){try{if(c)await c.put(key,new Response(pb))}catch(e){}return pb}continue}const pp=bs+'/'+v.slice(3)+'/'+hash(t);let j=null;try{j=await idx(pp)}catch(e){}if(j&&Object.prototype.hasOwnProperty.call(j,t)){p=pp;ix=j;break}}if(!ix){const pb=await premAudio(v.slice(3),hash(t),t);if(pb){try{if(c)await c.put(key,new Response(pb))}catch(e){}return pb}throw 0}const[o,n]=ix[t],r=await fetch(p+'.bin',{headers:{Range:`bytes=${o}-${o+n-1}`}});if(!r.ok)throw 0;
   let b=await r.arrayBuffer();if(r.status!==206)b=b.slice(o,o+n);if(b.byteLength!==n)throw 0;b=new Blob([b],{type:'audio/mpeg'});
   try{if(c)await c.put(key,new Response(b))}catch(e){}return b}
  const get=t=>{const v=cur()||AZV[0][0],k=v+'|'+t;if(!BL.has(k)){const q=load(v,t);BL.set(k,q);q.catch(()=>BL.delete(k));while(BL.size>120)BL.delete(BL.keys().next().value)}return BL.get(k)};
@@ -2724,7 +2729,7 @@ function speak(text,force){
 // tag: 'fix' (hata çözümü) | 'news' (haber); only: bu kullanıcıya özel göster (ör. Samsung)
 const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent||'');
 const NOTICES=[
- {id:'cn-1',date:'2026-12-29',tag:'news',ko:{t:'덩이가 북경에 도착했어요!',b:'<p>한국에서 날아온 덩이와 함께 중국어를 배워요. 지금은 <b>HSK 1~3급 단어 1,000개</b>와 짝꿍어휘, 게임 네 가지가 있어요.</p><p><b>문법과 쓰기</b>는 준비하고 있어요. 단어가 틀렸거나 필요한 기능이 있으면 언제든 알려 주세요!</p>'}}
+ {id:'cn-1',date:'2026-12-29',tag:'news',ko:{t:'덩이가 북경에 도착했어요!',b:'<p>한국에서 날아온 덩이와 함께 중국어를 배워요. 지금은 <b>HSK 1~5급 단어 3,600개</b>와 짝꿍어휘, 게임 네 가지가 있어요.</p><p><b>문법과 쓰기</b>는 준비하고 있어요. 단어가 틀렸거나 필요한 기능이 있으면 언제든 알려 주세요!</p>'}}
 ];
 function ntcSeen(){return S.ntcSeen||(S.ntcSeen=[])}
 function renderNotices(){try{const ko=S.lang==='ko',seen=ntcSeen(),list=NOTICES.filter(n=>!n.only||n.only());
@@ -2789,7 +2794,7 @@ $('iScene').innerHTML=(DSC.turkiye||DSC.istSVG0||DSC.istSVG)('auto');DSC.istFit(
 const GD={ko:{ui:{skip:'건너뛰기 ›',tap:'터치 ›',start:'시작!'},s:[
  ['hello','<b>你好!</b> 저는 덩이예요. 한국에서 바람을 타고 북경까지 날아왔어요!','jump'],
  ['wonju','<b>덩이</b>는 한국 사람을 위한 중국어 학습 앱이에요. 저도 여러분과 같이 처음부터 배우고 있어요.','wave'],
- ['levels','새 HSK 3.0 단어 1,000개를 <b>1급, 2급, 3급</b>으로 나눴어요. 단어마다 짝꿍어휘가 세 개씩 있어요.','bounce'],
+ ['levels','새 HSK 3.0 단어 3,600개를 <b>1급부터 5급</b>까지 나눴어요. 단어마다 짝꿍어휘가 세 개씩 있어요.','bounce'],
  ['pair','단어를 따로 외우지 않아도 괜찮아요. <b>喝水</b>, <b>喝茶</b>처럼 <b>덩어리로</b> 만나면 입에 더 잘 붙어요.','wiggle'],
  ['roof','풍선 탄 덩이, 덩이점프, 지붕 사자로 놀다 보면 배운 단어를 자꾸 다시 만나요.','spin'],
  ['grow','틀려도 괜찮아요. 익숙해질 때까지 다시 나와요. 맞힐 때마다 물 한 방울, 저는 쑥쑥 자라요!','squish'],
@@ -2828,7 +2833,7 @@ function gdVis(v){
  if(v==='hello')gdSparks(10);
  if(v==='wonju')add(`<div class="gcard gwj"><span class="gheart">💚</span><b>덩이</b><small>JINDAM LANGUAGE LAB</small></div>`);
  if(v==='roof')add(`<div class="groof"><svg viewBox="0 0 250 170"><defs><clipPath id="grc"><path d="M8 74Q30 70 46 54L82 20H168L204 54Q220 70 242 74Q214 82 196 76H54Q36 82 8 74Z"/></clipPath></defs><rect x="30" y="72" width="190" height="94" rx="10" fill="#f3e6cc"/><rect x="30" y="72" width="190" height="94" rx="10" fill="#fffaf0" transform="translate(4 0) scale(.97 1)"/><rect x="36" y="72" width="8" height="94" fill="#9a6a42"/><rect x="206" y="72" width="8" height="94" fill="#9a6a42"/><rect x="30" y="72" width="190" height="8" fill="#7a5034"/><path d="M8 74Q30 70 46 54L82 20H168L204 54Q220 70 242 74Q214 82 196 76H54Q36 82 8 74Z" fill="#3e5a8a"/><g clip-path="url(#grc)">${Array.from({length:34},(_,i)=>`<path d="M${8+i*7} 80L${48+i*4.6} 18" stroke="#5274a8" stroke-width="3"/>`).join('')}</g><path d="M8 74Q30 70 46 54L82 20M242 74Q220 70 204 54L168 20" stroke="#24406a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M78 20H172" stroke="#24406a" stroke-width="9" stroke-linecap="round"/><path d="M80 25H170" stroke="#e9c46a" stroke-width="2"/><path d="M74 18Q68 8 60 10M176 18Q182 8 190 10" stroke="#24406a" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="125" cy="48" r="11" fill="#fff6dc" stroke="#e9c46a" stroke-width="3"/><path d="M125 39v18M116 48h18" stroke="#e9c46a" stroke-width="2"/></svg><div class="gin"><span>A1–C2</span><span>TOPIK Ⅰ</span><span>TOPIK Ⅱ</span><span>漢字</span></div></div>`);
- if(v==='levels'){['1급|300','2급|200','3급|500'].forEach((x,k)=>{const q=x.split('|');add(`<div class="gcard glv">HSK ${q[0]}<small>단어 ${q[1]}개</small></div>`,.1+k*.3)})}
+ if(v==='levels'){['1급|300','2급|200','3급|500','4급|1,000','5급|1,600'].forEach((x,k)=>{const q=x.split('|');add(`<div class="gcard glv">HSK ${q[0]}<small>단어 ${q[1]}개</small></div>`,.1+k*.3)})}
  if(v==='pair')[['喝水','hē shuǐ','물을 마시다'],['喝茶','hē chá','차를 마시다'],['喝牛奶','hē niúnǎi','우유를 마시다']].forEach((x,k)=>add(`<div class="gcard gpr"><b lang="zh-CN">${x[0]}</b><i>${x[1]}</i><small>${x[2]}</small></div>`,.1+k*.3));
  if(v==='grow'){const pet=S.pet||'petal';add(`<div class="ggrow"><div class="gp">${art(1,pet,'','')}</div><span class="gar">›</span><div class="gp">${art(3,pet,'','')}</div><span class="gar">›</span><div class="gp">${art(7,pet,'','')}</div><span class="gar">›</span><div class="gp gbig">${art(12,pet,S.route||(pet==='petal'?'sunflower':''),'')}</div></div>`);[...box.querySelectorAll('.ggrow>*')].forEach((e,k)=>{e.classList.add('gpop');e.style.animationDelay=(.15+k*.3)+'s'})}
  if(v==='all'){['HSK 1','HSK 2','HSK 3','짝꿍어휘','🌱'].forEach((x,k)=>add(`<span class="gtag">${x}</span>`,.08*k))}
@@ -3018,7 +3023,7 @@ const ONB=(()=>{
  const KIP=['card','quiz','quiz'],mode=()=>KIP[(S.pathAct||0)%KIP.length];
  function items(){const d=dayNo(),it=[];
   if(S.path){const{a,i,x}=cur();it.push(x?{k:'step',ok:S.pathDay===d,more:S.pathDay===d,t:S.pathDay===d?'오늘의 한 칸 완료':x.L.name+' · '+x.u.key,s:(S.pathDay===d?'다음: ':'')+(mode()==='card'?'카드':'퀴즈')+' · '+x.u.key+' · '+Math.round(pct(x.u)*100)+'%'+(S.pathDay===d?' · 더 해도 돼요':'')}:{k:'done',ok:true,t:'지금 있는 단어를 모두 익혔어요!',s:'복습과 게임으로 계속 만나요'})}
-  else it.push({k:'pick',ok:false,t:'공부할 급수 고르기',s:'HSK 1급부터 3급까지'});
+  else it.push({k:'pick',ok:false,t:'공부할 급수 고르기',s:'HSK 1급부터 5급까지'});
   if(window.DAILY)it.push({k:'daily',ok:dqDone(),t:'오늘의 문제',s:'매일 1문제'});
   const due=dueIds().length;it.push(due?{k:'review',ok:false,t:`복습: ${due}단어`,s:'잊기 전에 다시 만나기'}:{k:'hman',ok:hmDone(),t:'풍선 탄 덩이',s:'오늘의 단어 게임'});return it}
  function card(){try{const c=$('hCont');if(!c)return;el();let k=$('obDay');if(!k){k=document.createElement('button');k.type='button';k.id='obDay';c.parentNode.insertBefore(k,c);k.onclick=openDay}
@@ -3032,7 +3037,7 @@ const ONB=(()=>{
  function run(){const{x}=cur();if(!x)return;S.lv=x.L.id;S.unit=x.u.key;S.pathRun=1;save();mode()==='card'?startCards():start('normal')}
  function onFinish(){if(!S.pathRun)return;S.pathRun=null;S.pathDay=dayNo();S.pathAct=(S.pathAct||0)+1;save()}
  function pick(){el();const m=pen('mPick',e=>{const b=e.target.closest('[data-pk]');if(b){S.path={lv:b.dataset.pk,since:dayNo()};S.lv=b.dataset.pk;S.unit='all';S.pathAct=0;save();$('mPick').hidden=true;renderHome();return}if(e.target.id==='mPick'&&S.path)$('mPick').hidden=true});
-  const P={HSK1:['一','처음 만나요','인사, 숫자, 가족, 음식'],HSK2:['二','조금 알아요','길 찾기, 여행, 학교, 취미'],HSK3:['三','꽤 익숙해요','생각과 느낌, 도시, 날씨']};
+  const P={HSK1:['一','처음 만나요','인사, 숫자, 가족, 음식'],HSK2:['二','조금 알아요','길 찾기, 여행, 학교, 취미'],HSK3:['三','꽤 익숙해요','생각과 느낌, 도시, 날씨'],HSK4:['四','대화가 돼요','감정, 회사, 여행, 건강'],HSK5:['五','깊이 배워요','사회, 문화, 일, 생각']};
   m.firstChild.innerHTML=`<div class="pkart">${art()}</div><h2>어디서부터 시작할까요?</h2><p>언제든 설정에서 바꿀 수 있어요</p>${LEVELS.map(L=>`<button class="pkr" type="button" data-pk="${L.id}"><i lang="zh-CN">${(P[L.id]||[L.id])[0]}</i><span><b>${L.name} · ${(P[L.id]||['','' ])[1]}</b><small>${(P[L.id]||['','',''])[2]} · 단어 ${L.words.length}개</small></span></button>`).join('')}`;m.hidden=false}
  setTimeout(()=>{try{card()}catch(e){}},0);
  return{pick,lesson(){PYL.open()},card,onFinish,hangulBtn(){},busy:()=>false}})();

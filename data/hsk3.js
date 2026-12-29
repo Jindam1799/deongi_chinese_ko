@@ -88,7 +88,7 @@
 作业|zuòyè|숙제|做作业=zuò zuòyè=숙제를 하다;写作业=xiě zuòyè=숙제를 하다;完成作业=wánchéng zuòyè=숙제를 끝내다
 #집과 물건
 冰箱|bīngxiāng|냉장고|放进冰箱=fàngjìn bīngxiāng=냉장고에 넣다;冰箱里=bīngxiāng li=냉장고 안에;打开冰箱=dǎkāi bīngxiāng=냉장고를 열다
-灯|dēng|등, 전등|开灯=kāi dēng=불을 켜다;关灯=guān dēng=불을 끄다;一盏-灯=yì zhǎn dēng=등 하나
+灯|dēng|등, 전등|开灯=kāi dēng=불을 켜다;关灯=guān dēng=불을 끄다;一盏灯=yì zhǎn dēng=등 하나
 电|diàn|전기|没电了=méi diàn le=전기가 나갔다·배터리가 다 됐다;用电=yòng diàn=전기를 사용하다;停电=tíngdiàn=정전되다
 电梯|diàntī|엘리베이터|坐电梯=zuò diàntī=엘리베이터를 타다;等电梯=děng diàntī=엘리베이터를 기다리다;电梯里=diàntī li=엘리베이터 안
 电子书|diànzǐshū|전자책|看电子书=kàn diànzǐshū=전자책을 읽다;买电子书=mǎi diànzǐshū=전자책을 사다;一本电子书=yì běn diànzǐshū=전자책 한 권
@@ -308,7 +308,7 @@
 历史|lìshǐ|역사|中国历史=Zhōngguó lìshǐ=중국 역사;学历史=xué lìshǐ=역사를 배우다;历史故事=lìshǐ gùshi=역사 이야기
 聊|liáo|이야기하다, 수다 떨다|跟朋友聊=gēn péngyou liáo=친구와 이야기하다;聊一会儿=liáo yíhuìr=잠깐 이야기하다;聊工作=liáo gōngzuò=일에 대해 이야기하다
 聊天儿|liáo tiānr|이야기하다, 수다 떨다|一起聊天儿=yìqǐ liáo tiānr=함께 이야기하다;跟朋友聊天儿=gēn péngyou liáo tiānr=친구와 수다 떨다;聊一会儿天=liáo yíhuìr tiān=잠깐 이야기하다
-拍照|pāi zhào|사진을 찍다|一起拍照=yìqǐ pāi zhào=함께 사진 찍다;给朋友拍照=gěi péngyou pāi zhào=친구의 사진을 찍어주다;拍照留念-=pāi zhào liúniàn=기념사진을 찍다
+拍照|pāi zhào|사진을 찍다|一起拍照=yìqǐ pāi zhào=함께 사진 찍다;给朋友拍照=gěi péngyou pāi zhào=친구의 사진을 찍어주다;拍照留念=pāi zhào liúniàn=기념사진을 찍다
 请假|qǐng jià|휴가·결석을 신청하다|跟老师请假=gēn lǎoshī qǐng jià=선생님께 결석을 말하다;请一天假=qǐng yì tiān jiǎ=하루 휴가를 내다;因为生病请假=yīnwèi shēng bìng qǐng jià=아파서 휴가를 내다
 体育|tǐyù|체육, 스포츠|体育课=tǐyù kè=체육 수업;体育活动=tǐyù huódòng=체육 활동;喜欢体育=xǐhuan tǐyù=스포츠를 좋아하다
 跳|tiào|뛰다, 점프하다|跳起来=tiào qǐlái=뛰어오르다;跳得很高=tiào de hěn gāo=높이 뛰다;跳下去=tiào xiàqù=뛰어내리다
@@ -493,12 +493,12 @@
 更|gèng|더, 더욱|更好=gèng hǎo=더 좋다;更方便=gèng fāngbiàn=더 편리하다;更喜欢=gèng xǐhuan=더 좋아하다
 关于|guānyú|~에 관하여|关于工作=guānyú gōngzuò=업무에 관하여;关于这个问题=guānyú zhège wèntí=이 문제에 관하여;关于中国文化=guānyú Zhōngguó wénhuà=중국 문화에 관하여
 好多|hǎoduō|아주 많다|好多人=hǎoduō rén=아주 많은 사람;好多东西=hǎoduō dōngxi=아주 많은 물건;好多天=hǎoduō tiān=여러 날
-或|huò|또는|或早或晚=huò zǎo huò wǎn=빠르든 늦든;或多或少-=huòduō-huòshǎo=많든 적든, 어느 정도;或这或那=huò zhè huò nà=이것 또는 저것
+或|huò|또는|或早或晚=huò zǎo huò wǎn=빠르든 늦든;或多或少=huòduō-huòshǎo=많든 적든, 어느 정도;或这或那=huò zhè huò nà=이것 또는 저것
 或者|huòzhě|또는, 혹은|茶或者咖啡=chá huòzhě kāfēi=차 또는 커피;今天或者明天=jīntiān huòzhě míngtiān=오늘 또는 내일;坐地铁或者公交车=zuò dìtiě huòzhě gōngjiāochē=지하철이나 버스를 타다
 几乎|jīhū|거의|几乎每天=jīhū měi tiān=거의 매일;几乎一样=jīhū yíyàng=거의 같다;几乎没有=jīhū méiyǒu=거의 없다
 极|jí|매우, 몹시|好极了=hǎo jí le=정말 좋다;高兴极了=gāoxìng jí le=매우 기쁘다;累极了=lèi jí le=몹시 피곤하다
 节|jié|마디; 교시; 절기·명절의 단위|一节课=yì jié kè=수업 한 교시;两节课=liǎng jié kè=수업 두 교시;春节=Chūnjié=춘절
-可|kě|하지만, 그런데; 꽤|可我不知道=kě wǒ bù zhīdào=하지만 나는 모른다;可不是-=kěbúshi=그러게 말이야;可好了=kě hǎo le=아주 좋다
+可|kě|하지만, 그런데; 꽤|可我不知道=kě wǒ bù zhīdào=하지만 나는 모른다;可不是=kěbúshi=그러게 말이야;可好了=kě hǎo le=아주 좋다
 可是|kěshì|하지만|我想去，可是没时间=wǒ xiǎng qù, kěshì méi shíjiān=가고 싶지만 시간이 없다;可是他没来=kěshì tā méi lái=하지만 그는 오지 않았다;可是太贵了=kěshì tài guì le=하지만 너무 비싸다
 其他|qítā|기타의, 다른|其他人=qítā rén=다른 사람들;其他地方=qítā dìfang=다른 곳;其他问题=qítā wèntí=다른 문제
 如果|rúguǒ|만약 ~라면|如果下雨=rúguǒ xià yǔ=만약 비가 온다면;如果有时间=rúguǒ yǒu shíjiān=시간이 있다면;如果可以的话=rúguǒ kěyǐ dehuà=가능하다면
