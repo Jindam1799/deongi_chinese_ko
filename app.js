@@ -113,13 +113,13 @@ ko:{sub:'중국어 공부\nHSK 3.0 · 1~5급',a2hsT:'📲 홈 화면에 추가�
  start:'시작하기',quiz:'퀴즈',cards:'카드',review:n=>`복습 ${n}`,allUnits:'전체 단원',unitN:k=>{const m=k.match(/^(.+) · (\d+)$/);return m?`${m[1]} · ${m[2]}단원`:/^\d+$/.test(k)?`${k}단원`:k},
  level:'단계',unit:'단원',timerOn:'12초',timerOff:'시간제한 없음',timeLimit:'제한 시간 (퀴즈)',
  hint:'알맞은 뜻을 누르세요 · 키보드 1–4',qWord:'이 단어의 뜻은 무엇일까요?',qPair:'이 짝꿍어휘의 뜻은 무엇일까요?',qHanja:'이 한자의 뜻은 무엇일까요?',
- kNew:'✦ 새 단어',kBase:'기본 단어',kRev:'↺ 복습 단어',kBonus:'✦ 짝꿍어휘 보너스',kPairRev:'↺ 짝꿍어휘 복습',
+ kNew:'✦ 새 단어',kBase:'기본 단어',kRev:'↺ 복습 단어',kBonus:'✦ 짝꿍어휘',kPairRev:'↺ 짝꿍어휘 복습',
  modeTimed:'시간제한',modeFree:'시간제한 없음',sec:s=>`${s}초`,
  ok:'확인',right:'정답이에요!',streakT:n=>`${n}개 연속 정답!`,wrong:'다시 익히면 괜찮아요',timeup:'시간이 다 됐어요',
- plus:(x,s)=>`+${x} 양분`+(s?` (연속 보너스 +${s})`:''),bonusFree:'보너스는 틀려도 괜찮아요',willRepeat:'복습 목록에 넣었어요',
+ plus:(x,s)=>`+${x} 양분`+(s?` (연속 보너스 +${s})`:''),bonusFree:'틀려도 괜찮아요. 복습에서 다시 만나요',willRepeat:'복습 목록에 넣었어요',
  mine:'내가 고른 답: ',
- askBonus:'이 단어와 함께 쓰는 표현도 익혀 볼까요?',sayIt:'발음을 듣고 한 번 따라 말해 보세요.',
- bonusBtn:'짝꿍어휘 도전 · +3 양분',skip:'건너뛰기 →',next:'다음 단어 →',seeRes:'학습 결과 보기',
+ askBonus:'함께 쓰는 표현까지 이어서 익혀요.',sayIt:'발음을 듣고 한 번 따라 말해 보세요.',
+ bonusBtn:'짝꿍어휘 풀기 · +3 양분',skip:'건너뛰기 →',next:'다음 단어 →',seeRes:'학습 결과 보기',
  resTitle:'한 판 끝!',resSub:(a,b)=>`${b}문제 중 ${a}개 정답`,correct:'정답',nutrient:'양분',streak:'최고 연속',
  cardRes:'카드 끝!',cardSub:(a,b)=>`${b}장 중 ${a}장 알아요`,known:'알아요',unknown:'몰라요',
  mistakes:'다시 익힐 단어',noMistake:'모두 맞혔어요! 정말 잘했어요.',home:'처음으로',retryWrong:'틀린 것 다시',
@@ -129,7 +129,7 @@ ko:{sub:'중국어 공부\nHSK 3.0 · 1~5급',a2hsT:'📲 홈 화면에 추가�
  letter:'틀려도 괜찮아요. 익숙해질 때까지 다시 만나면 돼요. 덩이와 함께 중국어를 하나씩 입에 붙여 봐요. 加油!',
  sig:'— 덩이와 JINDAM LANGUAGE LAB',
  thanksPre:'만든 사람들',roleMake:'게임 제작 및 기획',roleCheck:'단어 · 짝꿍어휘 자료',thanksPost:'',
- how1:'중국어 단어를 보고 네 개의 보기에서 뜻을 골라요.',how2:'맞히면 짝꿍어휘 보너스에 도전해요. 카드 뒤집기로도 공부할 수 있어요.',how3:'맞힐 때마다 양분이 쌓여 식물 친구가 자라요.',
+ how1:'중국어 단어를 보고 네 개의 보기에서 뜻을 골라요.',how2:'맞히면 짝꿍어휘까지 이어서 풀어요. 카드 뒤집기로도 공부할 수 있어요.',how3:'맞힐 때마다 양분이 쌓여 식물 친구가 자라요.',
  namePh:'식물 친구 이름 (선택)',nmTitle:'식물 친구 이름 짓기',nmSub:'언제든지 다시 바꿀 수 있어요. 비워 두면 「덩이」가 돼요.',nmSave:'저장',nmCancel:'취소',nmHint:'눌러서 이름 짓기!',nmEdit:'이름 바꾸기',chromeTxt:'앱 안의 브라우저에서는 음성이 안 나올 수 있어요. Chrome에서 여는 게 좋아요.',openChrome:'Chrome에서 열기',copy:'복사',copied:'복사됨 ✓',
  rights:'All rights reserved.',biz:'비즈니스 협업',
  credit:'게임 제작 및 기획: JINDAM LANGUAGE LAB (WONJU)',
@@ -1296,12 +1296,10 @@ function renderFeedback(){
  $('fNote').textContent=state.offerBonus?t('askBonus'):correct?t('sayIt'):'';
  const last=state.index===state.queue.length-1;
  $('fNext').textContent=state.offerBonus?t('bonusBtn'):last?t('seeRes'):t('next');
- $('fSkip').hidden=!state.offerBonus;$('fSkip').textContent=last?t('seeRes'):t('skip');
 }
 function advance(){if(state.index>=state.queue.length-1){if(state.kind==='ob'&&ONB.revDone())return;finish();return}state.index++;ask(false)}
 $('answers').addEventListener('click',e=>{const b=e.target.closest('.answer');if(b)answer(b.dataset.o)});
 $('fNext').onclick=()=>{if(state.offerBonus){state.offerBonus=false;ask(true)}else advance()};
-$('fSkip').onclick=()=>advance();
 $('qSay').onclick=()=>speak(sayText(state.entry),true);
 $('fSay').onclick=()=>speak(sayText(state.entry),true);
 $('bQuit').onclick=()=>{clearInterval(timer);if(state.kind==='ob'&&ONB.kaldi()){state=null;show('home');renderHome();return}if(state.answered)finish();else{state=null;show('home');renderHome()}};
@@ -2398,7 +2396,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['1.3','2026-12-29',{ko:['오늘의 5분이 달라졌어요: 카드는 한 번에 최대 20장, 문제는 ‘몰라요’ 단어와 확인 문제 3개만','틀린 단어는 맞힐 때까지 다시 나오고, 다음 날 한 번 더 만나요. 중간에 나가도 이어서 할 수 있어요','짝꿍어휘 문제에서 ‘내가 고른 답’을 누르면 고른 표현 그대로 들려요']}],
+ ['1.3','2026-12-29',{ko:['오늘의 5분이 달라졌어요: 카드는 한 번에 최대 20장, 문제는 ‘몰라요’ 단어와 확인 문제 3개만','틀린 단어는 맞힐 때까지 다시 나오고, 다음 날 한 번 더 만나요. 중간에 나가도 이어서 할 수 있어요','짝꿍어휘 문제에서 ‘내가 고른 답’을 누르면 고른 표현 그대로 들려요','단어를 맞히면 짝꿍어휘 문제까지 건너뛰지 않고 이어서 풀어요']}],
  ['1.2','2026-12-29',{ko:['TSC 말하기 연습이 열렸어요: 1~4부 열여덟 문제, 준비 시간과 답변 시간까지 실전처럼','내 목소리를 녹음해서 바로 들어 볼 수 있어요. 녹음은 이 기기에서만 들어요','쉬운 답과 한 단계 더 답, 짝꿍 표현, 나만의 문장 틀']}],
  ['1.1','2026-12-29',{ko:['HSK 4급 1,000개와 5급 1,600개, 짝꿍어휘까지 들어왔어요','중국어 AI 목소리 다섯 가지: 샤오샤오, 윈시, 샤오이, 샤오솽, 윈젠 (설정 → 소리)','자금성, 각루, 이화원, 만리장성 풍경을 새로 그렸어요','배경음악을 중국 민요 6곡으로 바꿨어요','덩이가 빨간 리본을 선물받아요']}],
  ['1.0','2026-12-29',{ko:['덩이 중국어가 태어났어요! 새 HSK 3.0 1~3급 단어 1,000개와 짝꿍어휘 3,000개','병음과 성조, 단어 퀴즈와 카드, 진도표와 복습','풍선 탄 덩이, 덩이점프, 지붕 사자, 오늘의 문제','자금성, 천단, 만리장성, 후통, 이화원, 전문대가… 날마다 바뀌는 북경 풍경']}]
