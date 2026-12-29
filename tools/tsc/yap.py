@@ -22,6 +22,8 @@ def oku(f,b,ilk):
         elif k=='+':q['a'][1].append(x)
         elif k=='*':q['c'].append(x)
         else:raise SystemExit((f,n,l))
+    if b==4:
+        for q,l in zip(Q,open(BU+'k4.txt',encoding='utf8')):q['k']=l.strip().split('=')
     for q in Q:assert q.get('q') and q['a'][0] and q['a'][1] and q['c'] and q.get('f'),q
     return Q
 def yaz():
