@@ -62,7 +62,14 @@ const ctx=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)
 async function mikAc(tok){if(st().ses){mikHata='kapali';return false}if(akis&&akis.getAudioTracks().some(t=>t.readyState==='live'))return true;
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){mikHata='yok';return false}
  oturum('play-and-record');
- try{const a=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(tok&&!tok.on){a.getTracks().forEach(t=>t.stop());if(!akis)oturum('playback');return false}akis=a;mikHata='';return true}catch(e){mikHata='izin';oturum('playback');return false}}
+ try{const a=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(tok&&!tok.on){a.getTracks().forEach(t=>t.stop());if(!akis)oturum('playback');return false}akis=a;mikHata='';return true}catch(e){mikHata=await neden(e);oturum('playback');return false}}
+// 왜 안 되는지: sis 컴퓨터·휴대폰 설정에서 막힘 · site 이 사이트에서 막힘 · kapat 허락 창을 닫음 · cihaz 마이크 없음 · mesgul 다른 앱이 쓰는 중
+async function neden(e){const n=e&&e.name||'',m=String(e&&e.message||'');if(/NotFound|Overconstrained|DevicesNotFound/.test(n))return'cihaz';if(/NotReadable|TrackStart|Abort/.test(n))return'mesgul';if(/system/i.test(m))return'sis';if(/dismiss/i.test(m))return'kapat';try{const p=await navigator.permissions.query({name:'microphone'});return p.state==='granted'?'sis':p.state==='prompt'?'kapat':'site'}catch(_){return'site'}}
+const UA=navigator.userAgent,MAC=/Macintosh/.test(UA)&&!A.IOS,AND=/Android/.test(UA),WEB=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(UA),CH=/Edg\//.test(UA)?'Edge':/Whale/.test(UA)?'웨일':/Chrome|CriOS/.test(UA)?'크롬(Google Chrome)':/Safari/.test(UA)?'Safari':'브라우저';
+const SIS=MAC?`맥 <b>시스템 설정 → 개인정보 보호 및 보안 → 마이크</b>에서 <b>${CH}</b>을 켜 주세요. 그다음 브라우저를 완전히 껐다가(⌘Q) 다시 열어요.`:A.IOS?`아이폰·아이패드 <b>설정 → 앱 → ${CH} → 마이크</b>를 허용해 주세요.`:AND?`휴대폰 <b>설정 → 애플리케이션 → ${CH} → 권한 → 마이크</b>를 허용해 주세요.`:`컴퓨터의 <b>설정 → 개인 정보 → 마이크</b>에서 브라우저가 마이크를 쓰도록 켜 주세요.`;
+const COZ=()=>({sis:['기기 설정에서 마이크가 막혀 있어요',SIS],site:['이 사이트에서 마이크가 막혀 있어요',(A.IOS?'주소창의 <b>페이지 메뉴 → 웹 사이트 설정 → 마이크</b>를 허용으로 바꿔 주세요.':'주소창 <b>왼쪽 아이콘</b>을 누르고 <b>마이크</b>를 허용으로 바꿔 주세요.')+' 그래도 안 되면 '+SIS],kapat:['마이크를 허락해 주세요','‘다시 시도’를 누르고, 마이크를 써도 되는지 묻는 창에서 <b>허용</b>을 골라 주세요.'],cihaz:['연결된 마이크를 찾지 못했어요','마이크나 이어폰을 연결하고 다시 시도해 주세요.'],mesgul:['마이크를 열지 못했어요','화상 회의나 녹음 앱이 켜져 있다면 끄고 다시 시도해 주세요.'],yok:['이 브라우저에서는 녹음할 수 없어요',WEB?'지금은 다른 앱 안에서 열려 있어요. <b>크롬이나 Safari</b>로 이 주소를 열어 주세요.':'브라우저를 새 버전으로 올리거나 크롬, Safari로 열어 주세요.']})[mikHata];
+let siz=0;// 이번에는 녹음 없이
+function mikYardim(){const c=COZ();if(!c)return false;if(tok)tok.dur();body().insertAdjacentHTML('beforeend',`<div class="tsps" id="tsPs"><div class="tskart c"><span class="tsmk">${MIC}</span><h3>${c[0]}</h3><p>${c[1]}</p><button class="primary" type="button" data-mik="1">다시 시도</button><button class="secondary" type="button" data-mik="0">녹음 없이 연습하기</button></div></div>`);return true}
 function mikKapat(){try{if(kaynak)kaynak.disconnect()}catch(e){}kaynak=an=null;if(akis){akis.getTracks().forEach(t=>t.stop());akis=null}oturum('playback');try{if(ac&&ac.state==='running')ac.suspend()}catch(e){}}
 function kaydet(){if(!akis)return null;const tip=(A.IOS?['audio/mp4','audio/webm']:['audio/webm;codecs=opus','audio/webm','audio/mp4']).find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}});let r;
  try{r=new MediaRecorder(akis,Object.assign({audioBitsPerSecond:64000},tip?{mimeType:tip}:{}))}catch(e){try{r=new MediaRecorder(akis)}catch(_){return null}}
@@ -115,7 +122,7 @@ async function soru(){const t=yeni(),q=F.l[F.i],b=B[q.b],S0=F.sinav;sus();F.ph='
  body().innerHTML=`<div class="tsoy">${sahne(q)}<div class="tsal" id="tsAl"><div class="tshl" id="tsHk">${halka}<span id="tsSn">${SPK}</span></div><b id="tsMs" aria-live="polite">질문을 들어요</b><small id="tsAlt"></small><canvas id="tsDl" width="560" height="72" aria-hidden="true"></canvas></div><div class="tsbt" id="tsBt"></div></div>`;K().boya(body());body().scrollTop=0;
  const ms=(k,m,a)=>{const e=$('tsAl');if(!e)return;e.className='tsal '+k;$('tsMs').textContent=m;$('tsAlt').textContent=a||''},bt=h=>{const e=$('tsBt');if(e)e.innerHTML=h},say=(k,s)=>{const e=$('tsSn'),h=$('tsHl');if(!e)return;e.textContent=Math.max(0,Math.ceil(k-.05));h.setAttribute('stroke-dasharray',Math.max(0,Math.min(100,k/s*100)).toFixed(1)+' 100')};
  // 1) 마이크 → 질문
- if(!st().ses&&!akis)ms('q','마이크를 준비하고 있어요');const mik=await mikAc(t);if(!t.on)return;ms('q','질문을 들어요',mik?'':MH());
+ if(!st().ses&&!akis)ms('q','마이크를 준비하고 있어요');const mik=await mikAc(t);if(!t.on)return;if(!mik&&!siz&&mikYardim())return;ms('q','질문을 들어요',mik?'':MH());
  if(!S0)bt('<button class="secondary" type="button" data-atla="1">다 들었어요</button>');
  const ds=dinle(q.q[0],t),at=new Promise(r=>{t.atla=()=>r('x')}),r=await Promise.race([ds,at]);if(!t.on)return;if(r==='x')A.sus();else if(!r&&$('tsYz')&&$('tsYz').hidden){$('tsYz').hidden=false;$('tsYz').parentNode.classList.remove('giz');const g=body().querySelector('[data-gz]');if(g)g.textContent='글자 가리고 듣기';await bekle(t,2200)}if(!t.on)return;
  // 2) 준비
@@ -126,19 +133,19 @@ async function soru(){const t=yeni(),q=F.l[F.i],b=B[q.b],S0=F.sinav;sus();F.ph='
  await zaman(t,b.c,say);if(!t.on)return;
  // 연습에서는 시간이 지나도 끊지 않음
  if(!S0&&t.atla&&!t.gec){ms('c ek','시험 시간은 여기까지예요','하던 말은 끝까지 해도 괜찮아요');await zaman(t,b.c,(k,s)=>{const e=$('tsSn'),h=$('tsHl');if(e){e.textContent='+'+Math.floor(s-k);h.setAttribute('stroke-dasharray',((1-k/s)*100).toFixed(1)+' 100')}});if(!t.on)return}
- if(S0)bip(620,.22);let kay=null;if(rc){kay=await rc.bitir();if(!t.on)return}
- if(kay){const e=KAY.get(q.id);if(e)URL.revokeObjectURL(e.url);KAY.set(q.id,{url:URL.createObjectURL(kay.blob),s:kay.s,n:kay.blob.size})}
+ if(S0)bip(620,.22);let kay=null;const mAd=akis?(akis.getAudioTracks()[0]||{}).label||'':'';if(rc){kay=await rc.bitir();if(!t.on)return}
+ if(kay){const e=KAY.get(q.id);if(e)URL.revokeObjectURL(e.url);KAY.set(q.id,{url:URL.createObjectURL(kay.blob),s:kay.s,n:kay.blob.size,az:t.tepe!==undefined&&t.tepe<3&&kay.s>1.5?mAd||'마이크':''})}
  if(S0){F.kay.push(q.id);F.i++;if(F.i>=F.l.length){sonuc();return}ms('q','잘했어요. 다음으로 가요');await bekle(t,900);if(!t.on)return;F.l[F.i].b!==q.b?giris():soru()}else{mikKapat();cevap(q)}}
 const MH=()=>mikHata==='kapali'?'녹음 없이 연습하고 있어요':mikHata==='yok'?'이 브라우저에서는 녹음 없이 연습해요':'마이크 없이 연습하고 있어요';
 // 목소리 물결
 function dalga(t){const c=ctx(),cv=$('tsDl');if(!c||!cv||!akis)return;try{kaynak=c.createMediaStreamSource(akis);an=c.createAnalyser();an.fftSize=512;kaynak.connect(an)}catch(e){return}const D=new Uint8Array(an.fftSize),H=[],g=cv.getContext('2d');cv.classList.add('on');
- const f=()=>{if(!t.on||!cv.isConnected||!an)return;an.getByteTimeDomainData(D);let m=0;for(const v of D)m=Math.max(m,Math.abs(v-128));H.push(Math.min(1,m/70));if(H.length>40)H.shift();g.clearRect(0,0,560,72);g.fillStyle='#d8402f';H.forEach((v,i)=>{const h=6+v*62;g.beginPath();g.roundRect?g.roundRect(i*14+3,36-h/2,8,h,4):g.rect(i*14+3,36-h/2,8,h);g.fill()})};const z=setInterval(f,60);t.f.push(()=>{clearInterval(z);try{kaynak&&kaynak.disconnect()}catch(e){}kaynak=an=null})}
+ const f=()=>{if(!t.on||!cv.isConnected||!an)return;an.getByteTimeDomainData(D);let m=0;for(const v of D)m=Math.max(m,Math.abs(v-128));t.tepe=Math.max(t.tepe||0,m);H.push(Math.min(1,m/70));if(H.length>40)H.shift();g.clearRect(0,0,560,72);g.fillStyle='#d8402f';H.forEach((v,i)=>{const h=6+v*62;g.beginPath();g.roundRect?g.roundRect(i*14+3,36-h/2,8,h,4):g.rect(i*14+3,36-h/2,8,h);g.fill()})};const z=setInterval(f,60);t.f.push(()=>{clearInterval(z);try{kaynak&&kaynak.disconnect()}catch(e){}kaynak=an=null})}
 function durakla(m){if(tok)tok.dur();sus();mikKapat();if($('tsPs'))return;body().insertAdjacentHTML('beforeend',`<div class="tsps" id="tsPs"><div class="tskart c"><h3>${m}</h3><p>이 문제부터 다시 이어서 할 수 있어요.</p><button class="primary" type="button" data-dev="1">이어서 하기</button><button class="secondary" type="button" data-cik="1">그만하기</button></div></div>`)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(F&&F.sinav&&!F.bitti)uyan(1);return}if(!$('tsc').hidden&&F&&tok&&tok.on&&F.ph!=='a')durakla('잠깐 멈췄어요');else if(!$('tsc').hidden)sus()});
 
 /* --- 답안과 점검 --- */
 const sat=(s)=>`<button type="button" class="tscm" data-z="${esc(s[0])}"><b lang="zh-CN">${s[0]}</b><i lang="zh-Latn">${s[1]}</i><small>${s[2]}</small></button>`;
-const kayB=id=>{const k=KAY.get(id);return k?`<button class="tskb" type="button" data-kay="${id}"><span class="pl"></span><span>내 녹음 듣기</span><small>${Math.max(1,Math.round(k.s))}초</small></button>`:''};
+const kayB=id=>{const k=KAY.get(id);return k?`<button class="tskb" type="button" data-kay="${id}"><span class="pl"></span><span>내 녹음 듣기</span><small>${Math.max(1,Math.round(k.s))}초</small></button>${k.az?`<div class="tsaz"><b>소리가 거의 담기지 않았어요</b><br>지금 쓰는 마이크: ${esc(k.az)}<br>${MAC?'맥 <b>시스템 설정 → 사운드 → 입력</b>에서 쓰는 마이크를 고르고 입력 음량을 올려 봐요.':'다른 마이크나 이어폰이 연결되어 있는지 살펴봐요.'}</div>`:''}`:''};
 function cevap(q){const t=yeni();F.ph='a';F.q=q;const sv=F.sv||0,d=st().k[q.id]||0;bas(`제${q.b}부 ${B[q.b].ad}`,F.bitti?'':`${F.i+1} / ${F.l.length}`);
  body().innerHTML=`<div class="tskart">${q.sc?`<div class="tsrs kc">${cizim(q.sc,q.alt)}</div>`:''}${q.r?`<small class="tsdu">${q.r}</small>`:''}${sat(q.q)}</div>${kayB(q.id)||`<p class="tsmu c">${F.bitti?'이번에는 녹음이 없어요. 답안을 듣고 소리 내어 말해 봐요.':'말해 봤다면 이제 답안을 들으며 따라 해요.'}</p>`}
 <div class="tskart"><div class="tstb" role="tablist">${['쉬운 답','한 단계 더'].map((x,i)=>`<button type="button" role="tab" aria-selected="${i===sv}" data-sv="${i}">${x}</button>`).join('')}</div><div id="tsCv">${q.a[sv].map(sat).join('')}</div><button class="tslk" type="button" data-hep="1">${SPK} 이어서 모두 듣기</button></div>
@@ -159,6 +166,7 @@ $('tsBody').addEventListener('click',e=>{const g=s=>e.target.closest(s);let b;
  if(b=g('[data-atla]')){if(tok&&tok.atla){if(F&&F.ph==='c')tok.gec=1;tok.atla()}return}
  if(b=g('[data-ek]')){if(tok&&tok.ek)tok.ek(+b.dataset.ek);return}
  if(b=g('[data-gz]')){const h=!$('tsYz').hidden;$('tsYz').hidden=h;st().gz=h?1:0;A.save();b.textContent=h?'글자 보기':'글자 가리고 듣기';return}
+ if(b=g('[data-mik]')){siz=b.dataset.mik==='1'?0:1;$('tsPs').remove();ctx();soru();return}
  if(g('[data-dev]')){$('tsPs').remove();ctx();if(F.sinav)uyan(1);soru();return}
  if(g('[data-cik]')||g('[data-don]')){const d=F.don;uyan(0);d();return}
  if(b=g('[data-b]')){bolum(+b.dataset.b);return}if(g('[data-home]')){open();return}
@@ -166,7 +174,7 @@ $('tsBody').addEventListener('click',e=>{const g=s=>e.target.closest(s);let b;
  if(b=g('[data-tek]')){const q=QM.get(b.dataset.tek);basla([q],0,()=>bolum(q.b));return}
  if(g('[data-tekrar]')){basla(tekrar(),0,open);return}
  if(b=g('[data-sinav]')){const k=+b.dataset.sinav;basla(k?kb(k):Q,1,k?()=>bolum(k):open);return}
- if(b=g('[data-ses]')){const s=st();s.ses=s.ses?0:1;A.save();b.setAttribute('aria-checked',!s.ses);return}
+ if(b=g('[data-ses]')){const s=st();s.ses=s.ses?0:1;siz=0;A.save();b.setAttribute('aria-checked',!s.ses);return}
  if(b=g('[data-kay]')){benim(b.dataset.kay,b);return}
  if(b=g('[data-ac]')){F.sc=body().scrollTop;geri=sonuc;cevap(QM.get(b.dataset.ac));return}
  if(b=g('[data-z]')){const v=b.classList.contains('on');sus();if(!v)oku1(b);return}
@@ -201,7 +209,7 @@ function css(){if($('tsCss'))return;const s=document.createElement('style');s.id
 .tscp{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.tsfr{font:700 19px/1.9 "Noto Sans SC","Noto Sans KR",sans-serif!important}.tsfr u{display:inline-block;min-width:54px;margin:0 2px;text-decoration:none;border-bottom:2.5px solid #d8402f;line-height:1.1}
 .tsdg{display:grid;gap:8px;width:100%}.tsdg button{min-height:48px;border:2px solid var(--line);background:#fffaf5;border-radius:14px;font:800 15px Nunito,"Noto Sans KR",sans-serif;color:var(--ink);cursor:pointer}.tsdg button[aria-pressed=true]{border-color:#d8402f;background:#fff0ea;color:#c2382b}
 .tskb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:2px solid #2f7d4f;background:#eaf6ee;color:#2f7d4f;border-radius:16px;font:800 16px Nunito,"Noto Sans KR",sans-serif;cursor:pointer}.tskb small{font-size:13px;font-weight:700}.tskb .pl{width:0;height:0;border-left:14px solid #3f9a66;border-top:9px solid transparent;border-bottom:9px solid transparent}.tskb.on .pl{width:14px;height:16px;border:0;background:#3f9a66;border-radius:2px}.tskb.k{flex:none;width:54px}
-.tsalt .secondary{padding:10px 6px;white-space:nowrap}.tsalt{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;position:sticky;bottom:-10px;margin:0 -2px;padding:8px 2px 10px;background:var(--paper)}
+.tsmk{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fdeee8;color:#d8402f}.tsmk .tsmic{width:32px;height:32px}.tsaz{background:#fff3d6;color:#6b4708;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.55;word-break:keep-all}.tsalt .secondary{padding:10px 6px;white-space:nowrap}.tsalt{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;position:sticky;bottom:-10px;margin:0 -2px;padding:8px 2px 10px;background:var(--paper)}
 @media(min-width:600px){.tstop{height:210px}.tsrs{max-width:min(560px,54vh)}}@media(min-width:680px){.tsdg{grid-template-columns:repeat(3,1fr)}.tsrs.kc{max-width:320px}}
 @media(max-height:700px){.tshl{width:96px;height:96px}.tshl>span{font-size:34px}.tsal{min-height:150px}.tsso b{font-size:18px}.tsrs{max-width:min(100%,40vh)}#tsBody .tsoy{gap:6px}.tslk{min-height:36px}}
 @media (orientation:landscape) and (max-height:560px){#tsBody .tsoy{display:grid;grid-template-columns:1fr 1fr;align-items:center}.tsrs{grid-row:1/3}}
