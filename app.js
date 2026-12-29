@@ -459,7 +459,7 @@ function art(L=S.level,pet=S.pet,route=S.route,branch=S.branch){
  return withStache(svg,stache(kurdeleYer(p,r,lv,b)));
 }
 function withStache(svg,h){
- const li=svg.indexOf('class="expression-land"'),ci=li<0?-1:svg.indexOf('</g>',li);
+ const li=svg.indexOf('class="expression-land"'),ci=li<0?-1:svg.indexOf('</g>',svg.indexOf('</g>',li)+4);
  return ci<0?svg.replace('<g class="expression-normal">',h+'<g class="expression-normal">'):svg.slice(0,ci+4)+h+svg.slice(ci+4);
 }
 // 왕 할머니가 준 빨간 리본: 금테 두른 큼직한 매듭. a = 끈이 벌어지는 각도
