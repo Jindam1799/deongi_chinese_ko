@@ -651,13 +651,13 @@ const curLevel=()=>lvById(S.lv);
 function pool(){const L=curLevel();return S.unit==='all'?L.words:(L.units.find(u=>u.key===S.unit)||{words:L.words}).words}
 // ---------- alt sekmeler (Ana sayfa · Kelime · Yazma · Dil bilgisi · Daha fazla) ----------
 let HTAB='home';
-const HSUB={words:'learn',write:'learn',gram:'learn'},HKB=[['듣기','听力','대화와 짧은 글을 듣고 풀어요','<path d="M5 14v-2a7 7 0 0 1 14 0v2"/><rect x="3.500" y="13.500" width="4" height="6.500" rx="1.800"/><rect x="16.500" y="13.500" width="4" height="6.500" rx="1.800"/>'],['독해','阅读','문장과 글을 읽고 풀어요','<path d="M12 6.500C10 4.800 7 4.300 3.500 4.800V18.500C7 18 10 18.500 12 20.200C14 18.500 17 18 20.500 18.500V4.800C17 4.300 14 4.800 12 6.500zM12 6.500V20"/>'],['쓰기','书写','문장을 만들고 글로 써요','<path d="M4 20l1-4.500L15.500 5a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19zM13.500 7l3.500 3.500"/>'],['말하기','口语','듣고 따라 하고 내 말로 답해요','<rect x="8.500" y="3" width="7" height="11.500" rx="3.500"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V21"/>']],SPEC=['SOKDAM','GWAN','SAJA','ONO','HANJA'],LGRP=id=>'words';// 배우기 안쪽 화면, 특별 낱말
+const HSUB={words:'hsk',write:'learn',gram:'learn'},HKB=[['듣기','听力','대화와 짧은 글을 듣고 풀어요','<path d="M5 14v-2a7 7 0 0 1 14 0v2"/><rect x="3.500" y="13.500" width="4" height="6.500" rx="1.800"/><rect x="16.500" y="13.500" width="4" height="6.500" rx="1.800"/>'],['독해','阅读','문장과 글을 읽고 풀어요','<path d="M12 6.500C10 4.800 7 4.300 3.500 4.800V18.500C7 18 10 18.500 12 20.200C14 18.500 17 18 20.500 18.500V4.800C17 4.300 14 4.800 12 6.500zM12 6.500V20"/>'],['쓰기','书写','문장을 만들고 글로 써요','<path d="M4 20l1-4.500L15.500 5a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19zM13.500 7l3.500 3.500"/>'],['말하기','口语','듣고 따라 하고 내 말로 답해요','<rect x="8.500" y="3" width="7" height="11.500" rx="3.500"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V21"/>']],SPEC=['SOKDAM','GWAN','SAJA','ONO','HANJA'],LGRP=id=>'words';// 배우기 안쪽 화면, 특별 낱말
 function setTab(t){$('home').classList.toggle('tam',t==='home');if(t==='home'&&wBekle&&Date.now()-wBekle<6e5){wBekle=0;setTimeout(waterCheer,350)}HTAB=t;document.querySelectorAll('#home .hpanel').forEach(p=>p.hidden=p.dataset.hp!==t);
  {const c=$('cheer');if(c){if(t!=='home')c.classList.remove('show');else requestAnimationFrame(()=>{if(c.classList.contains('show'))c.style.bottom=cheerB()+'px';try{renderHmBtn();renderScrollBtn()}catch(e){}})}}
  const sub=HSUB[t];$('home').classList.toggle('sub',!!sub);$('tabBack').hidden=!sub;
  document.querySelectorAll('#tabBar [data-tab]').forEach((b,i)=>{const on=b.dataset.tab===(sub||t);b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','page');$('tabBar').style.setProperty('--ti',i)}else b.removeAttribute('aria-current')});$('tabBar').classList.toggle('yok',t==='more');{const m=$('hMenu');m.classList.toggle('on',t==='more');m.setAttribute('aria-expanded',t==='more');m.setAttribute('aria-label',t==='more'?'메뉴 닫기':'메뉴')}renderTab(t)}
 $('tabBar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;$('tabBar').querySelectorAll('.go').forEach(x=>x.classList.remove('go'));void b.offsetWidth;b.classList.add('go')});
-$('tabBack').onclick=()=>setTab(HSUB[HTAB]||'home');
+$('tabBack').onclick=()=>{if(HTAB==='words')S.hskL=S.lv;setTab(HSUB[HTAB]||'home')};
 // 메뉴는 오른쪽 위 단추. 다시 누르면 보던 탭으로
 let hmDon='home';$('hMenu').onclick=()=>{if(HTAB==='more')setTab(hmDon);else{hmDon=HTAB;setTab('more')}};
 function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
@@ -673,13 +673,12 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
  let el=null;
  if(t==='learn'){el=$('tabLearn');el.innerHTML=hd(lb.learn,L2('Ne çalışmak istersin?','무엇을 공부할까요?'))+ls(
    it('py','<span lang="zh-Latn">ā</span>','병음과 성조','소리부터 가볍게. 처음이라면 여기부터')
-  +it('words','<span lang="zh-CN">字</span>','단어','HSK 3.0 · 1급부터 5급까지, 짝꿍어휘와 함께')
   +it('gram','🧩','문법','자료를 준비하고 있어요','준비 중')
   +it('write','✏','쓰기','한자 쓰기를 준비하고 있어요','준비 중'))}
  if(t==='tsc')TSCL.panel($('tabTsc'));
  // HSK: 급수 고르기 → 듣기·독해·쓰기·말하기 (문제가 준비되면 여기에 이음)
  if(t==='hsk'){const n=LEVELS.some(l=>l.id===S.hskL)?S.hskL:LEVELS.some(l=>l.id===S.lv)?S.lv:LEVELS[0].id,L=LEVELS.find(l=>l.id===n),k=n.slice(3),e=$('tabHsk'),bl=HKB.filter(b=>b[0]!=='말하기'||+k>2);// 말하기 시험은 3급부터
-  e.innerHTML=`<div class="hkh"><h2>HSK 시험 연습</h2><p>급수를 고르면 ${bl.map(b=>b[0]).join(', ')}를 나누어 연습해요.</p><div class="hklv">${LEVELS.map(l=>`<button type="button" data-hk="${l.id}" aria-pressed="${l.id===n}">${l.id.slice(3)}급</button>`).join('')}</div></div><div class="hkg">${bl.map(b=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${b[3]}</svg><b>${b[0]} <i lang="zh-CN">${b[1]}</i></b><small>${b[2]}</small><em>곧 만나요</em></div>`).join('')}</div><button class="primary hkw" type="button" data-hkw="1"><span>${k}급 단어 먼저 익히기<small>단어 ${L.words.length.toLocaleString()}개와 짝꿍어휘</small></span><span>›</span></button>`;
+  e.innerHTML=`<div class="hkh"><h2>HSK 급수별 공부</h2><p>급수를 고르고 단어부터 익혀요. ${bl.map(b=>b[0]).join(', ')}는 곧 만나요.</p><div class="hklv">${LEVELS.map(l=>`<button type="button" data-hk="${l.id}" aria-pressed="${l.id===n}">${l.id.slice(3)}급</button>`).join('')}</div></div><button class="hkw" type="button" data-hkw="1"><span class="hi" lang="zh-CN">字</span><span class="tx"><b>${k}급 단어 <i lang="zh-CN">词汇</i></b><small>단어 ${L.words.length.toLocaleString()}개와 짝꿍어휘 · 익힘 ${L.words.filter(w=>status(w)==='ok').length.toLocaleString()}개</small></span><span class="arr">›</span></button><div class="hkg">${bl.map(b=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${b[3]}</svg><b>${b[0]} <i lang="zh-CN">${b[1]}</i></b><small>${b[2]}</small><em>곧 만나요</em></div>`).join('')}</div>`;
   e.onclick=ev=>{const b=ev.target.closest('[data-hk]');if(b){S.hskL=b.dataset.hk;save();renderTab('hsk');return}if(ev.target.closest('[data-hkw]')){S.lv=n;S.unit='all';save();HTAB='words';renderHome()}}}
  if(t==='play'){el=$('tabPlay');let d1=false,d2=false;try{d1=dqDone();d2=hmDone()}catch(e){}el.innerHTML=hd(lb.play,L2('Oynayarak öğren','놀면서 배워요'))+ls(
    it('hman','🎈',L2("Deongi'yi Kurtar",'풍선 탄 덩이'),L2('Harfleri tahmin et, günün kelimesini bul','병음 글자를 맞혀서 오늘의 단어 찾기'),ok(d2))
@@ -2402,6 +2401,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['1.6','2026-12-30',{ko:['급수별 단어를 HSK 탭으로 옮겼어요. 급수를 고르면 단어부터 바로 시작해요']}],
  ['1.5','2026-12-30',{ko:['TSC 무료 문제가 144개로 늘었어요: 2부 40문제, 3부와 4부 50문제씩','문제마다 번호와 완료·다시 도전 표시가 생겼어요','질문은 소리만 먼저 들려요. 한자와 병음은 글자 보기를 누르면 나와요']}],
  ['1.4','2026-12-30',{ko:['아래쪽 탭을 홈 · 배우기 · HSK · TSC · 게임으로 나누었어요. 메뉴는 오른쪽 위에 있어요','HSK 탭이 생겼어요. 듣기, 독해, 쓰기, 말하기를 급수별로 준비하고 있어요','TSC 1~4부를 시작할 때 시험 안내말이 들려요']}],
  ['1.3','2026-12-29',{ko:['오늘의 5분이 달라졌어요: 카드는 한 번에 최대 20장, 문제는 ‘몰라요’ 단어와 확인 문제 3개만','틀린 단어는 맞힐 때까지 다시 나오고, 다음 날 한 번 더 만나요. 중간에 나가도 이어서 할 수 있어요','짝꿍어휘 문제에서 ‘내가 고른 답’을 누르면 고른 표현 그대로 들려요','단어를 맞히면 짝꿍어휘 문제까지 건너뛰지 않고 이어서 풀어요']}],
@@ -2748,7 +2748,7 @@ function speak(text,force){window.SESY=1;
 const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent||'');
 const NOTICES=[
  {id:'cn-5',date:'2026-12-30',tag:'news',ko:{t:'TSC 무료 문제가 144개로 늘었어요!',b:'<p>2부 40문제, 3부와 4부는 50문제씩이에요. 새 그림도 가득해요.</p><p>질문은 <b>소리만</b> 먼저 들려요. 막히면 <b>글자 보기</b>를 눌러요. 헷갈린 문제는 <b>다시 도전</b>에 모아 두었다가 또 만나요.</p>'}},
- {id:'cn-4',date:'2026-12-30',tag:'news',ko:{t:'아래쪽 탭이 새로워졌어요',b:'<p><b>홈 · 배우기 · HSK · TSC · 게임</b>으로 나누었어요. 병음과 단어는 배우기에서, 시험 연습은 HSK와 TSC에서 만나요.</p><p>진도표, 공지, 설정이 있는 메뉴는 <b>오른쪽 위 단추</b>로 옮겼어요. HSK 듣기, 독해, 쓰기, 말하기는 준비하고 있어요. 곧 만나요!</p>'}},
+ {id:'cn-4',date:'2026-12-30',tag:'news',ko:{t:'아래쪽 탭이 새로워졌어요',b:'<p><b>홈 · 배우기 · HSK · TSC · 게임</b>으로 나누었어요. 병음은 배우기에서, 급수별 단어와 시험 연습은 HSK와 TSC에서 만나요.</p><p>진도표, 공지, 설정이 있는 메뉴는 <b>오른쪽 위 단추</b>로 옮겼어요. HSK 듣기, 독해, 쓰기, 말하기는 준비하고 있어요. 곧 만나요!</p>'}},
  {id:'cn-3',date:'2026-12-29',tag:'news',ko:{t:'TSC 말하기 연습이 열렸어요!',b:'<p>아래쪽 <b>TSC</b> 탭에서 1~4부를 무료로 연습해요. 질문을 듣고 말한 다음, 내 목소리와 답안을 바로 들어 봐요.</p><p>틀려도 괜찮아요. 헷갈린 문제는 <b>다시 만날 문제</b>에서 또 만나요. 5~7부는 준비하고 있어요.</p>'}},
  {id:'cn-2',date:'2026-12-29',tag:'news',ko:{t:'병음과 성조 코스가 열렸어요!',b:'<p>소리 기차, 입속 지도, 성조 피라미드까지 <b>열네 걸음</b>. 움직이는 그림으로 만나고 짧은 게임으로 입에 붙여요. 처음 화면의 <b>병음과 성조</b>에서 시작해 보세요.</p>'}},
  {id:'cn-1',date:'2026-12-29',tag:'news',ko:{t:'덩이가 북경에 도착했어요!',b:'<p>한국에서 날아온 덩이와 함께 중국어를 배워요. 지금은 <b>HSK 1~5급 단어 3,600개</b>와 짝꿍어휘, 게임 네 가지가 있어요.</p><p><b>문법과 쓰기</b>는 준비하고 있어요. 단어가 틀렸거나 필요한 기능이 있으면 언제든 알려 주세요!</p>'}}
