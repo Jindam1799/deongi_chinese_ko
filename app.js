@@ -1272,6 +1272,7 @@ function answer(id){
  else if(bonus)rqRight(e.id);
  // yanlış kelimeler turun sonunda Tekrar listesine gider (aynı turda tekrar sorulmaz)
  state.reask=false;
+ if(state.kind==='ob'&&!bonus){if(!correct){state.queue.splice(Math.min(state.index+4,state.queue.length),0,item);state.reask=true}ONB.ans(item.id,correct,state.queue.slice(state.index+1).map(w=>w.id))}
  let g=0,sb=0;
  if(!bonus){state.streak=correct?state.streak+1:0;state.bestStreak=Math.max(state.bestStreak,state.streak);S.best=Math.max(S.best,state.streak);
   }
@@ -1291,35 +1292,35 @@ function renderFeedback(){
  $('fWord').textContent=e.ko;$('fWord').insertAdjacentHTML('beforeend',pyTag(e,'fpy'));$('fMean').textContent=e.tr;
  const w=e.parent||e;
  $('fPairs').innerHTML=(w.lit&&!state.offerBonus?`<span class="note">(${esc(w.lit)}) → ${esc(w.tr)}</span>`:'')+(w.note&&!state.offerBonus?`<span class="note">${esc(w.note)}</span>`:'')+(!state.offerBonus?w.pairs:[]).map(p=>`<span>${esc(p.ko)} ${pyTag(p,'ppy')} ${esc(p.tr)}</span>`).join('');
- $('fMine').hidden=!state.chosen;if(state.chosen){const c=state.chosen,ck=sayText(c.parent||c)||c.ko;$('fMine').innerHTML=`${esc(t('mine'))}<b>${esc(c.tr)}</b> = <button type="button" class="fmko" data-say="${esc(ck)}">🔊 ${esc(c.ko)} ${esc(c.hz||'')}</button>`;const bt=$('fMine').querySelector('.fmko');if(bt)bt.onclick=ev=>{ev.stopPropagation();speak(bt.dataset.say,true)}}
+ $('fMine').hidden=!state.chosen;if(state.chosen){const c=state.chosen,ck=sayText(c)||c.ko;$('fMine').innerHTML=`${esc(t('mine'))}<b>${esc(c.tr)}</b> = <button type="button" class="fmko" data-say="${esc(ck)}">🔊 ${esc(c.ko)} ${esc(c.hz||'')}</button>`;const bt=$('fMine').querySelector('.fmko');if(bt)bt.onclick=ev=>{ev.stopPropagation();speak(bt.dataset.say,true)}}
  $('fNote').textContent=state.offerBonus?t('askBonus'):correct?t('sayIt'):'';
  const last=state.index===state.queue.length-1;
  $('fNext').textContent=state.offerBonus?t('bonusBtn'):last?t('seeRes'):t('next');
  $('fSkip').hidden=!state.offerBonus;$('fSkip').textContent=last?t('seeRes'):t('skip');
 }
-function advance(){if(state.index>=state.queue.length-1){finish();return}state.index++;ask(false)}
+function advance(){if(state.index>=state.queue.length-1){if(state.kind==='ob'&&ONB.revDone())return;finish();return}state.index++;ask(false)}
 $('answers').addEventListener('click',e=>{const b=e.target.closest('.answer');if(b)answer(b.dataset.o)});
 $('fNext').onclick=()=>{if(state.offerBonus){state.offerBonus=false;ask(true)}else advance()};
 $('fSkip').onclick=()=>advance();
 $('qSay').onclick=()=>speak(sayText(state.entry),true);
 $('fSay').onclick=()=>speak(sayText(state.entry),true);
-$('bQuit').onclick=()=>{clearInterval(timer);if(state.answered)finish();else{state=null;show('home');renderHome()}};
+$('bQuit').onclick=()=>{clearInterval(timer);if(state.kind==='ob'&&ONB.kaldi()){state=null;show('home');renderHome();return}if(state.answered)finish();else{state=null;show('home');renderHome()}};
 
 // ---------- kartlar (çevirmeli) ----------
 // bir bölüm seçiliyse: bölümün TÜM kartları sırayla; kaldığın yerden devam; bildiklerin sonraki turda çıkmaz
 function unitDeck(){if(!S.unit||S.unit==='all')return null;const ws=pool();if(!ws.length)return null;const key=S.lv+'|'+S.unit;S.cd=S.cd||{};let c=S.cd[key];
  if(!c||!c.rest||!c.rest.length){const kn=new Set((c&&c.kn)||[]);let rem=ws.filter(w=>!kn.has(w.id));if(!rem.length){kn.clear();rem=ws}c={rest:rem.map(w=>w.id),kn:[...kn],n:rem.length,round:((c&&c.round)||0)+1};S.cd[key]=c;save()}
  const list=c.rest.map(id=>BYID.get(id)).filter(Boolean);if(!list.length){delete S.cd[key];return null}return{key,c,list}}
-function startCards(items){
+function startCards(items,ob){
  const ud=items?null:unitDeck();const list=ud?ud.list:(items||buildQueue());if(!list.length)return;
- state=null;deck={list:list.slice(),i:0,known:0,unknown:new Map(),xp:0,again:new Set(),unit:ud?ud.key:null,off:ud?ud.c.n-ud.list.length:0,tot:ud?ud.c.n:0,round:ud?ud.c.round:0};
+ state=null;deck={list:list.slice(),i:0,known:0,unknown:new Map(),xp:0,again:new Set(),unit:ud?ud.key:null,off:ud?ud.c.n-ud.list.length:ob?ob.off:0,tot:ud?ud.c.n:ob?ob.tot:0,round:ud?ud.c.round:0,ob:!!ob};
  show('cards');renderCard();
  try{['flip'].forEach(k=>{if(!FLIPS[k]){FLIPS[k]=new Audio('sfx/'+k+'.wav');FLIPS[k].preload='auto'}})}catch(e){}
 }
 function renderCard(){
  const w=deck.list[deck.i];$('flip').classList.remove('on');
- $('cCount').textContent=deck.unit?`${deck.off+deck.i+1} / ${deck.tot}${deck.round>1?L2(` · ${deck.round}. tur`,` · ${deck.round}바퀴`):''}`:`${deck.i+1} / ${deck.list.length}`;$('cKnown').textContent=t('knownN',deck.known);
- $('cProg').style.width=(deck.unit?(deck.off+deck.i)/deck.tot:deck.i/deck.list.length)*100+'%';
+ $('cCount').textContent=deck.unit||deck.ob?`${deck.off+deck.i+1} / ${deck.tot}${deck.round>1?L2(` · ${deck.round}. tur`,` · ${deck.round}바퀴`):''}`:`${deck.i+1} / ${deck.list.length}`;$('cKnown').textContent=t('knownN',deck.known);
+ $('cProg').style.width=(deck.unit||deck.ob?(deck.off+deck.i)/deck.tot:deck.i/deck.list.length)*100+'%';
  const base=w.parent||w;
  $('cUnit').textContent=w.parent?t('kPairRev'):`${lvById(base.grp).name} · ${t('unitN',base.unit)}`;
  $('cFront').textContent=w.ko;$('cFront').insertAdjacentHTML('beforeend',numTag(w));if(S.py!==false)$('cFront').insertAdjacentHTML('beforeend',pyTag(w));$('cFront').classList.toggle('long',w.ko.length>6);
@@ -1339,13 +1340,14 @@ function cardAnswer(knew){
  const m=S.mem[w.id]||(S.mem[w.id]={c:0,w:0});
  attend();// kartlar: yoklama ve süre sayılır, bugünün hedefine sayılmaz
  if(knew){m.c++;deck.known++;deck.xp+=1;rqRight(w.id);gain(1)}
- else{m.w++;deck.unknown.set(w.id,w);addRetry(w.id);if(!deck.unit&&!deck.again.has(w.id)){deck.again.add(w.id);deck.list.push(w)}save()}
+ else{m.w++;deck.unknown.set(w.id,w);addRetry(w.id);if(!deck.unit&&!deck.ob&&!deck.again.has(w.id)){deck.again.add(w.id);deck.list.push(w)}save()}
  if(deck.unit){const c=S.cd&&S.cd[deck.unit];if(c){if(knew&&!c.kn.includes(w.id))c.kn.push(w.id);c.rest=deck.list.slice(deck.i+1).map(x=>x.id);save()}}
+ if(deck.ob){ONB.card1(w.id,knew);if(deck.i>=deck.list.length-1){deck=null;ONB.cDone();return}}
  if(deck.i>=deck.list.length-1){deck.done=1;finishCards();return}
  deck.i++;renderCard();
 }
 
-$('cQuit').onclick=()=>{if(deck.i)finishCards();else{deck=null;show('home');renderHome()}};
+$('cQuit').onclick=()=>{if(deck.i&&!deck.ob)finishCards();else{deck=null;show('home');renderHome()}};
 // GoatCounter: bitirilen oyunları say (çerez yok, kişisel veri yok)
 function gcEv(p){try{const g=window.goatcounter;if(g&&g.count)g.count({path:p,title:p,event:true})}catch(e){}}
 function finishCards(){played=true;save();if(!deck.unit||deck.done||deck.i>=15)try{ONB.onFinish()}catch(e){}gcEv('tr/kart/'+S.lv);show('result');renderResult();adAfter()}
@@ -2129,7 +2131,7 @@ $('bReset').onclick=()=>{
   // günün sorusu, 풍선 탄 덩이, seri, günlük hedef, çalışma günleri/süresi ve tekrar takvimi de sıfırlanır (hedef ayarı korunur)
   gq:null,gqn:0,gqp:0,hm:null,hmw:0,days:[],dd:{d:dayNo(),n:0},act:[],tsec:0,since:dayNo(),rq:{},wiped:1,
    // yol da baştan: seviye ve hedef yeniden seçilir
-   path:null,pathI:0,pathAsked:0,pathDay:0,pathRun:null,rtnDay:0,obH:0,obDay:0});goalJust=false;
+   path:null,pathI:0,pathAsked:0,pathDay:0,pathRun:null,rtnDay:0,obH:0,obDay:0,ob:null,obY:null});goalJust=false;
  save();$('mSet').hidden=true;if(hadP){location.reload();return}renderHome();try{CATS.mount($('scene'),2,$('mascot'));HAVA.getir(sceneId)}catch(e){}setTimeout(()=>{try{ONB.pick()}catch(e){}},400)};
 
 // ---------- iletişim bağlantıları ----------
@@ -2396,6 +2398,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['1.3','2026-12-29',{ko:['오늘의 5분이 달라졌어요: 카드는 한 번에 최대 20장, 문제는 ‘몰라요’ 단어와 확인 문제 3개만','틀린 단어는 맞힐 때까지 다시 나오고, 다음 날 한 번 더 만나요. 중간에 나가도 이어서 할 수 있어요','짝꿍어휘 문제에서 ‘내가 고른 답’을 누르면 고른 표현 그대로 들려요']}],
  ['1.2','2026-12-29',{ko:['TSC 말하기 연습이 열렸어요: 1~4부 열여덟 문제, 준비 시간과 답변 시간까지 실전처럼','내 목소리를 녹음해서 바로 들어 볼 수 있어요. 녹음은 이 기기에서만 들어요','쉬운 답과 한 단계 더 답, 짝꿍 표현, 나만의 문장 틀']}],
  ['1.1','2026-12-29',{ko:['HSK 4급 1,000개와 5급 1,600개, 짝꿍어휘까지 들어왔어요','중국어 AI 목소리 다섯 가지: 샤오샤오, 윈시, 샤오이, 샤오솽, 윈젠 (설정 → 소리)','자금성, 각루, 이화원, 만리장성 풍경을 새로 그렸어요','배경음악을 중국 민요 6곡으로 바꿨어요','덩이가 빨간 리본을 선물받아요']}],
  ['1.0','2026-12-29',{ko:['덩이 중국어가 태어났어요! 새 HSK 3.0 1~3급 단어 1,000개와 짝꿍어휘 3,000개','병음과 성조, 단어 퀴즈와 카드, 진도표와 복습','풍선 탄 덩이, 덩이점프, 지붕 사자, 오늘의 문제','자금성, 천단, 만리장성, 후통, 이화원, 전문대가… 날마다 바뀌는 북경 풍경']}]
@@ -3022,7 +3025,8 @@ $('story').addEventListener('click',e=>{if(e.target.closest('#stSkip')){stEnd();
 document.addEventListener('keydown',e=>{if(!STR||$('story').hidden)return;if(e.key==='Escape')stEnd();else if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();stNext()}});
 $('bStory').onclick=()=>{$('mSet').hidden=true;openStory(null)};
 // ---------- Yolum (seviye + hedef → bitmeyen yol) · Bugün 5 dakika · Deongi ile Hangıl dersi / 나의 길 · 오늘의 5분 · 덩이와 한글 ----------
-// ---------- 오늘의 5분: 급수의 주제를 차례로 (카드 → 퀴즈 → 퀴즈), 오늘의 문제, 복습 ----------
+// ---------- 오늘의 5분: 지난번 몰라요 복습 → 카드 최대 20장 → 몰라요 + 알아요 3개 문제 (틀리면 맞힐 때까지), 오늘의 문제, 복습 ----------
+// S.ob = 하던 묶음 {lv,u,ph:'rev'|'card'|'quiz',ids,i,no,ok,q,n2} · S.obY = 지난번 몰라요 {d,ids}
 const ONB=(()=>{
  const css=`#obDay{display:flex;align-items:center;gap:10px;width:100%;border:2px solid var(--green);background:#fff;border-radius:18px;padding:8px 12px;margin:0 0 8px;font:inherit;text-align:left;cursor:pointer;color:var(--ink);min-height:0}#obDay .odm{flex:none;width:40px;height:40px}#obDay .odm svg,#mDay5 .odm svg{width:100%;height:100%;transform:scale(1.3);transform-origin:50% 90%}#obDay .odt{flex:1;min-width:0}#obDay .odt b{display:flex;align-items:center;gap:4px;font:900 15.5px Nunito,sans-serif}#obDay .odt b .dfl{width:14px;height:17px}#obDay .odt b small{font:900 13px Nunito;color:#d58a1c}#obDay .odt>small{display:block;font-size:12.5px;font-weight:700;color:#a2512b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#obDay .odn{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;font:900 13px Nunito;color:var(--green)}#obDay .odbar{display:flex;gap:3px}#obDay .odbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}#obDay .odbar i.on{background:var(--ok)}#obDay.all{border-color:var(--ok);background:#f3f8ee}#obDay.all .odt>small{color:var(--ok)}#mDay5 .box{max-width:420px;font-family:Nunito,"Noto Sans KR",system-ui,sans-serif}#mDay5 .odh{display:flex;align-items:center;gap:8px;margin:2px 0 10px}#mDay5 .odm{flex:none;width:46px;height:46px}#mDay5 .odh b{font:900 19px Nunito,sans-serif;flex:1}#mDay5 .odh .dfl{width:16px;height:19px}#mDay5 .odh small{font:900 13px Nunito;color:#d58a1c}#mDay5 .odh em{font-style:normal;font:900 13px Nunito;color:var(--green);background:#e9eff8;border-radius:99px;padding:2px 9px}#mDay5 .odx{width:34px;height:34px;min-height:0;flex:none;border:0;border-radius:50%;background:#f1f3f6;font:900 15px Nunito;color:var(--muted);cursor:pointer}#mDay5 .odf{font-size:14px;font-weight:800;color:#a2512b;background:#fff3ea;border-radius:12px;padding:9px 12px;margin:0 0 6px;line-height:1.4}#mDay5 .odf.all{color:var(--ok);background:#e5efdc}#mDay5 .odi{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;border:0;border-top:1.5px solid var(--line);background:none;padding:8px 2px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}#mDay5 .odi .ck{flex:none;width:28px;height:28px;border-radius:50%;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;font:900 14px Nunito;color:#fff}#mDay5 .odi.ok .ck{background:var(--ok);border-color:var(--ok)}#mDay5 .odi span b{display:block;font-size:15.5px;font-weight:800}#mDay5 .odi span small{color:var(--muted);font-size:12.5px}#mDay5 .odi.ok span b{color:var(--muted);text-decoration:line-through}#mDay5 .odi.more span b{text-decoration:none;color:var(--ok)}#mDay5 .odi .arr{margin-left:auto;color:var(--green);font-size:22px}#mDay5 .odall{text-align:center;font:900 15px Nunito;color:var(--ok);padding:8px 0 2px}#mDay5 .odp{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 0}#mPick .pkr{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;border:2px solid var(--line);background:#fff8f3;border-radius:18px;padding:10px 14px;margin-top:10px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}#mPick .pkr i{flex:none;min-width:52px;height:46px;border-radius:14px;background:var(--green);color:#fff;font:900 19px/46px "Noto Sans SC","Noto Sans KR",sans-serif;text-align:center}#mPick .pkr b{display:block;font-size:16px}#mPick .pkr small{color:var(--muted);font-size:13px}#mPick .pkart{width:110px;height:110px;margin:-4px auto 0}#mPick .pkart svg{width:100%;height:100%}#mPick h2{text-align:center;margin:4px 0 2px}#mPick p{text-align:center;color:var(--muted);font-size:14px;margin:0}`;
  let ok=0;const el=()=>{if(ok)return;ok=1;const s=document.createElement('style');s.textContent=css;document.head.appendChild(s)};
@@ -3031,9 +3035,12 @@ const ONB=(()=>{
  const known=w=>{const m=S.mem[w.id];return !!(m&&m.c>0&&m.c>=m.w)},pct=u=>u.words.filter(known).length/u.words.length;
  const list=()=>{const k=ORDER.indexOf((S.path||{}).lv);return LEVELS.filter(L=>ORDER.indexOf(L.id)>=k).flatMap(L=>L.units.map(u=>({L,u})))};
  const cur=()=>{const a=list(),i=a.findIndex(x=>pct(x.u)<.8);return{a,i,x:a[i]}};
- const KIP=['card','quiz','quiz'],mode=()=>KIP[(S.pathAct||0)%KIP.length];
+ const OBN=20,CHK=3,REV=10,W=l=>(l||[]).map(id=>BYID.get(id)).filter(Boolean);
+ // 아직 모르는 단어를 20장이 넘지 않게 고르게 나눔 (24개 → 12 + 12)
+ const grup=u=>{const m=u.words.filter(w=>!known(w));return m.slice(0,Math.ceil(m.length/Math.ceil(m.length/OBN)))};
+ const ob=()=>{const o=S.ob;if(!o)return null;const L=LEVELS.find(x=>x.id===o.lv),u=L&&L.units.find(x=>x.key===o.u);return u&&(o.ph==='card'?o.i<o.ids.length:o.q&&o.q.length)?{o,L,u}:null};
  function items(){const d=dayNo(),it=[];
-  if(S.path){const{a,i,x}=cur();it.push(x?{k:'step',ok:S.pathDay===d,more:S.pathDay===d,t:S.pathDay===d?'오늘의 한 칸 완료':x.L.name+' · '+x.u.key,s:(S.pathDay===d?'다음: ':'')+(mode()==='card'?'카드':'퀴즈')+' · '+x.u.key+' · '+Math.round(pct(x.u)*100)+'%'+(S.pathDay===d?' · 더 해도 돼요':'')}:{k:'done',ok:true,t:'지금 있는 단어를 모두 익혔어요!',s:'복습과 게임으로 계속 만나요'})}
+  if(S.path){const h=ob(),x=h||cur().x,dn=S.pathDay===d;it.push(x?{k:'step',ok:dn,more:dn,t:dn?'오늘의 한 칸 완료':x.L.name+' · '+x.u.key,s:(h?(h.o.ph==='card'?`카드 이어서 · ${h.o.i}/${h.o.ids.length}장`:h.o.ph==='rev'?`지난번 단어 복습 이어서 · ${h.o.q.length}개 남음`:`문제 이어서 · ${h.o.q.length}개 남음`):(dn?'다음: '+x.u.key+' · ':'')+`카드 ${grup(x.u).length}장 · 몰라요만 문제로`)+` · ${Math.round(pct(x.u)*100)}%`}:{k:'done',ok:true,t:'지금 있는 단어를 모두 익혔어요!',s:'복습과 게임으로 계속 만나요'})}
   else it.push({k:'pick',ok:false,t:'공부할 급수 고르기',s:'HSK 1급부터 5급까지'});
   if(window.DAILY)it.push({k:'daily',ok:dqDone(),t:'오늘의 문제',s:'매일 1문제'});
   const due=dueIds().length;it.push(due?{k:'review',ok:false,t:`복습: ${due}단어`,s:'잊기 전에 다시 만나기'}:{k:'hman',ok:hmDone(),t:'풍선 탄 덩이',s:'오늘의 단어 게임'});return it}
@@ -3045,13 +3052,26 @@ const ONB=(()=>{
  function openDay(){const m=pen('mDay5',e=>{if(e.target.id==='mDay5'||e.target.closest('[data-odx]')){$('mDay5').hidden=true;return}const b=e.target.closest('[data-od]');if(!b)return;const k=b.dataset.od;$('mDay5').hidden=true;if(k==='step')run();else if(k==='pick')pick();else if(k==='daily')openScroll();else if(k==='review')start('review');else if(k==='hman')hmEnter()});fill();m.hidden=false}
  function fill(){const d=dayNo(),it=items(),n=it.filter(x=>x.ok).length,all=n===it.length,sk=streakDays(),F=all?FUNY:FUN;
   $('mDay5').firstChild.innerHTML=`<div class="odh"><span class="odm">${art()}</span><b>오늘의 5분</b>${sk?`${FLAME(true)}<small>연속 ${sk}일</small>`:''}<em>${n}/${it.length}</em><button class="odx" type="button" data-odx="1" aria-label="닫기">✕</button></div><div class="odf${all?' all':''}">${esc(F[d%F.length])}</div>${it.map(x=>`<button class="odi${x.ok?' ok':''}${x.more?' more':''}" type="button" data-od="${x.k}"><span class="ck">${x.ok?'✓':''}</span><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${x.ok&&!x.more?'':'<span class="arr">›</span>'}</button>`).join('')}${all?'<div class="odall">오늘 완료! 내일 또 만나요</div>':'<p class="odp">셋 다 하고 연속 기록을 이어 가요!</p>'}`}
- function run(){const{x}=cur();if(!x)return;S.lv=x.L.id;S.unit=x.u.key;S.pathRun=1;save();mode()==='card'?startCards():start('normal')}
- function onFinish(){if(!S.pathRun)return;S.pathRun=null;S.pathDay=dayNo();S.pathAct=(S.pathAct||0)+1;save()}
- function pick(){el();const m=pen('mPick',e=>{const b=e.target.closest('[data-pk]');if(b){S.path={lv:b.dataset.pk,since:dayNo()};S.lv=b.dataset.pk;S.unit='all';S.pathAct=0;save();$('mPick').hidden=true;renderHome();return}if(e.target.id==='mPick'&&S.path)$('mPick').hidden=true});
+ function run(){let h=ob();if(!h){const{x}=cur();S.ob=null;if(!x)return;const y=S.obY,d=dayNo();let q=[];
+   if(y&&y.d<d){q=W(y.ids).filter(w=>S.retry.includes(w.id)&&rqDue(w.id)).slice(0,REV).map(w=>w.id);S.obY=null}
+   S.ob={lv:x.L.id,u:x.u.key,ph:q.length?'rev':'card',ids:grup(x.u).map(w=>w.id),i:0,no:[],ok:[],q:shuffle(q),n2:[]};h=ob()}
+  S.lv=h.o.lv;S.unit=h.o.u;save();
+  if(h.o.ph==='card')startCards(W(h.o.ids.slice(h.o.i)),{off:h.o.i,tot:h.o.ids.length});else start('ob',W(h.o.q))}
+ const put=(l,id)=>{if(!l.includes(id))l.push(id)};
+ function card1(id,knew){const o=S.ob;if(!o)return;put(knew?o.ok:o.no,id);o.i++;save()}
+ function ara(b,s,g){el();show('home');renderHome();const m=pen('mObN',e=>{if(e.target.closest('#obGo')){$('mObN').hidden=true;run()}else if(e.target.closest('#obNx')){$('mObN').hidden=true;renderHome()}});
+  m.firstChild.innerHTML=`<div class="pkart" style="width:130px;height:130px;margin:0 auto">${art()}</div><h2 style="text-align:center">${b}</h2><p style="text-align:center">${s}</p><button class="primary" type="button" id="obGo" style="width:100%">${g}</button><button class="secondary" type="button" id="obNx" style="width:100%;margin-top:8px">나중에 이어서</button>`;m.hidden=false}
+ function cDone(){const o=S.ob;if(!o)return;const k=shuffle(o.ok.slice()).slice(0,CHK);o.q=shuffle(o.no.concat(k));o.ph='quiz';save();
+  ara(`카드 ${o.ids.length}장 끝!`,o.no.length?`몰라요 ${o.no.length}개${k.length?`와 확인 ${k.length}개`:''}만 풀어 봐요.<br>틀려도 괜찮아요. 맞힐 때까지 다시 나와요.`:`모두 아는 단어네요! ${k.length}개만 가볍게 확인해요.`,`문제 ${o.q.length}개 풀기 ›`)}
+ function ans(id,ok,rest){const o=S.ob;if(!o)return;if(!ok)put(o.ph==='rev'?o.n2:o.no,id);o.q=rest;save()}
+ function revDone(){const o=S.ob;if(!o||o.ph!=='rev')return false;o.ph='card';save();state=null;ara('지난번 단어 복습 끝!',`이제 새 카드 ${o.ids.length}장을 만나요.`,'카드 보기 ›');return true}
+ function onFinish(){const o=S.ob;if(!o||o.ph!=='quiz'||!state||state.kind!=='ob'||o.q.length)return;const d=dayNo(),y=S.obY&&S.obY.d===d?S.obY.ids:[];
+  S.obY={d,ids:[...new Set([...y,...o.no,...o.n2])]};S.ob=null;S.pathDay=d;save()}
+ function pick(){el();const m=pen('mPick',e=>{const b=e.target.closest('[data-pk]');if(b){S.path={lv:b.dataset.pk,since:dayNo()};S.lv=b.dataset.pk;S.unit='all';S.ob=null;save();$('mPick').hidden=true;renderHome();return}if(e.target.id==='mPick'&&S.path)$('mPick').hidden=true});
   const P={HSK1:['一','처음 만나요','인사, 숫자, 가족, 음식'],HSK2:['二','조금 알아요','길 찾기, 여행, 학교, 취미'],HSK3:['三','꽤 익숙해요','생각과 느낌, 도시, 날씨'],HSK4:['四','대화가 돼요','감정, 회사, 여행, 건강'],HSK5:['五','깊이 배워요','사회, 문화, 일, 생각']};
   m.firstChild.innerHTML=`<div class="pkart">${art()}</div><h2>어디서부터 시작할까요?</h2><p>언제든 설정에서 바꿀 수 있어요</p>${LEVELS.map(L=>`<button class="pkr" type="button" data-pk="${L.id}"><i lang="zh-CN">${(P[L.id]||[L.id])[0]}</i><span><b>${L.name} · ${(P[L.id]||['','' ])[1]}</b><small>${(P[L.id]||['','',''])[2]} · 단어 ${L.words.length}개</small></span></button>`).join('')}`;m.hidden=false}
  setTimeout(()=>{try{card()}catch(e){}},0);
- return{pick,lesson(){PYL.open()},card,onFinish,hangulBtn(){},busy:()=>false}})();
+ return{pick,lesson(){PYL.open()},card,onFinish,card1,cDone,ans,revDone,hangulBtn(){},busy:()=>false,kaldi:()=>!!ob()}})();
 // ---------- 병음과 성조: 눌러서 듣기, 성조 귀 열기 ----------
 const PYL=(()=>{
  const TON=[['ā','1성','높고 평평하게','M6 12H54'],['á','2성','아래에서 위로 올려요','M6 34L54 10'],['ǎ','3성','내려갔다가 살짝 올려요','M6 22Q24 44 34 38T54 18'],['à','4성','위에서 아래로 뚝','M6 8L54 40'],['a','경성','짧고 가볍게','M24 26h12']],
@@ -3459,7 +3479,7 @@ $('bMe').onclick=()=>{$('mSet').hidden=true;openShare('me')};
 
 
 // Android geri tuşu: önce açık pencereyi kapat, sonra ana sayfaya dön; ana sayfada iki kez basınca çık
-{const MCL=[['mShare','shClose'],['mFb','fbClose'],['mCh','chNo'],['mScroll','scX'],['mDay','dyOk'],['mBak','bkClose'],['mCl','clClose'],['mPuan','puNo'],['mAsk','caNo'],['mSet','bSetOk'],['mNotes','bNotesOk'],['mRvx','rvxClose'],['mBook','bBookX'],['mLv',null],['mName','nmNo'],['mSong','sgClose'],['mSoon','soonOk'],['mWel','bWel']];
+{const MCL=[['mShare','shClose'],['mFb','fbClose'],['mCh','chNo'],['mScroll','scX'],['mDay','dyOk'],['mBak','bkClose'],['mCl','clClose'],['mPuan','puNo'],['mObN','obNx'],['mAsk','caNo'],['mSet','bSetOk'],['mNotes','bNotesOk'],['mRvx','rvxClose'],['mBook','bBookX'],['mLv',null],['mName','nmNo'],['mSong','sgClose'],['mSoon','soonOk'],['mWel','bWel']];
  const SCR=[['djump','djQn'],['catrun','crQuit'],['result','rHome'],['hman','hmQuit'],['daily','dqQuit'],['review','rvQuit'],['prog','pQuit'],['cards','cQuit'],['yaz','yQuit'],['game','bQuit'],['hlesson','hlBack'],['hangul','hBack']];
  const vis=id=>{const e=$(id);return e&&!e.hidden};
  function backStep(){
