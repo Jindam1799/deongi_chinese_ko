@@ -4,14 +4,14 @@
    5~7부(유료)의 실제 문제와 답안은 공개 저장소인 이곳에 넣지 말 것 */
 window.TSC=function(A){'use strict';
 const {$,esc,SPK}=A,Q=window.TSC1.q,QM=new Map(Q.map(q=>[q.id,q])),K=()=>A.KR,st=()=>A.S.tsc||(A.S.tsc={k:{},n:0});
-const B={1:{ad:'자기소개',zh:'自我介绍',n:4,h:0,c:10,t:'이름, 생일, 가족, 하는 일을 짧게 말해요.',ip:'늘 비슷한 질문이 나와요. 내 이야기 네 가지를 입에 붙여 두면 시작이 가벼워져요.'},
+const B={1:{ad:'자기소개',zh:'自我介绍',n:4,h:0,c:10,t:'이름, 생일, 가족, 하는 일을 짧게 말해요.',ip:'시험에서도 이 네 질문이 그대로 나와요. 내 대답 네 개를 입에 붙여 두면 시작이 가벼워져요.'},
  2:{ad:'그림 보고 답하기',zh:'看图回答',n:4,h:3,c:6,t:'그림을 보면서 질문에 바로 답해요.',ip:'6초라서 짧게! 단어 하나보다 질문의 말을 되살려 한 문장으로 말해 봐요.'},
  3:{ad:'대화 완성',zh:'快速回答',n:5,h:2,c:15,t:'상대방의 말을 듣고 대화를 이어 가요.',ip:'먼저 한마디로 답하고, 까닭이나 제안을 한 문장 덧붙여요.'},
  4:{ad:'일상 화제 설명',zh:'简短回答',n:5,h:15,c:25,t:'생활에 관한 질문에 내 이야기로 답해요.',ip:'답 → 까닭 → 내 경험. 이 세 덩어리면 25초가 채워져요.'},
  5:{ad:'의견 제시',zh:'拓展回答',n:4,h:30,c:50,t:'사회적인 주제에 내 생각을 말해요.'},
  6:{ad:'상황 대응',zh:'情景应对',n:3,h:30,c:40,t:'주어진 상황에서 부탁하거나 거절하거나 제안해요.'},
  7:{ad:'스토리 구성',zh:'看图说话',n:1,h:30,c:90,t:'이어지는 그림 네 장으로 이야기를 만들어요.'}};
-// 부를 시작할 때 자동으로 들려주는 소개글 (원주님 글)
+// 부를 시작할 때 자동으로 들려주는 소개글 (시험 안내말 그대로 — 원주님 결정, 바꾸지 말 것)
 const GR={"1":[["在这部分考试中，你将听到四个简单的问句。","이 부분에서는 간단한 질문 네 개를 들어요."],["请听到提示音之后开始回答。","신호음을 들은 다음 대답을 시작하세요."],["每道题的回答时间是10秒。","문제마다 답변 시간은 10초예요."]],"2":[["在这部分考试中，你将看到提示图，请看图回答。","이 부분에서는 그림이 나와요. 그림을 보고 대답하세요."],["一共有四个问题，每道题的回答时间是6秒。","모두 네 문제이고, 문제마다 답변 시간은 6초예요."]],"3":[["在这部分考试中，你需要完成情景对话。","이 부분에서는 상황에 맞게 대화를 완성해요."],["在每段对话前，你将看到提示图。","대화마다 먼저 그림이 나와요."],["请根据对方说话内容进行回答。","상대방이 한 말에 맞게 대답하세요."],["一共有五个问题，每道题的回答时间是15秒。","모두 다섯 문제이고, 문제마다 답변 시간은 15초예요."]],"4":[["在这部分考试中，你将听到有关你身边的问题，请简单回答。","이 부분에서는 내 생활에 관한 질문을 들어요. 간단히 대답하세요."],["一共有五个问题，每道题的回答时间是25秒。","모두 다섯 문제이고, 문제마다 답변 시간은 25초예요."]]};
 const MIC='<svg class="tsmic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.500" y="2.500" width="7" height="12" rx="3.500" fill="currentColor"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V21.500M8.500 21.500h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',KIL='<svg class="tsmic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500" fill="currentColor"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.200"/></svg>';
 
@@ -104,7 +104,7 @@ function open(){css();if(tok)tok.dur();tok=null;F=null;geri=null;sus();mikKapat(
 <button class="primary tsbig" type="button" data-sinav="0">${MIC}<span>실전처럼 이어서 말하기<small>1~4부 열여덟 문제 · 약 8분</small></span></button>
 ${T.length?`<button class="secondary tsbig2" type="button" data-tekrar="1">다시 만날 문제 ${T.length}개 이어서 익히기</button>`:''}
 <p class="tssec">한 부씩 연습 · 무료</p>${[1,2,3,4].map(sat).join('')}<p class="tssec">곧 만나요</p>${[5,6,7].map(sat).join('')}
-<p class="tsnot">중국어 말하기 시험 TSC를 준비하는 분을 위한 연습이에요. 문제와 그림, 답안은 덩이가 새로 만들었고, 시험을 주관하는 YBM과는 관계가 없어요.</p>`;K().boya(body());body().scrollTop=0}
+<p class="tsnot">중국어 말하기 시험 TSC를 준비하는 분을 위한 연습이에요. 안내말과 1부 질문은 시험에 나오는 문장 그대로이고, 2~4부 문제와 그림, 모든 답안은 덩이가 새로 만들었어요. 시험을 주관하는 YBM과는 관계가 없는 연습이에요.</p>`;K().boya(body());body().scrollTop=0}
 const DR={1:['다시 말하기','r1'],2:['조금 더','r2'],3:['입에 붙음','r3']};
 function bolum(k){css();if(tok)tok.dur();tok=null;F=null;sus();mikKapat();uyan(0);geri=open;const b=B[k];bas(`제${k}부 ${b.ad}`);
  if(k>4){body().innerHTML=`<div class="tskart c"><svg viewBox="-60 -112 120 118" class="tsdeo">${K().deo(1,108)}</svg><h3><span lang="zh-CN">${b.zh}</span></h3><p>${b.t}</p><div class="tschp"><span>${b.n}문제</span><span>준비 ${b.h}초</span><span>답변 ${b.c}초</span></div><p class="tsmu">5~7부는 유료로 준비하고 있어요. 열리면 공지로 알려 드릴게요.<br>그동안 1~4부로 말문을 가볍게 열어 봐요!</p></div><button class="primary" type="button" data-home="1">1~4부 연습하기</button>`;return}
