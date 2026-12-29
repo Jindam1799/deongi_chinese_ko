@@ -424,7 +424,7 @@ function halk(k,m){function c(q){return kar(q,m)}var s=YRM,L=[],G='',q;
   yuruyen(c,m,[['gezgin4','ogr1','teyze'][gz%3],0,0,.62,'ver',['tan','pos','har'][gz%3]],657,-120,1120,74,30+gz%11)+yuruyen(c,m,[['bey','gezgin5','ogr2'][gz%3],0,0,.62,'ver2',['yel','bao','tan'][gz%3]],655,1120,-120,82,33+gz%13)+'</g>';
  return s}
 // 병음 코스(sori.js)에서 거리 사람들과 풍경을 빌려 씀
-window.SORIK={kisi:function(ad,x,y,s,h1,h2){return'<g stroke="#4a2a24" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">'+kisi(ad,x,y,s,'day',h1||[-17,-38],h2||[17,-38])+'</g>'}};
+window.SORIK={kisi:function(ad,x,y,s,h1,h2,o){return'<g stroke="#4a2a24" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">'+kisi(ad,x,y,s,'day',h1||[-17,-38],h2||[17,-38],o)+'</g>'}};
 function kedi(x,i,b){return window.KEDI?'<g transform="translate('+x+' 652) scale('+(b||.4)+')" stroke="none">'+KEDI.ciz(i,'otur')+'</g>':''}
 function tepe(c,d,f,k){return P(d+'V700H-200V500Z',c(f),k||'')}
 function kur(k,f){return function(m,sade){gl=0;var n=m==='dusk',s=Y.bas(k,m)+Y.gok(k,m);function c(q){return kar(q,m)}s+=havai(m,300,700,150,330)+f(c,m,n,sade)+(sade?'':'<g class="sakin">'+kGrup(c,m,arka(k,m,c)||[])+'</g>')+Y.zemin(k,m,'#8f2f2c');if(!sade)s+=halk(k,m);return s+'</svg>'}}
