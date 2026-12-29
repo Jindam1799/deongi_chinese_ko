@@ -307,4 +307,4 @@ function css(){if($('tsCss'))return;const s=document.createElement('style');s.id
 @media(max-height:700px){.tshl{width:96px;height:96px}.tshl>span{font-size:34px}.tsal{min-height:150px}.tsso b{font-size:18px}.tsrs{max-width:min(100%,40vh)}#tsBody .tsoy{gap:6px}.tslk{min-height:36px}}
 @media (orientation:landscape) and (max-height:560px){#tsBody .tsoy{display:grid;grid-template-columns:1fr 1fr;align-items:center}.tsrs{grid-row:1/3}}
 @media(prefers-reduced-motion:reduce){.tskon,.tsal.q .tshl{animation:none}}`;document.head.appendChild(s)}
-return{open,panel,bolum,ekle,mokL,SC,cizim,KAY,get F(){return F},get mik(){return !!akis}}};
+return{kit:{css,mikAc,mikKapat,kaydet,KAY,kayB,benim,bip,ctx,cizim,coz:COZ,sus,uyan,K},open,panel,bolum,ekle,mokL,SC,cizim,KAY,get F(){return F},get mik(){return !!akis}}};
