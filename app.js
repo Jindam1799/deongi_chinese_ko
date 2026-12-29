@@ -2683,7 +2683,9 @@ function speakDevice(text,male,noGT){
  window.__utt=u;BGM.duck(true);ttsWait(true);let started=false;u.onstart=()=>{started=true;ttsWait(false)};
  // cihaz sesi hiç başlamazsa (ör. Korece ses verisi yüklü değil) Google sesine geç
  setTimeout(()=>{if(noGT||started||window.__utt!==u||navigator.onLine===false)return;try{speechSynthesis.cancel()}catch(e){}window.__utt=null;ttsWait(false);try{if(AZ.ready)AZ.say(String(text));else speakGT(text)}catch(e){}},1800);u.onend=u.onerror=()=>{if(window.__utt===u)window.__utt=null;ttsWait(false);BGM.duck(false)};
- if(busy)setTimeout(()=>{if(window.__utt===u)speechSynthesis.speak(u)},IOSA?150:60);else speechSynthesis.speak(u)}
+ if(busy)setTimeout(()=>{if(window.__utt===u)speechSynthesis.speak(u)},IOSA?150:60);else speechSynthesis.speak(u);
+ // 기기 목소리가 시작되지 않으면(온라인 목소리가 멈춘 때) 기기에 든 다른 목소리로 한 번 더
+ if(noGT)setTimeout(()=>{if(started||window.__utt!==u)return;const y=KOV.find(k=>k.localService&&k!==u.voice&&!MALE.test(k.name))||u.voice,w=new SpeechSynthesisUtterance(text);u.onend=u.onerror=null;w.lang='zh-CN';if(y)w.voice=y;w.rate=r;w.onstart=()=>{started=true;ttsWait(false)};w.onend=w.onerror=()=>{if(window.__utt===w)window.__utt=null;ttsWait(false);BGM.duck(false)};try{speechSynthesis.cancel()}catch(e){}window.__utt=w;setTimeout(()=>{if(window.__utt===w)speechSynthesis.speak(w)},120)},1500)}
 function speakGT(text){
  try{if(speechSynthesis.speaking)speechSynthesis.cancel()}catch(e){}
  const src=gtSrc(text),r=+S.rate||1;let done=false;
@@ -2709,11 +2711,11 @@ async function premAudio(v,h,t){if(!window.PREM||!window.PREM_K)return null;cons
  const bk=ck+'.b';if(!PAZ.has(bk)){const q=dec('p/a/'+bk);PAZ.set(bk,q);q.catch(()=>PAZ.delete(bk));while(PAZ.size>40)PAZ.delete(PAZ.keys().next().value)}
  let buf;try{buf=await PAZ.get(bk)}catch(e){return null}const[o,n]=ix[t];return new Blob([buf.slice(o,o+n)],{type:'audio/mpeg'})}
 const CLOUD_URL='./cloud.js?v=425';
-const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replace(/\/$/,''),IX=new Map(),BL=new Map();let id=0,url='';
+const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replace(/\/$/,''),IX=new Map(),BL=new Map();let id=0,url='',pd=0;
  // seçilen ses; seçilmemişse Apple cihazlarda Apple'ın Korece sesi (''), diğerlerinde 선희
  const cur=()=>!base?'':AZV.some(v=>v[0]===S.voice)?S.voice:AZV[0][0],on=()=>!!cur();
  const hash=t=>{let x=2166136261;for(let i=0;i<t.length;i++)x=Math.imul(x^t.charCodeAt(i),16777619)>>>0;return((x^(x>>>8)^(x>>>16)^(x>>>24))&255).toString(16).padStart(2,'0')};
- const idx=p=>{if(!IX.has(p)){const q=fetch(p+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});IX.set(p,q);q.catch(()=>IX.delete(p))}return IX.get(p)};
+ const idx=p=>{if(!IX.has(p)){const q=fetch(p+'.json').then(r=>{if(r.status===404)return{};if(!r.ok)throw 0;return r.json()});IX.set(p,q);q.catch(()=>IX.delete(p))}return IX.get(p)};
  // ek ses paketleri (yeni eklenen cümleler): SITE_CONFIG.aiVoiceAdd = ['audio/x1', …]
  const adds=((window.SITE_CONFIG&&SITE_CONFIG.aiVoiceAdd)||[]).map(x=>x.replace(/\/$/,''));
  // 공용 음성: 목소리마다 index.json(번호·길이) + 12개씩 묶은 .bin
@@ -2723,18 +2725,19 @@ const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replac
  async function ortak(v,t){if(!SH)return null;const w=(await kitap(v)).get(no(t));if(!w)return null;const r=await fetch(SH+'/'+v+'/'+w[0]+'.bin',{headers:{Range:`bytes=${w[1]}-${w[1]+w[2]-1}`}});if(!r.ok)return null;let b=await r.arrayBuffer();if(r.status!==206)b=b.slice(w[1],w[1]+w[2]);return b.byteLength===w[2]?new Blob([b],{type:'audio/mpeg'}):null}
  async function load(v,t){let p=base+'/'+v.slice(3)+'/'+hash(t),key=p+'.bin?t='+encodeURIComponent(t);let c=null;
   try{c=await caches.open('deongi-cn-voice-1');const m=await c.match(key);if(m)return await m.blob()}catch(e){}
+  for(const bs of [base].concat(adds))idx(bs+'/'+v.slice(3)+'/'+hash(t)).catch(()=>{});// 한꺼번에 찾아 기다리는 시간을 줄임
   let ix=null;for(const bs of [base,'*'].concat(adds)){if(bs==='*'){const pb=/^.！$/.test(t)?null:await ortak(v.slice(3),t).catch(()=>null);if(pb){try{if(c)await c.put(key,new Response(pb))}catch(e){}return pb}continue}const pp=bs+'/'+v.slice(3)+'/'+hash(t);let j=null;try{j=await idx(pp)}catch(e){}if(j&&Object.prototype.hasOwnProperty.call(j,t)){p=pp;ix=j;break}}if(!ix){const pb=await premAudio(v.slice(3),hash(t),t);if(pb){try{if(c)await c.put(key,new Response(pb))}catch(e){}return pb}throw 0}const[o,n]=ix[t],r=await fetch(p+'.bin',{headers:{Range:`bytes=${o}-${o+n-1}`}});if(!r.ok)throw 0;
   let b=await r.arrayBuffer();if(r.status!==206)b=b.slice(o,o+n);if(b.byteLength!==n)throw 0;b=new Blob([b],{type:'audio/mpeg'});
   try{if(c)await c.put(key,new Response(b))}catch(e){}return b}
  const get=t=>{const v=cur()||AZV[0][0],k=v+'|'+t;if(!BL.has(k)){const q=load(v,t);BL.set(k,q);q.catch(()=>BL.delete(k));while(BL.size>120)BL.delete(BL.keys().next().value)}return BL.get(k)};
  // ses yoksa ya da internet yoksa telefonun kendi sesi okur
- function say(t){const me=++id;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}window.__utt=null;
+ function say(t){const me=pd=++id;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}window.__utt=null;
   const fail=()=>{if(me!==id)return;id++;BGM.duck(false);ttsWait(false);try{speakDevice(t,false,true)}catch(e){}};
   ttsWait(true);const late=setTimeout(fail,5000);
-  get(t).then(b=>{clearTimeout(late);if(me!==id)return;ttsWait(false);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);GTcur=GTA;
+  get(t).then(b=>{clearTimeout(late);if(me!==id)return;pd=0;ttsWait(false);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);GTcur=GTA;
    GTA.onended=()=>BGM.duck(false);GTA.onerror=fail;GTA.src=url;try{GTA.preservesPitch=true;GTA.playbackRate=Math.max(.35,(+S.rate||1)*(/~$/.test(t)?1:window.SESY||1))}catch(e){}
    BGM.duck(true);const p=GTA.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;fail()})}).catch(()=>{clearTimeout(late);fail()})}
- return{on,cur,say,get,ready:!!base,stop:()=>{id++},pre:(l,m)=>{if(navigator.onLine!==false)[...new Set((l||[]).filter(Boolean).map(String))].slice(0,m||14).forEach(t=>get(t).catch(()=>{}))}}})();
+ return{on,cur,say,get,wait:()=>pd>0&&pd===id,ready:!!base,stop:()=>{id++},pre:(l,m)=>{if(navigator.onLine!==false)[...new Set((l||[]).filter(Boolean).map(String))].slice(0,m||14).forEach(t=>get(t).catch(()=>{}))}}})();
 function speak(text,force){window.SESY=1;
  if(!S.auto&&!force)return;lastSpeak=performance.now();
  try{try{GTA.pause();if(GTcur!==GTA)GTcur.pause()}catch(e){}
@@ -3127,7 +3130,7 @@ renderFoot();$('hFoot').onclick=()=>$('bNotes').click();
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});}
 
 // ---------- TSC 말하기 (tsc.js) ----------
-const TSCL=TSC({$,esc,speak,SPK,S,save,gain,attend,BGM,show,KR:PYL.KR,IOS:IOSA,busy:voiceBusy,pre:l=>AZ.pre(l,20),done(){played=true},ev(){show('home');HTAB='tsc';renderHome()},
+const TSCL=TSC({$,esc,speak,SPK,S,save,gain,attend,BGM,show,KR:PYL.KR,IOS:IOSA,busy:voiceBusy,wait:()=>AZ.wait(),pre:l=>AZ.pre(l,20),done(){played=true},ev(){show('home');HTAB='tsc';renderHome()},
  sus(){try{AZ.stop();GTA.pause();if(GTcur!==GTA)GTcur.pause();window.__utt=null;if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();ttsWait(false);BGM.duck(false)}catch(e){}}});
 
 // ---------- 공부 기록: 공부한 날 · 공부 시간 (çalışma günleri ve süresi, 2026-12-03'ten itibaren) ----------
