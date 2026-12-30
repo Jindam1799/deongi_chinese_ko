@@ -1,6 +1,6 @@
 /* 덩어리숲 · çevrimdışı önbellek. Yeni sürüm yayınlarken VERSION'ı değiştirin. */
-const VERSION='deongi-cn-v42';
-const FILES=['./','index.html','app.js','sori.js','pron.js','tsc.js','hsk.js','gece.js','sula.js','kedi.js','manzara.js','cizgi.js','hava.js','evrim.js','ucus.js','icons.js','beijing.js','jump.js','char.js','config.js','manifest.webmanifest','icons/icon-192.png','logo.js','icons/icon-512.png','og-image.png','scenes.js','pencil.js','ads.js','fonts/deongi-title.woff','fonts/lora-italic.woff','fonts/nunito-latin.woff2','fonts/nunito-latin-ext.woff2','fonts/intro-kr.woff2','sfx/flip.wav',
+const VERSION='deongi-cn-v43';
+const FILES=['./','index.html','app.js','sori.js','sinav.js','pron.js','tsc.js','hsk.js','gece.js','sula.js','kedi.js','manzara.js','cizgi.js','hava.js','evrim.js','ucus.js','icons.js','beijing.js','jump.js','char.js','config.js','manifest.webmanifest','icons/icon-192.png','logo.js','icons/icon-512.png','og-image.png','scenes.js','pencil.js','ads.js','fonts/deongi-title.woff','fonts/lora-italic.woff','fonts/nunito-latin.woff2','fonts/nunito-latin-ext.woff2','fonts/intro-kr.woff2','sfx/flip.wav',
  'data/hsk1.js','data/hsk2.js','data/hsk3.js','data/hsk4.js','data/hsk5.js','data/daily.js','data/tsc1.js','data/tsc4o.js','data/duoyin.js','data/hsk4x.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('deongi-cn-v')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
