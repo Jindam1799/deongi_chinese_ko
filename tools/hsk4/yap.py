@@ -1,6 +1,6 @@
 # HSK 4급 모의시험 원고(s1.txt, s2.txt) → hsk4x.js (data/ 에 넣기). 먼저 soz.py 로 sozluk.json(병음 사전)을 만듦
 # 표시: 남녀/- 들려줄 말, ? 질문, o 보기(맨 앞이 정답, 자리는 저절로 섞임), ! 풀이, b 낱말, s 빈칸 문장, w 쓰기, * 모범 답안, ~ 그림이나 도움말
-# 소리: ses_hsk.py (Kokoro, 여 3번·남 62번) → audio/h4
+# 소리: ses_hepsi.py (ses_ok.py: 병음대로 읽는 Kokoro, 여 3번·남 82번) → audio/h4, audio/x3
 import sys,json,re,random,hashlib
 sys.path.insert(0,'/home/claude/deongi_chinese_ko/tools/tsc')
 import pin

@@ -21,7 +21,7 @@ const num=g=>{const q=g.q&&'LR'.includes(g.p[0])?g.q:[];return q.length>1?`${q[0
 const OS=new Audio();OS.preload='auto';
 // 아이폰: 누른 순간 소리 없는 파일을 한 번 틀어 두어야 뒤에 저절로 나오는 듣기가 막히지 않음
 let acik=0;const SES0='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==',ac0=()=>{if(acik)return;try{OS.src=SES0;const p=OS.play();if(p&&p.then)p.then(()=>{acik=1}).catch(()=>{})}catch(e){}};
-const url=(g,i)=>`audio/h${lv}/${g.id}${i==null?'':'q'+i}.mp3?s=2`;
+const url=(g,i)=>`audio/h${lv}/${g.id}${i==null?'':'q'+i}.mp3?s=3`;
 function sus(){try{OS.onended=OS.onerror=null;OS.pause()}catch(e){}T.sus()}
 // 끝까지 들으면 true. 소리 파일이 없거나 막히면 false
 const cal=(u,t,hiz)=>new Promise(ok=>{let b=0,z=0;const son=r=>{if(b)return;b=1;clearTimeout(z);OS.onended=OS.onerror=null;A.BGM.duck(false);ok(r)};T.sus();A.BGM.duck(true);OS.onended=()=>son(true);OS.onerror=()=>son(false);OS.src=u;try{OS.preservesPitch=true;OS.playbackRate=hiz||1}catch(e){}t.f.push(()=>{try{OS.pause()}catch(e){}son(false)});
