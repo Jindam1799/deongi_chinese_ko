@@ -682,7 +682,7 @@
 届|jiè|회, 기(행사 등의 양사)|第一届比赛=dì-yī jiè bǐsài=제1회 경기;本届大会=běn jiè dàhuì=이번 대회;下一届奥运会=xià yí jiè Àoyùnhuì=다음 올림픽
 今日|jīnrì|오늘(주로 문어체)|今日新闻=jīnrì xīnwén=오늘의 뉴스;今日天气=jīnrì tiānqì=오늘 날씨;今日起=jīnrì qǐ=오늘부터
 近代|jìndài|근대|中国近代史=Zhōngguó jìndàishǐ=중국 근대사;近代社会=jìndài shèhuì=근대 사회;近代以来=jìndài yǐlái=근대 이래
-近年来|jìnnián lái|최근 몇 년 동안|近年来发展迅速=jìnnián lái fāzhǎn xùnsù=최근 몇 년간 빠르게 발전하다;近年来不断增加=jìnnián lái bùduàn zēngjiā=최근 몇 년간 계속 증가하다;近年来越来越多=jìnnián lái yuèláiyuè duō=최근 몇 년간 점점 많아지다
+近年来|jìnnián lái|최근 몇 년 동안|近年来发展迅速=jìnnián lái fāzhǎn xùnsù=최근 몇 년간 빠르게 발전하다;近年来不断增加=jìnnián lái búduàn zēngjiā=최근 몇 년간 계속 증가하다;近年来越来越多=jìnnián lái yuèláiyuè duō=최근 몇 년간 점점 많아지다
 近期|jìnqī|가까운 시기, 최근|近期计划=jìnqī jìhuà=단기 계획;近期目标=jìnqī mùbiāo=가까운 시기의 목표;近期上映=jìnqī shàngyìng=곧 개봉하다
 近日|jìnrì|최근, 며칠 사이(문어체)|近日发布=jìnrì fābù=최근 발표하다;近日举行=jìnrì jǔxíng=최근 개최하다;近日将公布=jìnrì jiāng gōngbù=조만간 발표할 예정이다
 久远|jiǔyuǎn|오래되다, 아주 먼 옛날의|历史久远=lìshǐ jiǔyuǎn=역사가 오래되다;年代久远=niándài jiǔyuǎn=연대가 오래되다;久远的过去=jiǔyuǎn de guòqù=먼 과거
@@ -831,7 +831,7 @@
 成就|chéngjiù|성과, 성취; 성취하다|取得成就=qǔdé chéngjiù=성취를 이루다;伟大成就=wěidà chéngjiù=위대한 성취;很有成就=hěn yǒu chéngjiù=큰 성취가 있다
 成立|chénglì|설립되다, 성립하다|成立公司=chénglì gōngsī=회사를 설립하다;正式成立=zhèngshì chénglì=정식으로 설립되다;成立于2010年=chénglì yú èr líng yī líng nián=2010년에 설립되다
 承受|chéngshòu|견디다, 감당하다|承受压力=chéngshòu yālì=압박을 견디다;承受痛苦=chéngshòu tòngkǔ=고통을 견디다;无法承受=wúfǎ chéngshòu=감당할 수 없다
-创新|chuàngxīn|혁신하다; 혁신|科技创新=kējì chuàngxīn=과학기술 혁신;不断创新=bùduàn chuàngxīn=계속 혁신하다;创新能力=chuàngxīn nénglì=혁신 능력
+创新|chuàngxīn|혁신하다; 혁신|科技创新=kējì chuàngxīn=과학기술 혁신;不断创新=búduàn chuàngxīn=계속 혁신하다;创新能力=chuàngxīn nénglì=혁신 능력
 创业|chuàngyè|창업하다|创业公司=chuàngyè gōngsī=스타트업, 창업 회사;创业成功=chuàngyè chénggōng=창업에 성공하다;自主创业=zìzhǔ chuàngyè=자기 주도로 창업하다
 创造|chuàngzào|창조하다, 만들어 내다|创造机会=chuàngzào jīhuì=기회를 만들다;创造条件=chuàngzào tiáojiàn=조건을 마련하다;创造价值=chuàngzào jiàzhí=가치를 창출하다
 创作|chuàngzuò|창작하다; 창작|文学创作=wénxué chuàngzuò=문학 창작;创作歌曲=chuàngzuò gēqǔ=노래를 창작하다;创作作品=chuàngzuò zuòpǐn=작품을 창작하다
@@ -849,7 +849,7 @@
 分配|fēnpèi|분배하다, 배정하다|分配任务=fēnpèi rènwu=임무를 배정하다;分配工作=fēnpèi gōngzuò=업무를 배정하다;合理分配时间=hélǐ fēnpèi shíjiān=시간을 합리적으로 배분하다
 负担|fùdān|부담하다; 부담|减轻负担=jiǎnqīng fùdān=부담을 줄이다;经济负担=jīngjì fùdān=경제적 부담;负担不起=fùdān bu qǐ=감당할 수 없다
 改革|gǎigé|개혁하다|改革开放=gǎigé kāifàng=개혁개방;教育改革=jiàoyù gǎigé=교육 개혁;进行改革=jìnxíng gǎigé=개혁을 실시하다
-改进|gǎijìn|개선하다, 개량하다|改进方法=gǎijìn fāngfǎ=방법을 개선하다;改进工作=gǎijìn gōngzuò=업무를 개선하다;不断改进=bùduàn gǎijìn=계속 개선하다
+改进|gǎijìn|개선하다, 개량하다|改进方法=gǎijìn fāngfǎ=방법을 개선하다;改进工作=gǎijìn gōngzuò=업무를 개선하다;不断改进=búduàn gǎijìn=계속 개선하다
 改善|gǎishàn|개선하다|改善生活=gǎishàn shēnghuó=생활을 개선하다;改善环境=gǎishàn huánjìng=환경을 개선하다;改善关系=gǎishàn guānxi=관계를 개선하다
 #회사와 일 2
 改正|gǎizhèng|바로잡다, 고치다|改正错误=gǎizhèng cuòwù=잘못을 바로잡다;及时改正=jíshí gǎizhèng=제때 고치다;主动改正=zhǔdòng gǎizhèng=스스로 고치다
@@ -924,7 +924,7 @@
 推荐|tuījiàn|추천하다|推荐产品=tuījiàn chǎnpǐn=제품을 추천하다;推荐给朋友=tuījiàn gěi péngyou=친구에게 추천하다;强烈推荐=qiángliè tuījiàn=강력 추천하다
 推进|tuījìn|추진하다, 진전시키다|推进工作=tuījìn gōngzuò=업무를 추진하다;推进项目=tuījìn xiàngmù=프로젝트를 추진하다;加快推进=jiākuài tuījìn=추진 속도를 높이다
 退休|tuìxiū|퇴직하다, 은퇴하다|退休以后=tuìxiū yǐhòu=은퇴한 후;正式退休=zhèngshì tuìxiū=정식 퇴직하다;退休生活=tuìxiū shēnghuó=은퇴 생활
-完善|wánshàn|완비되다; 개선하다|完善制度=wánshàn zhìdù=제도를 보완하다;不断完善=bùduàn wánshàn=지속적으로 개선하다;设施完善=shèshī wánshàn=시설이 잘 갖춰져 있다
+完善|wánshàn|완비되다; 개선하다|完善制度=wánshàn zhìdù=제도를 보완하다;不断完善=búduàn wánshàn=지속적으로 개선하다;设施完善=shèshī wánshàn=시설이 잘 갖춰져 있다
 项目|xiàngmù|프로젝트, 사업|项目负责人=xiàngmù fùzérén=프로젝트 책임자;开展项目=kāizhǎn xiàngmù=프로젝트를 진행하다;重点项目=zhòngdiǎn xiàngmù=중점 사업
 效率|xiàolǜ|효율|提高效率=tígāo xiàolǜ=효율을 높이다;工作效率=gōngzuò xiàolǜ=업무 효율;学习效率=xuéxí xiàolǜ=학습 효율
 协议|xiéyì|협의, 합의서|达成协议=dáchéng xiéyì=합의에 이르다;签订协议=qiāndìng xiéyì=협약을 체결하다;双方协议=shuāngfāng xiéyì=양측의 합의
@@ -1212,7 +1212,7 @@
 带动|dàidòng|이끌어 내다, 견인하다|带动发展=dàidòng fāzhǎn=발전을 이끌다;带动就业=dàidòng jiùyè=고용을 늘리다;带动经济增长=dàidòng jīngjì zēngzhǎng=경제 성장을 견인하다
 代替|dàitì|대신하다|代替别人=dàitì biérén=다른 사람을 대신하다;用机器代替人工=yòng jīqì dàitì réngōng=기계로 인력을 대체하다;无法代替=wúfǎ dàitì=대체할 수 없다
 挡|dǎng|막다, 가리다|挡住去路=dǎngzhù qùlù=가는 길을 막다;挡雨=dǎng yǔ=비를 막다;挡风=dǎng fēng=바람을 막다
-当|dàng|여기다, ~로 보다|当回事儿=dàng huí shìr=중요한 일로 여기다;不当回事儿=bù dàng huí shìr=대수롭지 않게 여기다;拿他当朋友=ná tā dàng péngyou=그를 친구로 여기다
+当|dàng|여기다, ~로 보다|当回事儿=dàng huí shìr=중요한 일로 여기다;不当回事儿=bú dàng huí shìr=대수롭지 않게 여기다;拿他当朋友=ná tā dàng péngyou=그를 친구로 여기다
 #생활 속 동작 2
 当成|dàngchéng|~로 여기다|把他当成朋友=bǎ tā dàngchéng péngyou=그를 친구로 여기다;当成玩笑=dàngchéng wánxiào=농담으로 여기다;当成目标=dàngchéng mùbiāo=목표로 삼다
 当作|dàngzuò|~로 여기다, ~로 삼다|把它当作礼物=bǎ tā dàngzuò lǐwù=그것을 선물로 여기다;当作没看见=dàngzuò méi kànjiàn=못 본 척하다;把他当作榜样=bǎ tā dàngzuò bǎngyàng=그를 본보기로 삼다
@@ -1546,7 +1546,7 @@
 朝|cháo|~을 향해|朝前走=cháo qián zǒu=앞을 향해 걷다;朝我笑=cháo wǒ xiào=나를 향해 웃다;面朝大海=miàn cháo dàhǎi=바다를 마주하다
 称|chēng|무게를 달다|称体重=chēng tǐzhòng=체중을 재다;称重量=chēng zhòngliàng=무게를 달다;称一称=chēng yi chēng=한번 달아 보다
 出版|chūbǎn|출판하다|出版图书=chūbǎn túshū=도서를 출판하다;正式出版=zhèngshì chūbǎn=정식 출판하다;出版社=chūbǎnshè=출판사
-从不|cóng bù|전혀 ~하지 않다|从不迟到=cóng bù chídào=전혀 지각하지 않다;从不抱怨=cóng bù bàoyuàn=전혀 불평하지 않다;从不放弃=cóng bù fàngqì=절대 포기하지 않다
+从不|cóng bù|전혀 ~하지 않다|从不迟到=cóng bù chídào=전혀 지각하지 않다;从不抱怨=cóng bú bàoyuàn=전혀 불평하지 않다;从不放弃=cóng bú fàngqì=절대 포기하지 않다
 从而|cóng’ér|그리하여, 따라서|从而提高效率=cóng’ér tígāo xiàolǜ=그리하여 효율을 높이다;从而解决问题=cóng’ér jiějué wèntí=그리하여 문제를 해결하다;从而获得成功=cóng’ér huòdé chénggōng=그리하여 성공을 거두다
 大于|dàyú|~보다 크다|大于零=dàyú líng=0보다 크다;大于等于=dàyú děngyú=크거나 같다;数量大于十个=shùliàng dàyú shí ge=수량이 10개보다 많다
 单|dān|단일한; 단독; 건(양사)|单人间=dānrénjiān=1인실;单程票=dānchéngpiào=편도표;一单生意=yì dān shēngyi=거래 한 건
@@ -1577,7 +1577,7 @@
 较|jiào|비교적, ~보다|较高=jiào gāo=비교적 높다;较少=jiào shǎo=비교적 적다;较为复杂=jiàowéi fùzá=비교적 복잡하다
 尽快|jǐnkuài|가능한 한 빨리|尽快解决=jǐnkuài jiějué=최대한 빨리 해결하다;尽快回复=jǐnkuài huífù=가능한 한 빨리 답하다;尽快完成=jǐnkuài wánchéng=최대한 빨리 완성하다
 尽量|jǐnliàng|가능한 한, 되도록|尽量避免=jǐnliàng bìmiǎn=되도록 피하다;尽量早点儿来=jǐnliàng zǎodiǎnr lái=되도록 일찍 오다;尽量少吃=jǐnliàng shǎo chī=가능한 한 적게 먹다
-进步|jìnbù|진보하다, 발전하다|取得进步=qǔdé jìnbù=발전을 이루다;进步很快=jìnbù hěn kuài=발전이 빠르다;不断进步=bùduàn jìnbù=계속 발전하다
+进步|jìnbù|진보하다, 발전하다|取得进步=qǔdé jìnbù=발전을 이루다;进步很快=jìnbù hěn kuài=발전이 빠르다;不断进步=búduàn jìnbù=계속 발전하다
 进口|jìnkǒu|수입하다|进口汽车=jìnkǒu qìchē=자동차를 수입하다;从国外进口=cóng guówài jìnkǒu=해외에서 수입하다;大量进口=dàliàng jìnkǒu=대량으로 수입하다
 尽力|jìnlì|힘을 다하다|尽力帮助=jìnlì bāngzhù=힘껏 돕다;我会尽力=wǒ huì jìnlì=최선을 다할게;尽力而为=jìnlì’érwéi=힘닿는 데까지 최선을 다하다
 进一步|jìnyíbù|한층 더, 더욱|进一步了解=jìnyíbù liǎojiě=더 깊이 알아보다;进一步提高=jìnyíbù tígāo=한층 더 향상시키다;进一步加强=jìnyíbù jiāqiáng=더욱 강화하다
@@ -1594,7 +1594,7 @@
 齐|qí|가지런하다; 모두 갖추어지다|人都到齐了=rén dōu dào qí le=사람들이 모두 도착했다;材料都齐了=cáiliào dōu qí le=자료가 모두 갖춰졌다;排得很齐=pái de hěn qí=가지런히 늘어서 있다
 其|qí|그, 그것의(주로 문어체)|其原因=qí yuányīn=그 원인;其特点=qí tèdiǎn=그 특징;其作用=qí zuòyòng=그것의 역할
 其余|qíyú|나머지|其余的人=qíyú de rén=나머지 사람들;其余部分=qíyú bùfen=나머지 부분;其余时间=qíyú shíjiān=나머지 시간
-前进|qiánjìn|전진하다, 앞으로 나아가다|继续前进=jìxù qiánjìn=계속 전진하다;不断前进=bùduàn qiánjìn=계속 나아가다;前进一百米=qiánjìn yìbǎi mǐ=100미터 전진하다
+前进|qiánjìn|전진하다, 앞으로 나아가다|继续前进=jìxù qiánjìn=계속 전진하다;不断前进=búduàn qiánjìn=계속 나아가다;前进一百米=qiánjìn yìbǎi mǐ=100미터 전진하다
 前来|qiánlái|오다, 찾아오다(문어적)|前来参加=qiánlái cānjiā=참가하러 오다;前来参观=qiánlái cānguān=관람하러 오다;前来咨询=qiánlái zīxún=상담하러 오다
 如|rú|~와 같다; 만약 ~라면|如有问题=rú yǒu wèntí=문제가 있으면;如有需要=rú yǒu xūyào=필요하다면;正如你所说=zhèngrú nǐ suǒ shuō=바로 네가 말한 것처럼
 如此|rúcǐ|이와 같이, 이렇게|如此重要=rúcǐ zhòngyào=이렇게 중요하다;如此简单=rúcǐ jiǎndān=이렇게 간단하다;原来如此=yuánlái rúcǐ=알고 보니 그렇구나
