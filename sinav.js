@@ -65,5 +65,5 @@ function hsk(){const n=ilk(HSK),L=HSK.filter(x=>kal(x[0])>=0),Y=HSK79.filter(x=>
  +tanH()+`<p class="tssec">접수와 고사장</p><div class="snls i">${link('https://www.hsk.or.kr/','HSK한국사무국')}${link('https://www.hsk-korea.co.kr/','HSK시험센터')}</div><p class="tsnot">날짜 옆은 접수 마감일이에요. 지필은 종이로, IBT는 컴퓨터로 보는 시험이에요. HSK시험센터의 2027년 일정이에요. 고사장마다 여는 급수가 다를 수 있으니 접수하기 전에 공식 사이트에서 한 번 더 확인해요.</p>`}
 function tsc(){const n=ilk(TSC),L=TSC.filter(x=>kal(x[0])>=0);return bas('TSC 정기시험',n&&n[0],n&&'오전 10시 30분')
  +(L.length?`<p class="tssec">2027년 TSC</p>${kat(L.map(x=>`<div class="${x===n?'on':''}"><b>${md(x[0])} <i>${G(x[0])}</i></b><p>${bitis('접수',x[2]).replace('접수 접수','접수')}${bas0(x[1],x[0])?`<small>${bas0(x[1],x[0])}</small>`:''}<small>성적 ${yy(x[3],x[0])}</small></p></div>`))}`:'')
- +tanT()+`<p class="tssec">접수와 시험 센터</p><div class="snls">${link('https://m.ybmtsc.co.kr/receipt/examSchList.php','TSC 공식 사이트')}</div><p class="tsnot">접수는 시작하는 날 오전 10시부터 마감하는 날 밤 11시 59분까지예요. 성적은 낮 12시에 나와요. 일정은 주관사 사정으로 바뀔 수 있으니 접수하기 전에 한 번 더 확인해요.</p>`}
+ +tanT()+`<p class="tssec">접수와 시험 센터</p><div class="snls">${link('https://m.ybmtsc.co.kr/receipt/examSchList.php','TSC 공식 사이트')}</div>`}
 return{sekme,hsk,tsc}})();
