@@ -36,6 +36,8 @@ function kapat(){if(tok)tok.dur();tok=null;sus();T.mikKapat();T.uyan(0)}
 const sat=x=>`<button type="button" class="hxs" data-oku="${esc(x[0])}"><b lang="zh-CN">${x[0]}</b><i>${x[1]}</i><small>${x[2]}</small><span class="sp">${SPK}</span></button>`;
 const KIM={'女':'여','男':'남','':''};
 const metin=g=>`<div class="hxmt">${g.t.map(x=>`<div class="hxl${x[0]?' k'+(x[0]==='女'?'f':'m'):''}">${x[0]?`<em>${KIM[x[0]]}</em>`:''}<div><b lang="zh-CN">${dol(g,x[1])}</b><i>${dol(g,x[2])}</i><small>${dol(g,x[3])}</small></div></div>`).join('')}</div>`;
+// 단어 정리: 누르면 읽어 줌
+const kelime=g=>g.v&&g.v.length?`<div class="tskart hxkel"><h4>단어 정리 <small>${g.v.length}개 · 누르면 들려요</small></h4><div>${g.v.map(x=>`<button type="button" data-oku="${x[0]}"><b lang="zh-CN">${x[0]}</b><i>${x[1]}</i><small>${x[2]}</small></button>`).join('')}</div></div>`:'';
 // R3 빈칸을 정답으로 채움
 const dol=(g,z)=>g.p==='R3'?z.replace(/[（(](\d)[）)]/g,(m,i)=>{const b=g.b[g.q[i-1].a];return`<mark>${/[가-힣]/.test(z)?b[2]:/[\u4e00-\u9fff]/.test(z)?b[0]:b[1]}</mark>`}):z;
 const secenek=(g,q)=>q.o||g.b;
@@ -45,7 +47,7 @@ function soruB(g,q,i,o){// o: {sec 고른 번호, gor 풀이 보임, gz 질문 �
  const O=secenek(g,q),L=g.p[0]==='L';
  return`<div class="hxsr" data-q="${i}"><div class="hxn">${q.n}</div>${L&&o.gz?'<p class="hxq so">질문을 듣고 고르세요</p>':soruMetni(g,q,i,o.gor)}${o.gor&&g.p!=='R3'?`<p class="hxko"><i>${q.q[1].replace('＿',g.p==='R1'?`<mark>${g.b[q.a][1]}</mark>`:'＿')}</i>${q.q[2]}</p>`:''}
 <div class="hxo${g.p==='R1'?' kis':''}">${O.map((x,j)=>`<button type="button" data-o="${j}" aria-pressed="${o.sec===j}" class="${o.gor?(j===q.a?'dog':j===o.sec?'yan':'sol'):''}" ${o.gor?'disabled':''}><em>${HRF[j]}</em><span><b lang="zh-CN">${x[0]}</b>${o.gor?`<small>${x[1]} · ${x[2]}</small>`:''}</span></button>`).join('')}</div>
-${o.gor&&q.w?`<div class="hxw ${o.sec===q.a?'ok':''}"><b>${o.sec===q.a?'맞았어요!':'다시 만나면 맞힐 수 있어요'}</b><p>${q.w}</p></div>`:''}</div>`}
+${o.gor&&q.w?`<div class="hxw ${o.sec===q.a?'ok':''}"><b>${o.sec===q.a?'맞았어요!':o.sec===-2?'정답을 보고 익혀요':'다시 만나면 맞힐 수 있어요'}</b><p>${q.w}</p></div>`:''}</div>`}
 
 /* ===== HSK 탭 ===== */
 function kart(k){// 영역 카드 누르는 표시
@@ -65,16 +67,19 @@ const bs=g=>bas(`${ex(g)}회 ${num(g)}번`,F.i<F.n?`${F.i+1} / ${F.n}`:'다시 �
 /* --- 고르는 문제 --- */
 function coz(g){const t=yeni();sus();F.g=g;F.s=g.q.map(()=>-1);F.acik=0;bs(g);
  const L=g.p[0]==='L',R3=g.p==='R3';
- body().innerHTML=`${L?`<div class="tskart hxses"><button class="hxpl" type="button" data-cal="1" aria-label="다시 듣기">${PL}</button><div><b id="hxMs" aria-live="polite">소리를 들어요</b><small>연습에서는 여러 번 들어도 돼요</small></div><button class="secondary" type="button" data-cal=".8">천천히</button></div>`:g.t.length?`<div class="tskart hxyz" lang="zh-CN"><p>${g.t[0][1].replace(/（(\d)）/g,'<u>（$1）</u>')}</p></div>`:''}${g.p==='R1'?'<p class="hxip">다섯 낱말은 한 번씩만 써요.</p>':''}<div id="hxQs">${g.q.map((q,i)=>soruB(g,q,i,{sec:-1})).join('')}</div><div id="hxAl"></div>`;body().scrollTop=0;
+ body().innerHTML=`${L?`<div class="tskart hxses"><button class="hxpl" type="button" data-cal="1" aria-label="다시 듣기">${PL}</button><div><b id="hxMs" aria-live="polite">소리를 들어요</b><small>여러 번 들어도 돼요</small></div><button class="secondary" type="button" data-cal=".8">천천히</button></div><button class="secondary hxmb" type="button" data-mt="1" aria-expanded="false">음성 보기 <small>한자와 병음</small></button><div class="tskart hxnk" id="hxMt" hidden>${metin(g)}</div>`:g.t.length?`<div class="tskart hxyz" lang="zh-CN"><p>${g.t[0][1].replace(/（(\d)）/g,'<u>（$1）</u>')}</p></div>`:''}${g.p==='R1'?'<p class="hxip">다섯 낱말은 한 번씩만 써요.</p>':''}<div id="hxQs">${g.q.map((q,i)=>soruB(g,q,i,{sec:-1})).join('')}</div><div id="hxAl"><button class="secondary" type="button" data-cv="1">정답 보기 <small>뜻과 단어 정리</small></button></div>`;body().scrollTop=0;
  if(L)dinlet(g,t,1)}
 async function dinlet(g,t,hiz){const ms=m=>{const e=$('hxMs');if(e)e.textContent=m},no=t.no=(t.no||0)+1,ok=()=>t.on&&t.no===no;$('hxBody').classList.add('cal');ms('소리를 들어요');
  let r=await cal(url(g),t,hiz);if(!ok())return;if(!r){ms('소리를 불러오지 못했어요. 다시 눌러 주세요');$('hxBody').classList.remove('cal');return}
  for(let i=0;i<g.q.length;i++){await bekle(t,450);if(!ok())return;ms(g.q.length>1?`${g.q[i].n}번 질문이에요`:'질문을 들어요');await cal(url(g,i),t,hiz);if(!ok())return}
  $('hxBody').classList.remove('cal');ms('알맞은 답을 골라요')}
-function sec(i,j){const g=F.g,q=g.q[i];if(F.s[i]>=0)return;F.s[i]=j;const ok=j===q.a,k=`${lv}:${ex(g)}-${q.n}`;yaz(k,ok);if(ok&&!F.ilk.has(k))F.dg++;F.ilk.add(k);try{A.BGM.sfx(ok?'ok':'no')}catch(e){}
+function sec(i,j){const g=F.g,q=g.q[i];if(F.s[i]!==-1)return;F.s[i]=j;const ok=j===q.a,k=`${lv}:${ex(g)}-${q.n}`;yaz(k,ok);if(ok&&!F.ilk.has(k))F.dg++;F.ilk.add(k);try{A.BGM.sfx(ok?'ok':'no')}catch(e){}
  const e=body().querySelector(`[data-q="${i}"]`);e.outerHTML=soruB(g,q,i,{sec:j,gor:1});
- if(F.s.every(x=>x>=0)){const y=F.s.some((x,a)=>x!==g.q[a].a);if(y&&!F.tek&&!F.tekrar)F.l.push(g);if(!y)A.gain(1);
-  $('hxAl').innerHTML=`${g.w?`<div class="hxw ok"><b>풀이</b><p>${g.w}</p></div>`:''}${g.t.length?`<div class="tskart"><h4>${g.p[0]==='L'?'들은 내용':'글 다시 읽기'}</h4>${metin(g)}</div>`:''}${y&&!F.tek?'<p class="hxip">틀린 문제는 조금 뒤에 다시 나와요.</p>':''}<button class="primary" type="button" data-son="1">${F.tek?'목록으로':'다음'}</button>`}}
+ if(F.s.every(x=>x!==-1))son0(g)}
+// 정답 보기: 아직 안 고른 문제는 '다시 만날 문제'에 담음
+function cevapAc(){const g=F.g;g.q.forEach((q,i)=>{if(F.s[i]!==-1)return;F.s[i]=-2;const k=`${lv}:${ex(g)}-${q.n}`;yaz(k,false);F.ilk.add(k);body().querySelector(`[data-q="${i}"]`).outerHTML=soruB(g,q,i,{sec:-2,gor:1})});son0(g);const e=body().querySelector('[data-q="0"]');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})}
+function son0(g){{const m=$('hxMt'),mb=body().querySelector('[data-mt]');if(m){m.hidden=true;mb.hidden=true}const y=F.s.some((x,a)=>x!==g.q[a].a);if(y&&!F.tek&&!F.tekrar)F.l.push(g);if(!y)A.gain(1);
+  $('hxAl').innerHTML=`${g.w?`<div class="hxw ok"><b>풀이</b><p>${g.w}</p></div>`:''}${g.t.length?`<div class="tskart"><h4>${g.p[0]==='L'?'들은 내용':'글 다시 읽기'}</h4>${metin(g)}</div>`:''}${kelime(g)}${y&&!F.tek&&!F.tekrar&&g===F.l[F.l.length-1]&&F.i<F.l.length-1?'<p class="hxip">헷갈린 문제는 조금 뒤에 다시 나와요.</p>':''}<button class="primary" type="button" data-son="1">${F.tek?'목록으로':'다음'}</button>`}}
 
 /* --- 쓰기 --- */
 const TS=/[\u3400-\u9fff]/g,say2=v=>(v.match(TS)||[]).length+(v.match(/[，。？！、：；“”]/g)||[]).length;
@@ -125,7 +130,7 @@ function sonuc(){if(tok)tok.dur();sus();T.uyan(0);const don=()=>mok(lv,F.mk);ger
  if(F.k==='W'){A.gain(6);body().innerHTML=`<div class="tskart c">${deo()}<h3>끝까지 썼어요!</h3><p>내가 쓴 것과 모범 답안을 견주어 봐요.</p></div>${F.l.map(g=>`<p class="tssec">${g.n}번</p>${g.p==='W2'?`<div class="tskart"><p class="hxq" lang="zh-CN">${g.q[0].q[0]}</p><p class="hxko">${g.q[0].q[2]}</p></div>`:''}${ornek(g,F.w[g.id])}`).join('')}<button class="primary" type="button" data-mg="1">시험 화면으로</button>`;body().scrollTop=0;return}
  let d=0,n=0;F.l.forEach(g=>g.q.forEach(q=>{n++;const ok=F.c[q.n]===q.a;if(ok)d++;yaz(`${lv}:${F.mk}-${q.n}`,ok)}));kayit(F.k,[d,n]);A.gain(d);sonucCiz(d,n);try{A.BGM.sfx('win')}catch(e){}}
 function sonucCiz(d,n){F.dn=[d,n];const P=BZ[F.k];bas(`${F.mk}회 ${AD[F.k][0]} 결과`);geri=()=>mok(lv,F.mk);body().innerHTML=`<div class="tskart c">${deo()}<h3>${n}문제 가운데 ${d}문제를 맞혔어요</h3><p>100점으로 바꾸면 약 ${Math.round(d/n*100)}점이에요. ${d<n?'번호를 눌러 풀이를 보고 다시 풀어요.':'모두 맞혔어요!'}</p></div>${P.map((p,i)=>{const q=F.l.filter(g=>g.p===p).flatMap(g=>g.q.map(x=>[g,x])),a=q.filter(([g,x])=>F.c[x.n]===x.a).length;return`<p class="tssec">제${i+1}부분 · ${PB[p].ad} <b>${a}/${q.length}</b></p><div class="hxch">${q.map(([g,x])=>`<button type="button" data-rv="${g.id}" class="${F.c[x.n]===x.a?'ok':'t'}">${x.n}</button>`).join('')}</div>`}).join('')}<button class="primary" type="button" data-mg="1">시험 화면으로</button>`;body().scrollTop=F.sc||0}
-function incele(id){const g=F.l.find(x=>x.id===id);F.sc=body().scrollTop;F.g=g;yeni();bas(`${F.mk}회 ${num(g)}번 풀이`);geri=()=>{sus();sonucCiz(...F.dn)};body().innerHTML=`${g.p[0]==='L'?`<div class="tskart hxses"><button class="hxpl" type="button" data-cal="1" aria-label="다시 듣기">${PL}</button><div><b id="hxMs">다시 들어 봐요</b><small>누르면 처음부터 나와요</small></div><button class="secondary" type="button" data-cal=".8">천천히</button></div>`:''}${g.t.length?`<div class="tskart"><h4>${g.p[0]==='L'?'들은 내용':'글 다시 읽기'}</h4>${metin(g)}</div>`:''}${g.q.map((q,i)=>soruB(g,q,i,{sec:F.c[q.n]===undefined?-1:F.c[q.n],gor:1})).join('')}${g.w?`<div class="hxw ok"><b>풀이</b><p>${g.w}</p></div>`:''}<button class="primary" type="button" data-rg="1">결과로 돌아가기</button>`;body().scrollTop=0}
+function incele(id){const g=F.l.find(x=>x.id===id);F.sc=body().scrollTop;F.g=g;yeni();bas(`${F.mk}회 ${num(g)}번 풀이`);geri=()=>{sus();sonucCiz(...F.dn)};body().innerHTML=`${g.p[0]==='L'?`<div class="tskart hxses"><button class="hxpl" type="button" data-cal="1" aria-label="다시 듣기">${PL}</button><div><b id="hxMs">다시 들어 봐요</b><small>누르면 처음부터 나와요</small></div><button class="secondary" type="button" data-cal=".8">천천히</button></div>`:''}${g.t.length?`<div class="tskart"><h4>${g.p[0]==='L'?'들은 내용':'글 다시 읽기'}</h4>${metin(g)}</div>`:''}${g.q.map((q,i)=>soruB(g,q,i,{sec:F.c[q.n]===undefined?-1:F.c[q.n],gor:1})).join('')}${g.w?`<div class="hxw ok"><b>풀이</b><p>${g.w}</p></div>`:''}${kelime(g)}<button class="primary" type="button" data-rg="1">결과로 돌아가기</button>`;body().scrollTop=0}
 function konusSonuc(){if(tok)tok.dur();F.bt=1;A.gain(5);A.done();geri=()=>mok(lv,F.mk);bas(`${F.mk}회 말하기 결과`);const g0=F;body().innerHTML=`<div class="tskart c">${deo()}<h3>끝까지 말했어요!</h3><p>내 목소리를 듣고 모범 답안과 견주어 봐요.</p></div>${F.l.map(g=>`<p class="tssec">${num(g)}번 · ${PB[g.p].ad}</p>${sahne(g)}${konusOr(g)}`).join('')}<button class="primary" type="button" data-mg="1">시험 화면으로</button>`;T.K().boya(body());body().scrollTop=0}
 
 /* ===== 누르기 ===== */
@@ -133,8 +138,10 @@ $('hxBack').onclick=()=>{if($('hxPs')){$('hxPs').remove();return}(geri||A.ev)()}
 body().addEventListener('input',e=>{const w=e.target.closest('[data-w]');if(!w)return;const s=w.querySelector('[data-sy]');if(s)s.textContent=say2(e.target.value);const v=$('hxVr');if(v)v.textContent=[...body().querySelectorAll('[data-w] textarea')].filter(x=>x.value.trim()).length+'/6'});
 body().addEventListener('click',e=>{const g=s=>e.target.closest(s);let b;
  if(b=g('[data-o]')){const s=b.closest('[data-q]'),i=+s.dataset.q,j=+b.dataset.o;if(F.mk){const w=b.closest('[data-g]'),G0=w?F.l.find(x=>x.id===w.dataset.g):F.g;F.c[G0.q[i].n]=j;s.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=$('hxVr');if(v)v.textContent=Object.keys(F.c).length+'/32';return}sec(i,j);return}
- if(b=g('[data-oku]')){A.speak(b.dataset.oku,true);return}
+ if(b=g('[data-oku]')){if(tok&&F&&!F.mk&&!OS.paused){tok.no=(tok.no||0)+1;try{OS.pause()}catch(e){}$('hxBody').classList.remove('cal');const m=$('hxMs');if(m)m.textContent='누르면 처음부터 다시 나와요'}A.speak(b.dataset.oku,true);return}
  if(b=g('[data-cal]')){const t=tok&&tok.on?tok:yeni();dinlet(F.g,t,+b.dataset.cal);return}
+ if(b=g('[data-mt]')){const m=$('hxMt');m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);b.firstChild.textContent=m.hidden?'음성 보기 ':'음성 가리기 ';return}
+ if(g('[data-cv]')){cevapAc();return}
  if(b=g('[data-atl]')){if(tok&&tok.atla)tok.atla();return}
  if(g('[data-atla]')){if(tok&&tok.atla)tok.atla();return}
  if(b=g('[data-kay]')){T.benim(b.dataset.kay,b);return}
@@ -171,6 +178,7 @@ let cs=0;function css(){if(cs)return;cs=1;const s=document.createElement('style'
 .hxo{display:grid;gap:8px}.hxo.kis{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}.hxo button{display:flex;align-items:center;gap:10px;min-height:50px;text-align:left;border:2px solid var(--line);border-radius:15px;background:#fffaf5;color:var(--ink);font:inherit;padding:8px 12px;cursor:pointer}.hxo button em{flex:none;font:900 14px Nunito,sans-serif;font-style:normal;color:#b8402f}.hxo button b{display:block;font:600 17px/1.45 "Noto Sans SC","PingFang SC",sans-serif}.hxo button small{display:block;font-size:13px;line-height:1.45;color:var(--muted);word-break:keep-all}.hxo button[aria-pressed=true]{border-color:#b3282d;background:#fdeceb}.hxo .dog,.hxo .dog[aria-pressed=true]{border-color:#2f9e62;background:#e6f4ea}.hxo .yan,.hxo .yan[aria-pressed=true]{border-color:#e0a800;background:#fff3cf}.hxo button:disabled{opacity:1;cursor:default}
 .hxw{margin-top:10px;border-radius:14px;background:#fff3cf;color:#4a3000;padding:11px 14px;font-size:14.5px;line-height:1.6;word-break:keep-all}.hxw.ok{background:#e6f4ea;color:#1f4d31}.hxw p{margin:2px 0 0}
 #hxPs{position:fixed;inset:0;z-index:50}#hxBody svg{display:block}
+.hxmb{margin:0}#hxBody .secondary small{font-weight:600;opacity:.8;margin-left:4px}.hxnk .hxl small{display:none}#hxBody [hidden]{display:none!important}.hxkel h4 small{font-weight:600;color:var(--muted);font-size:13px;margin-left:4px}.hxkel>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}.hxkel button{text-align:left;border:1.5px solid var(--line);border-radius:14px;background:#fffaf5;color:var(--ink);font:inherit;padding:9px 12px;cursor:pointer}.hxkel button:active{background:#fdeceb}.hxkel b{display:block;font:700 18px/1.35 "Noto Sans SC","PingFang SC",sans-serif}.hxkel i{display:block;font-style:normal;font-size:13.5px;color:#b8402f}.hxkel button small{display:block;font-size:13.5px;line-height:1.4;color:var(--muted);word-break:keep-all}
 mark{background:#fde2a8;color:#4a3000;border-radius:5px;padding:0 4px}
 .hxmt{display:grid;gap:12px}.hxl{display:flex;gap:10px;text-align:left}.hxl em{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 13px "Noto Sans KR",sans-serif;font-style:normal}.kf em{background:#fbd9d6;color:#8f1f26}.km em{background:#d6e6f7;color:#1e4b7a}.hxl b{display:block;font:600 17.5px/1.65 "Noto Sans SC","PingFang SC",sans-serif}.hxl i{display:block;font-style:normal;font-size:14px;line-height:1.55;color:#b8402f}.hxl small{display:block;font-size:14px;line-height:1.6;color:var(--muted);word-break:keep-all}
 .hxip{margin:0;font-size:14px;color:var(--muted);text-align:center;word-break:keep-all}
