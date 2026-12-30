@@ -250,7 +250,7 @@
 牛|niú|소|一头牛=yìtóu niú=소 한 마리;养牛=yǎng niú=소를 키우다;牛奶=niúnǎi=우유
 秋天|qiūtiān|가을|秋天来了=qiūtiān lái le=가을이 왔다;秋天到了=qiūtiān dào le=가을이 왔다;秋天很凉快=qiūtiān hěn liángkuai=가을에는 시원하다
 山|shān|산|爬山=pá shān=등산하다;一座山=yí zuò shān=산 하나;山上=shān shang=산 위
-树|shù|나무|一棵树=yì kē shù=나무 한 그루;树下=shù xià=나무 아래;种树=zhǒng shù=나무를 심다
+树|shù|나무|一棵树=yì kē shù=나무 한 그루;树下=shù xià=나무 아래;种树=zhòng shù=나무를 심다
 四季|sìjì|사계절|一年四季=yì nián sìjì=일 년 사계절;四季不同=sìjì bù tóng=사계절이 다르다;四季都很美=sìjì dōu hěn měi=사계절 모두 아름답다
 太阳|tàiyáng|태양, 해|太阳出来了=tàiyáng chūlái le=해가 떴다;晒太阳=shài tàiyáng=햇볕을 쬐다;太阳很大=tàiyáng hěn dà=햇볕이 강하다
 夏天|xiàtiān|여름|夏天很热=xiàtiān hěn rè=여름에는 덥다;夏天来了=xiàtiān lái le=여름이 왔다;夏天去游泳=xiàtiān qù yóu yǒng=여름에 수영하러 가다

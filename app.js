@@ -673,6 +673,8 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
  let el=null;
  if(t==='learn'){el=$('tabLearn');el.innerHTML=hd(lb.learn,L2('Ne çalışmak istersin?','무엇을 공부할까요?'))+ls(
    it('py','<span lang="zh-Latn">ā</span>','병음과 성조','소리부터 가볍게. 처음이라면 여기부터')
+  +it('ton','<span lang="zh-Latn">ǎ</span>','성조 표기법','부호는 어느 글자 위에? 그림 한 장으로')
+  +it('cok','<span lang="zh-CN">得</span>','발음 사전','소리가 여러 개인 글자. 꼭 알기 '+(window.DUOYIN||[]).length+'개')
   +it('gram','🧩','문법','자료를 준비하고 있어요','준비 중')
   +it('write','✏','쓰기','한자 쓰기를 준비하고 있어요','준비 중'))}
  if(t==='tsc')TSCL.panel($('tabTsc'));
@@ -693,7 +695,7 @@ function renderTab(t){const ko=S.lang==='ko',grp=LGRP(S.lv);
    +it('replay','▶',L2('Tekrar izle','다시 보기'),L2('Hikâye, tanıtım, Hangıl dersi','덩이 이야기와 앱 소개'))
    +it('set','⚙️',L2('Ayarlar','설정'),L2('Ses, bildirim, hesap ve yedek','소리, 알림, 계정, 백업')))}
  if(el)el.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const m=b.dataset.mo,click=id=>{const x=$(id);if(x)x.click()},lv=x=>{S.lv=x;S.unit='all';save();HTAB='words';renderHome()};
-  if(m==='hman')hmEnter();else if(m==='djump')djEnter();else if(m==='cat')crEnter();else if(m==='daily')openScroll();else if(m==='py')PYL.open();else if(m==='gram'||m==='write')openSoon2(m);
+  if(m==='hman')hmEnter();else if(m==='djump')djEnter();else if(m==='cat')crEnter();else if(m==='daily')openScroll();else if(m==='py')PYL.open();else if(m==='ton')PRX.yaz();else if(m==='cok')PRX.sozluk();else if(m==='gram'||m==='write')openSoon2(m);
   else if(m==='words'||m==='spec'||m==='hanja'){if(grp===m){setTab('words');return}if(grp==='words')S.lvW=S.lv;const ok=x=>LEVELS.some(L=>L.id===x);
    lv(m==='hanja'?'HANJA':m==='spec'?SPEC.find(ok):S.lvW&&ok(S.lvW)&&LGRP(S.lvW)==='words'?S.lvW:LEVELS[0].id)}
   else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');else if(m==='replay')openReplay();else if(m==='jr')JR.open();else if(m==='cp')CP.open()})}
@@ -2401,7 +2403,8 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['1.9','2026-12-30',{ko:['TSC 4부 답안을 성인용과 초·중등용으로 골라 볼 수 있어요','초·중등 답안은 학교, 친구, 방학 이야기로 썼어요. 50문제 모두 있어요']}],
+ ['1.10','2026-12-30',{ko:['TSC 4부 답안을 성인용과 초·중등용으로 골라 볼 수 있어요','초·중등 답안은 학교, 친구, 방학 이야기로 썼어요. 50문제 모두 있어요']}],
+ ['1.9','2026-12-30',{ko:['배우기에 성조 표기법이 생겼어요. 부호가 앉는 자리를 그림 한 장으로 보고 게임으로 익혀요','발음 사전이 생겼어요. 得, 着, 还처럼 소리가 여러 개인 글자 25개를 표현째로 만나요','병음 19곳을 바로잡고 관련 소리를 다시 만들었어요']}],
  ['1.8','2026-12-30',{ko:['HSK 4급 시험 연습이 열렸어요. 듣기, 독해, 쓰기, 말하기를 부분별로 연습하고 모의시험 두 회를 볼 수 있어요','새 HSK 3.0 구성에 맞춘 150문제예요. 틀린 문제는 다시 만나요']}],
  ['1.7','2026-12-30',{ko:['TSC 모의시험 5회가 열렸어요. 시험과 같은 차례와 시간으로 이어서 말하고, 중간에 멈춰도 이어서 할 수 있어요']}],
  ['1.6','2026-12-30',{ko:['급수별 단어를 HSK 탭으로 옮겼어요. 급수를 고르면 단어부터 바로 시작해요']}],
@@ -2757,7 +2760,8 @@ function speak(text,force){window.SESY=1;
 // tag: 'fix' (hata çözümü) | 'news' (haber); only: bu kullanıcıya özel göster (ör. Samsung)
 const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent||'');
 const NOTICES=[
- {id:'cn-8',date:'2026-12-30',tag:'news',ko:{t:'TSC 4부에 초·중등 답안이 생겼어요!',b:'<p>TSC 4부 답안 화면 위에서 <b>성인 답안</b>과 <b>초·중등 답안</b>을 골라요. 학교, 친구, 방학, 용돈 이야기로 쓴 답안이라 내 이야기로 바꿔 말하기 쉬워요.</p><p>한 번 고르면 다음 문제에도 그대로 이어져요. 50문제 모두 쉬운 답과 한 단계 더가 있어요.</p>'}},
+ {id:'cn-9',date:'2026-12-30',tag:'news',ko:{t:'TSC 4부에 초·중등 답안이 생겼어요!',b:'<p>TSC 4부 답안 화면 위에서 <b>성인 답안</b>과 <b>초·중등 답안</b>을 골라요. 학교, 친구, 방학, 용돈 이야기로 쓴 답안이라 내 이야기로 바꿔 말하기 쉬워요.</p><p>한 번 고르면 다음 문제에도 그대로 이어져요. 50문제 모두 쉬운 답과 한 단계 더가 있어요.</p>'}},
+ {id:'cn-8',date:'2026-12-30',tag:'news',ko:{t:'성조 표기법과 발음 사전이 생겼어요!',b:'<p>아래쪽 <b>배우기</b> 탭에서 만나요. <b>성조 표기법</b>은 부호가 앉는 자리를 그림 한 장으로 보여 줘요.</p><p><b>발음 사전</b>에는 得, 着, 还처럼 소리가 여러 개인 글자 25개가 있어요. 표현을 눌러 듣고, 짧은 게임으로 입에 붙여요. 틀린 글자는 뒤에서 또 만나요.</p>'}},
  {id:'cn-7',date:'2026-12-30',tag:'news',ko:{t:'HSK 4급 시험 연습이 열렸어요!',b:'<p>아래쪽 <b>HSK</b> 탭에서 <b>4급</b>을 골라요. 듣기, 독해, 쓰기, 말하기를 <b>부분별로</b> 연습하면 바로 풀이가 나와요.</p><p>준비가 되면 <b>모의시험 두 회</b>를 시험과 같은 시간으로 풀어 봐요. 틀린 문제는 ‘다시 만날 문제’에 모여서, 익숙해질 때까지 또 만나요.</p>'}},
  {id:'cn-6',date:'2026-12-30',tag:'news',ko:{t:'TSC 모의시험 다섯 회가 열렸어요!',b:'<p>아래쪽 <b>TSC</b> 탭 맨 아래에서 <b>1회부터 5회</b>까지 골라요. 지금은 1~4부 열여덟 문제를 시험과 같은 차례와 시간으로 말해요.</p><p>중간에 멈춰도 괜찮아요. 다음에 이어서 하고, 끝나면 내 목소리와 답안을 견주어 봐요. 1·2회의 5~7부는 유료로 준비하고 있어요.</p>'}},
  {id:'cn-5',date:'2026-12-30',tag:'news',ko:{t:'TSC 무료 문제가 144개로 늘었어요!',b:'<p>2부 40문제, 3부와 4부는 50문제씩이에요. 새 그림도 가득해요.</p><p>질문은 <b>소리만</b> 먼저 들려요. 막히면 <b>글자 보기</b>를 눌러요. 헷갈린 문제는 <b>다시 도전</b>에 모아 두었다가 또 만나요.</p>'}},
@@ -3104,7 +3108,7 @@ const PYL=(()=>{
  const KR=window.SORI?SORI({$,esc,speak,art,SPK,S,save,gain,attend,BGM,show,oneOf:a=>a[Math.floor(Math.random()*a.length)],pre:l=>AZ.pre(l),var:t=>AZ.get(t),done(){played=true},open:()=>{tab='c';open()}}):null,TB=[...(KR?[['c','★','코스']]:[]),['t','ā','성조'],['s','b','성모'],['y','a','운모'],['k','不','변화']];let tab=KR?'c':'t',Q=null;
  const sty=()=>{if($('pyCss'))return;const s=document.createElement('style');s.id='pyCss';s.textContent=`.pytn{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 12px}.pytn svg{flex:none;width:60px;height:48px;background:#fff6ef;border-radius:12px}.pytn>div{flex:1;min-width:0}.pytn h3{margin:0;font-size:16px}.pytn h3 small{color:var(--muted);font-weight:700;font-size:13px;margin-left:5px}.pyx{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.pyx button,.pygr button{border:1.5px solid var(--line);background:#fffaf5;border-radius:12px;padding:5px 9px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;min-height:0}.pyx b,.pygr em{font:800 18px "Noto Sans SC","Noto Sans KR",sans-serif;font-style:normal}.pyx i{font-style:normal;color:#b8402f;font-weight:800;font-size:13px;margin-left:4px}.pyx small{display:block;font-size:11.5px;color:var(--muted)}.pygr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pygr button{text-align:center;padding:8px 4px}.pygr b{display:block;font:900 24px Nunito,sans-serif;color:#0b4da2}.pygr small{display:block;font-size:12px;color:var(--muted);min-height:16px}.pygr em{font-size:15px;color:#b8402f}.pysc h3{margin:0 0 8px;font-size:15px}.pytn.on,.pyx button.on,.pygr button.on{border-color:#d8402f;background:#fff0ea}.pyq{text-align:center;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px 14px}.pyq .bg{font:800 54px/1.2 "Noto Sans SC",sans-serif}.pyq .op{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.pyq .op button{border:2px solid var(--line);background:#fff8f3;border-radius:16px;padding:8px;font:800 15px Nunito,"Noto Sans KR",sans-serif;color:var(--ink);cursor:pointer}.pyq .op button.ok{border-color:#3f8a5a;background:#eaf6ee}.pyq .op button.no{border-color:#c0392b;background:#fdeeec}.pyq .op svg{display:block;width:60px;height:44px;margin:0 auto}.pyq p{min-height:24px;margin:10px 0 0;font-weight:800}`;document.head.appendChild(s)};
  const kon=d=>`<svg viewBox="0 0 60 48" aria-hidden="true"><path d="M4 46H56" stroke="#efd9c8" stroke-width="2"/><path d="${d}" fill="none" stroke="#d8402f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,ch=x=>`<button type="button" data-ps="${x[0]}"><b lang="zh-CN">${x[0]}</b><i lang="zh-Latn">${x[1]}</i><small>${x[2]}</small></button>`;
- function open(){sty();$('hTitle').textContent='병음과 성조';$('hStars').innerHTML='';show('hangul');render();$('hList').scrollTop=0}
+ function open(){sty();PRX.cik();$('hTitle').textContent='병음과 성조';$('hStars').innerHTML='';show('hangul');render();$('hList').scrollTop=0}
  function render(){$('hSub').textContent={c:'한 걸음씩, 움직이는 그림으로 만나고 게임으로 입에 붙여요.',t:'중국어는 높낮이로 뜻이 달라져요. 눌러서 듣고 따라 해 봐요.',s:'첫소리예요. 비슷한 우리말 소리는 참고만 하고, 소리를 듣고 따라 해요.',y:'가운뎃소리와 끝소리예요. 눌러서 들어 봐요.',k:'외우지 않아도 괜찮아요. 듣다 보면 저절로 익숙해져요.',q:'소리를 듣고 성조를 골라요.'}[tab];
   $('hTabs').innerHTML=TB.map(x=>`<button class="htab${x[0]===tab?' on':''}" type="button" role="tab" aria-selected="${x[0]===tab}" data-pt="${x[0]}"><b lang="zh-CN">${x[1]}</b><span>${x[2]}</span></button>`).join('');
   const L=$('hList');if(tab==='q')return soru();if(tab==='c'){L.innerHTML=KR.list();return}
@@ -3120,6 +3124,7 @@ const PYL=(()=>{
   if(Q.qs.length>24)Q.qs.length=Math.max(Q.i+1,24);setTimeout(()=>speak(w.ko,true),650);const q=Q;setTimeout(()=>{if(Q!==q||tab!=='q'||$('hangul').hidden)return;Q.i++;soru()},2100)}
  $('hangul').addEventListener('click',e=>{const sr=e.target.closest('[data-sr]');if(sr){KR.start(sr.dataset.sr);return}const p=e.target.closest('[data-ps]');if(p){$('hList').querySelectorAll('.on').forEach(x=>x.classList.remove('on'));p.classList.add('on');speak(p.dataset.ps,true);window.SESY=.94;return}const t=e.target.closest('[data-pt]');if(t){tab=t.dataset.pt;Q=null;render();$('hList').scrollTop=0;return}if(e.target.closest('[data-pr]')){Q=null;soru();return}const a=e.target.closest('[data-pa]');if(a)cevap(a)});
  return{open,KR}})();
+const PRX=PRONX({$,esc,SPK,KR:PYL.KR,show,pre:l=>AZ.pre(l)});
 function closeIntro(){if(introDone)return;introDone=true;$('intro').classList.add('out');try{INTRO_END()}catch(e){}BGM.start();setTimeout(()=>{$('intro').remove();if(location.hash==='#kontrol')openReview();else if(location.hash==='#gramkontrol'){openGramReview();return}else if(location.hash==='#metin'){openMetinReview();return}else if(location.hash==='#cat'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{try{crEnter()}catch(e){}},200);return}else if(location.hash==='#jump'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{try{djEnter()}catch(e){}},200);return}else if(!S.storySeen&&!(typeof chPending!=='undefined'&&chPending))openStory(()=>{if(!S.pathAsked)ONB.pick()});else if(!S.pathAsked&&!(typeof chPending!=='undefined'&&chPending))setTimeout(()=>{if(!ONB.busy())!S.path&&ONB.pick()},400);offerRestore()},550)}
 $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});

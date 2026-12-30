@@ -619,7 +619,7 @@
 #운동과 대회
 棒|bàng|훌륭하다, 대단하다|真棒=zhēn bàng=정말 최고다;太棒了=tài bàng le=정말 멋지다;表现很棒=biǎoxiàn hěn bàng=활약이 아주 좋다
 参赛|cānsài|경기에 참가하다|报名参赛=bào míng cānsài=신청해서 대회에 참가하다;参赛选手=cānsài xuǎnshǒu=대회 참가 선수;参赛球队=cānsài qiúduì=참가 팀
-场|chǎng|회, 차례(행사·경기 등의 양사)|一场比赛=yì chǎng bǐsài=경기 한 번;一场雨=yì chǎng yǔ=비 한 차례;一场演出=yì chǎng yǎnchū=공연 한 회
+场|chǎng|회, 차례(행사·경기 등의 양사)|一场比赛=yì chǎng bǐsài=경기 한 번;一场雨=yì cháng yǔ=비 한 차례;一场演出=yì chǎng yǎnchū=공연 한 회
 打败|dǎbài|이기다, 패배시키다|打败对手=dǎbài duìshǒu=상대를 이기다;打败敌人=dǎbài dírén=적을 물리치다;成功打败=chénggōng dǎbài=성공적으로 이기다
 大赛|dàsài|큰 대회, 대규모 경기|参加大赛=cānjiā dàsài=대회에 참가하다;全国大赛=quánguó dàsài=전국 대회;大赛冠军=dàsài guànjūn=대회 우승자
 动作|dòngzuò|동작|动作快=dòngzuò kuài=동작이 빠르다;动作电影=dòngzuò diànyǐng=액션 영화;标准动作=biāozhǔn dòngzuò=표준 동작
